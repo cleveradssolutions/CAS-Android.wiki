@@ -12,17 +12,20 @@ Please note that this data is collected automatically by third parties (controll
 
 
 Our software products include features from our partners, such as social media interaction tools and in-game advertising. A list of these partners is available below. These partners may access your data and operate under their own privacy policies. We encourage you to check their privacy policies to learn more about their data processing practices.
-- Google AdMob https://policies.google.com/privacy?hl=en  
-- Unity Ads https://unity3d.com/ru/legal/privacy-policy   
-- AppLovin https://www.applovin.com/privacy/  
-- ChartBoost https://answers.chartboost.com/en-us/articles/200780269  
-- Vungle http://vungle.com/privacy/  
-- StartApp https://www.startapp.com/policy/services-website-privacy/  
-- Kidoz https://kidoz.net/website-and-kidoz-sdk-privacy-policy/  
-- SuperAwesome https://www.superawesome.com/awesomeads-privacy-policy  
-- InMobi Ads http://www.inmobi.com/page/opt-out/  
-- Facebook Ads https://www.facebook.com/settings?tab=ads  
-- AdColony https://www.adcolony.com/privacy-policy/  
-- ironSource https://www.ironsrc.com/privacy-policy/  
-- Yandex Mobile Ads https://yandex.com/legal/mobileads_sdk_agreement/  
-- Firebase Analytics https://firebase.google.com/support/privacy and https://policies.google.com/privacy 
+- Google Ads - [Home](https://admob.google.com/home) - [Privacy Policy](https://policies.google.com/technologies/ads)
+- Unity Ads - [Home](https://unity.com/solutions/unity-ads) - [Privacy Policy](https://unity3d.com/legal/privacy-policy)
+- IronSource - [Home](https://www.ironsrc.com) - [Privacy Policy](https://developers.ironsrc.com/ironsource-mobile/air/ironsource-mobile-privacy-policy/)
+- AdColony - [Home](https://www.adcolony.com) - [Privacy Policy](https://www.adcolony.com/privacy-policy/)
+- Kidoz - [Home](https://kidoz.net) - [Privacy Policy](https://kidoz.net/privacy-policy/)
+- Vungle - [Home](https://vungle.com) - [Privacy Policy](https://vungle.com/privacy/)
+- AppLovin - [Home](https://www.applovin.com) - [Privacy Policy](https://www.applovin.com/privacy/)
+- StartApp - [Home](https://www.startapp.com) - [Privacy Policy](https://www.startapp.com/policy/privacy-policy/)
+- InMobi - [Home](https://www.inmobi.com) - [Privacy Policy](https://www.inmobi.com/privacy-policy/)
+- Chartboost - [Home](https://www.chartboost.com) - [Privacy Policy](https://answers.chartboost.com/en-us/articles/200780269)
+- SuperAwesome - [Home](https://www.superawesome.com) - [Privacy Policy](https://www.superawesome.com/privacy-hub/privacy-policy/) 
+- Facebook Audience Network - [Home](https://www.facebook.com/business/marketing/audience-network) - [Privacy Policy](https://developers.facebook.com/docs/audience-network/policy/)
+- Yandex Ads - [Home](https://yandex.com/dev/mobile-ads/) - [Privacy Policy](https://yandex.com/legal/mobileads_sdk_agreement/)  
+- Verizon Media - [Home](https://www.verizonmedia.com/advertising/solutions#/mobile) - [Privacy Policy](https://www.verizonmedia.com/policies/us/en/verizonmedia/privacy/)
+- MyTarget - [Home](https://target.my.com/) - [Privacy Policy](https://legal.my.com/us/mytarget/privacy/)  
+- MobFox - [Home](https://www.mobfox.com) - [Privacy Policy](https://www.mobfox.com/privacy-policy/)
+- Amazon Ads - [Home](https://advertising.amazon.com) - [Privacy Policy](https://advertising.amazon.com/legal/privacy-notice)
