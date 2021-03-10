@@ -1,0 +1,72 @@
+- [Add Maven repositories](#add-maven-repositories)
+- [Migrate to AndroidX](#migrate-to-androidx)
+- [Set Java Version](#set-java-version)
+- [Enable MultiDEX](#enable-multidex)
+***
+
+## Add Maven repositories
+Add the following to your app’s **build.gradle** file inside `repositories` block:
+```gradle
+repositories {
+      google()
+      jcenter()
+      maven { url "https://jitpack.io" }
+      maven { url "https://dl.bintray.com/cleveradssolutions/CAS-Android" }
+      maven { url "https://adcolony.bintray.com/AdColony" }
+      maven { url "https://dl.bintray.com/ironsource-mobile/android-sdk" }
+      maven { url "https://chartboostmobile.bintray.com/Chartboost" }
+      maven { url 'http://dl.bintray.com/gabrielcoman/maven' }
+      maven { url "http://dl.bintray.com/superawesome/SuperAwesomeSDK" }
+      ...
+}
+```
+
+## Migrate to AndroidX 
+As of SDK 18.0.0, Google migrated from Android Support Libraries to Jetpack (AndroidX) Libraries. Refer to the [Google Play services release notes](https://developers.google.com/android/guides/releases#june_17_2019) for more information.  
+
+Due to this, we working with the AdMob adapter it’s required that your project migrates from Android Support Libraries to Jetpack Libraries (Android X) if you are using any. Please refer to [Migrating to AndroidX](https://developer.android.com/jetpack/androidx/migrate) for more information.  
+
+In case you can not migrate the project using this tool, you can use the following flags in gradle.properties, to build your project using AndroidX. 
+-  android.useAndroidX = true  
+-  android.enableJetifier = true  
+## Set Java Version
+Our SDK requires for correct operation to determine the Java version in Gradle. Add the following line to the android element in your application module’s build script. 
+```gradle
+android{
+    ...
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_1_8
+        targetCompatibility = JavaVersion.VERSION_1_8
+    }
+}
+```
+
+## Enable MultiDEX 
+At times, including the CAS SDK may cause the 64K limit on methods that can be packaged in an Android dex file to be breached. This can happen if, for example, your app packs a lot of features for your users and includes substantive code to realize this.  
+
+If this happens, you can use the multidex support library to enable building your app correctly. To do this:  
+- Modify the **defaultConfig** to mark your application as multidex enabled:  
+```gradle
+defaultConfig {
+   ...
+   multiDexEnabled true // add this to enable multi-dex
+}
+```
+- Add the following line to the dependencies element in your application build script. 
+```gradle
+dependencies {
+    implementation 'androidx.multidex:multidex:2.0.1'
+    ...
+}
+```
+
+> You can read more about MultiDex on the [Android Deleveloper page](https://developer.android.com/studio/build/multidex).
+
+***
+
+> **What’s Next?**  
+> 
+> Integrate mediation SDK to the dependencies section to your application:
+> - [Optimal Ads solution]()
+> - [Families Ads solution]()
+> - [Advanced integration]()
