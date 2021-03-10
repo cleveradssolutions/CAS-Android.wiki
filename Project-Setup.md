@@ -2,6 +2,7 @@
 2. [Migrate to AndroidX](#migrate-to-androidx)
 3. [Set Java Version](#set-java-version)
 4. [Enable MultiDEX](#enable-multidex)
+5. [Add own settings file](#add-own-settings-file)
 ***
 
 ## Add Maven repositories
@@ -62,11 +63,30 @@ dependencies {
 
 > You can read more about MultiDex on the [Android Deleveloper page](https://developer.android.com/studio/build/multidex).
 
+## Add own settings file
+
+1. Follow the [link](http://psvpromo.psvgamestudio.com/cas-settings.php) to download a **cas_settings[own_id].json** file and drop into the `src/res/raw/` folder of your project.  
+
+2. Add your AdMob App ID to your app's AndroidManifest.xml file by adding a <meta-data> tag with name com.google.android.gms.ads.APPLICATION_ID, as shown below.  
+  
+For android:value insert your own AdMob App ID in quotes, as shown below.
+```xml
+<manifest>
+  <application>
+    ...
+    <!-- Sample AdMob App ID: ca-app-pub-3940256099942544~3347511713 -->
+    <meta-data
+        android:name="com.google.android.gms.ads.APPLICATION_ID"
+        android:value="ca-app-pub-xxxxxxxxxxxxxxxx~yyyyyyyyyy"/>
+  </application>
+</manifest>
+```
 ***
 
 > **What’s Next?**  
 > 
 > Integrate mediation SDK to the dependencies section to your application:
-> - [Optimal Ads solution]()
-> - [Families Ads solution]()
-> - [Advanced integration]()
+> - [Optimal Ads solution](Optimal-Ads-solution)
+> - [Families Ads solution](Families-Ads-solution)
+> - [Cross promotion](Cross-promotion)
+> - [Advanced integration](Advanced-integration)
