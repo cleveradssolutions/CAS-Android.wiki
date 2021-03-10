@@ -1,10 +1,10 @@
 **Integration**  
+- [Solutions]()
+- [Advanced]()
+- [Cross Promotion]() 
+- [Project settings]()
+- [Own settings file]()
 
-<details><summary>Solutions</summary> 
-
-- [Optimal]()
-- [FamiliesAds]()
-</details>
 <details><summary>Advanced</summary> 
 
 - [Own SDK]()
@@ -25,29 +25,20 @@
 - [VerizonMedia]()
 - [MobFox]()
 - [Amazon Ads]()
-</details>
-
-[Cross Promotion]() 
-
-<details><summary>Gradle settings</summary>
-
-- [AndroidX]()
-- [MultiDEX]()
-- [Java Version]()
-</details>
-<details><summary>Update AndroidManifest</summary>
-
-- [Permissions]()
-- [Admob App ID]()
-</details>
-
-[Own settings file]()  
+</details>  
 
 **Implementation**  
-[Import SDK]()
-<details><summary>Privacy Laws</summary>
-
-- [GDPR Managing Consent]()
-- [CCPA Compliance]()
-- [COPPA and EEA Compliance]()
-</details>
+- [Get Started]()
+- Privacy Laws
+  - [GDPR Managing Consent]()
+  - [CCPA Compliance]()
+  - [COPPA and EEA Compliance]()
+- [Configuring SDK]()
+- [Initialize SDK]()
+- Ad Units
+  - [Banner]()
+  - [Interstitial]()
+  - [Rewarded Video]()
+- [Ad Content Callback]()
+- [Configuring Last Page Ad]()
+- [Verify Integration]()
