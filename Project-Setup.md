@@ -1,7 +1,7 @@
-- [Add Maven repositories](#add-maven-repositories)
-- [Migrate to AndroidX](#migrate-to-androidx)
-- [Set Java Version](#set-java-version)
-- [Enable MultiDEX](#enable-multidex)
+1. [Add Maven repositories](#add-maven-repositories)
+2. [Migrate to AndroidX](#migrate-to-androidx)
+3. [Set Java Version](#set-java-version)
+4. [Enable MultiDEX](#enable-multidex)
 ***
 
 ## Add Maven repositories
