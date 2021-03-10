@@ -1,8 +1,8 @@
-**Integration**  
-- [Solutions](Integration-Solutions)
-- [Advanced]()
+**Project Setup**  
+- [Installation]()
+  - [Solutions](Integration-Solutions)
+  - [Advanced]()
 - [Cross Promotion]() 
-- [Project settings]()
 - [Own settings file]()
 
 <details><summary>Advanced</summary> 
