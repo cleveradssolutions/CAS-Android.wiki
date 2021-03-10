@@ -3,7 +3,7 @@
 
 1. [CAS Core](#cas-core)
 2. Third party partners:  
-[Google Ads](#google-ads), [Unity Ads](#unity-ads), [IronSource](#ironsource), [AdColony](#adcolony), [Kidoz](#kidoz), [Vungle](#vundle), [AppLovin](#applovin), [InMobi](#inmobi), [Facebook Audience Network](#facebook-audience-network), [Yandex Ads](#yandex-ads), [SuperAwesome](#superawesome), [MoPub](#mopub), [Start Io](#start-io), [MyTarget](#mytarget)  
+[Google Ads](#google-ads), [Unity Ads](#unity-ads), [IronSource](#ironsource), [AdColony](#adcolony), [Kidoz](#kidoz), [Vungle](#vungle), [AppLovin](#applovin), [InMobi](#inmobi), [Facebook Audience Network](#facebook-audience-network), [Yandex Ads](#yandex-ads), [SuperAwesome](#superawesome), [MoPub](#mopub), [Start Io](#start-io), [MyTarget](#mytarget)  
 3. Third party mediation SDK in Beta:  
 [Tapjoy](#tapjoy), [Verizon Media](#verizon-media), [MobFox](#mobfox), [Amazon Ads](#amazon-ads)
 ***
