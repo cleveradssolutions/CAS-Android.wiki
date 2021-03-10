@@ -1,3 +1,6 @@
+> :zap: Before you start  
+> Make sure you have correctly [setup project settings](Project-Setup).
+
 Add solution to the dependencies section of your application:
 ```gradle
 dependencies {
@@ -21,6 +24,7 @@ The solution of mediation networks that are always recommended to be used:
 |    Yandex Ads    | :white_check_mark: | :white_check_mark: | :heavy_minus_sign: | [Privacy Policy](https://yandex.com/legal/mobileads_sdk_agreement/) |    [yandex.com](https://yandex.com/dev/mobile-ads/)    |
 |       MoPup      | :white_check_mark: | :white_check_mark: | :white_check_mark: | [Privacy Policy](https://www.mopub.com/en/legal/privacy) |     [mopub.com](https://www.mopub.com/)    |
 
+***
 > **What’s Next?**  
 > 
 > - Start your [Cross promotion](Cross-promotion) campaign with Clever Ads Solutions.
