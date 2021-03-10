@@ -1,8 +1,8 @@
-[**Project Setup**](#Project-Setup)  
-- [Optimal Ads solution](#optimal-ads-solution)
-- [Families Ads solution](#families-ads-solution)
-- [Cross Promotion](#cross-promotion) 
-- [Advanced integration](#advanced-integration)
+[**Project Setup**](Project-Setup)  
+- [Optimal Ads solution](Optimal-Ads-solution)
+- [Families Ads solution](Families-Ads-solution)
+- [Cross Promotion](Cross-promotion) 
+- [Advanced integration](Advanced-integration)
 
 <details><summary>Advanced</summary> 
 
