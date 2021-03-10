@@ -1,9 +1,8 @@
-**Project Setup**  
-- [Installation]()
-  - [Solutions](Integration-Solutions)
-  - [Advanced]()
-- [Cross Promotion]() 
-- [Own settings file]()
+[**Project Setup**](#project-setup)  
+- [Optimal Ads solution](#optimal-ads-solution)
+- [Families Ads solution](#families-ads-solution)
+- [Cross Promotion](#cross-promotion) 
+- [Advanced integration](#advanced-integration)
 
 <details><summary>Advanced</summary> 
 
