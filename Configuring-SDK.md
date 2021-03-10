@@ -1,0 +1,91 @@
+- [Debug log mode](#debug-log-mode)
+- [Test Device IDs](#test-device-ids)
+- [Muted Ad sounds](#muted-ad-sounds)
+- [Waterfall Loading Mode](#waterfall-loading-mode)
+- [Analytics collection](#analytics-collection)
+- [Targeting Options](#targeting-options)
+***
+
+## Debug log mode
+The enabled Debug Mode will display a lot of useful information for debugging about the states of the sdk with tag CAS.   
+Disabling Debug Mode may improve application performance.  
+Disabled by default.  
+```java
+CAS.getSettings().setDebugMode(true);
+```
+
+## Test Device IDs
+Identifiers corresponding to test devices which will always request test ads.  
+The test device identifier for the current device is logged to the console when the first ad request is made.  
+
+```java
+CAS.getSettings().setTestDeviceIDs(new HashSet<String>(...));
+CAS.getSettings().getTestDeviceIDs().add("test-device-id");
+```
+
+## Muted Ad sounds
+Indicates if the application’s audio is muted. Affects initial mute state for all ads.  
+Use this method only if your application has its own volume controls.  
+```java
+CAS.getSettings().setMutedAdSounds(true);
+```
+
+## Waterfall Loading Mode
+|        Mode        |  Load<sup>[*1](#load-f-1)</sup>  | Impact on App performance | Memory usage |        Actual ads<sup>[*2](#actual-f-2)</sup>       |
+|:------------------:|:------:|:-------------------------:|:------------:|:------------------------:|
+|   FastestRequests  |  Auto  |         Very high         |     High     |       Most relevant      |
+|    FastRequests    |  Auto  |            High           |    Balance   |      High relevance      |
+|  Optimal *(Default)*  |  Auto  |          Balance          |    Balance   |          Balance         |
+|   HighPerformance  |  Auto  |            Low            |      Low     |       Possible loss      |
+| HighestPerformance |  Auto  |          Very low         |      Low     |       Possible loss      |
+|       Manual      | Manual<sup>[*3](#manual-f-3)</sup> |          Very low         |      Low     | Depends on the frequency |
+
+```java
+CAS.getSettings().setLoadingMode(LoadingManagerMode.Optimal);
+```
+
+<b id="load-f-1">^1</b>: Auto control load mediation ads starts immediately after initialization and will prepare displays automatically.  
+
+<b id="actual-f-2">^2</b>: Potential increase in revenue by increasing the frequency of ad requests. At the same time, it greatly affects the performance of the application.  
+
+<b id="manual-f-3">^3</b>: Manual control loading mediation ads requires manual preparation of advertising content for display. Use ad loading methods before trying to show: `MediationManager.loadInterstitial(), MediationManager.loadRewardedVideo(), CASBannerView.loadNextAd()`.  
+
+## Analytics collection
+Sets CAS analytics collection is enabled for this app on this device.    
+By default it is disabled. This setting is persisted across app sessions.  
+```java
+CAS.getSettings().setAnalyticsCollectionEnabled(true);
+```
+
+if your application uses [Firebase Analytics](https://firebase.google.com/docs/analytics)  then this service will be used by default.
+You also have the option to implement a custom analytics event handler:
+```java
+import android.os.Bundle;
+import com.cleversolutions.basement.CASAnalytics;
+class CustomCASAnalyticsHandler:CASAnalytics.Handler{
+  public override void log(String eventName, Bungle content){
+    // TODO: Handle event content
+  }
+  
+  public static void attachHandler(){
+     CASAnalytics.setHandler(new CustomCASAnalyticsHandler());
+     CAS.getSettings().setAnalyticsCollectionEnabled(true);
+  }
+}
+```
+
+## Targeting Options
+You can now easily tailor the way you serve your ads to fit a specific audience!  
+You’ll need to inform our servers of the users’ details so the SDK will know to serve ads according to the segment the user belongs to.
+
+```java
+// Set user age. Limitation: 1-99 and 0 is 'unknown'
+CAS.getTargetingOptions().setAge(12)
+// Set user gender
+CAS.getTargetingOptions().setGender(TargetingOptions.GENDER_MALE)
+// The user's current location.
+// Location data is not used to CAS; however, it may be used by third party ad networks.
+// Do not use Location just for advertising.
+// Your app should have a valid use case for it as well.
+CAS.getTargetingOptions().setLocation(userLocation)
+```
