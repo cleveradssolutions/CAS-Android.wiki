@@ -50,7 +50,7 @@ If this happens, you can use the multidex support library to enable building you
 ```gradle
 defaultConfig {
    ...
-   multiDexEnabled true // add this to enable multi-dex
+   multiDexEnabled true
 }
 ```
 - Add the following line to the dependencies element in your application build script. 
