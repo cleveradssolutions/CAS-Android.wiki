@@ -1,5 +1,5 @@
 **Integration**  
-- [Solutions]()
+- [Solutions](Integration-Solutions)
 - [Advanced]()
 - [Cross Promotion]() 
 - [Project settings]()
