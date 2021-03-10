@@ -85,7 +85,7 @@ For android:value insert your own AdMob App ID in quotes, as shown below.
 
 > **What’s Next?**  
 > 
-> Integrate mediation SDK to the dependencies section to your application:
+> Integrate mediation SDK to the dependencies section of your application:
 > - [Optimal Ads solution](Optimal-Ads-solution)
 > - [Families Ads solution](Families-Ads-solution)
 > - [Cross promotion](Cross-promotion)
