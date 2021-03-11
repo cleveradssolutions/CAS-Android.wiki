@@ -33,6 +33,23 @@ The easiest way to load test ads is to use `.withTestAdMode(true)`
 
 ⚠️ Key Point: Make sure you replace these test ad mode to `false` before publishing your app.
 
+## Subscribe listener to Ad Loading response
+```java
+manager.getOnAdLoadEvent().add(new AdLoadCallback(){
+    @AnyThread
+    @Override
+    public void onAdFailedToLoad(AdType type, String error){
+        // Callback on AdType failed to load and cant be shown.
+    }
+    
+    @AnyThread
+    @Override
+    public void onAdLoaded(AdType type){
+        // Callback on AdType loaded and ready to shown.
+    }
+})
+```
+
 ***
 > **What’s Next?**  
 > 
