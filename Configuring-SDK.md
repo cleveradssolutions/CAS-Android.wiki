@@ -1,3 +1,5 @@
+> :zap: Before you start  
+> Make sure you have correctly [setup project settings](Project-Setup).
 - [Debug log mode](#debug-log-mode)
 - [Test Device IDs](#test-device-ids)
 - [Muted Ad sounds](#muted-ad-sounds)
@@ -89,3 +91,9 @@ CAS.getTargetingOptions().setGender(TargetingOptions.GENDER_MALE)
 // Your app should have a valid use case for it as well.
 CAS.getTargetingOptions().setLocation(userLocation)
 ```
+
+***
+> **What’s Next?**  
+>
+> - Follow our integration guides and initialize our sdk:
+>   - [Initialize SDK](Initialize-SDK)
