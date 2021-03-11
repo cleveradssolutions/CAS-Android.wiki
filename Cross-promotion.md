@@ -32,6 +32,6 @@ If your app targets Android 11 or higher, you might need to add the `<queries>` 
 ***
 > **What’s Next?**  
 > 
-> - Follow our integration guides and initialize our sdk:
->   - [Initialize SDK](Initialize-SDK)
+> - Follow our integration guides and configure our sdk:
+>   - [Configuring SDK](Configuring-SDK)
 > - [Verify your integration](Verify-Integration)
