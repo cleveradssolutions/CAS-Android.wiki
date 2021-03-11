@@ -112,16 +112,6 @@ This setting is available for change through the web application settings.
 You can specify refresh rate **before** initialization to allow overrides settings by the web interface for a given session.
 ```java
 CAS.getSettings().setBannerRefreshInterval(interval);
-manager = CAS.initialize(...);
-```
-Or **after** initialization to override the web application settings for a given session.
-```java
-manager = CAS.initialize(..., new OnInitializationListener(){  
-    void onInitialization(boolean success, String error){  
-        // CAS manager initialization done  
-        CAS.getSettings().setBannerRefreshInterval(interval);
-    }  
-} );
 ```
 
 ## Hardware acceleration for video ads
