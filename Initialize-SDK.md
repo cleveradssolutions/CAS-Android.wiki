@@ -26,6 +26,13 @@ class MainApplication extends Application implements OnInitializationListener{
 }
 ```
 
+## Always test with test ads
+When building and testing your apps, make sure you use test ads rather than live, production ads. Failure to do so can lead to suspension of your account.
+
+The easiest way to load test ads is to use `.withTestAdMode(true)`
+
+⚠️ Key Point: Make sure you replace these test ad mode to `false` before publishing your app.
+
 ***
 > **What’s Next?**  
 > 
