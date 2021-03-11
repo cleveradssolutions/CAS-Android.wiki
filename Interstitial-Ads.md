@@ -2,7 +2,7 @@
 > Make sure you have correctly [Initialize SDK](Initialize-SDK). 
 
 - [Load an ad](#load-an-ad)
-- [Check Ad Availability](#check-ad-availability)
+- [Check the ad availability](#check-the-ad-availability)
 - [Show the ad](#show-the-ad)
 - [Minimum interval between Interstitial ads](#minimum-interval-between-interstitial-ads)
 - [Some best practices](#some-best-practices)
@@ -14,34 +14,35 @@ This guide explains how to integrate interstitial ads into an Android app.
 
 ## Load an ad
 Manual load Interstitial ads.  
-By default, the auto-load ads mode is used and a load method does not need to be called.  
+By default, the **auto-load ads mode is used** and a load method does not need to be called.  
 If you use `LoadingManagerMode.Manual` then please call load before each show ad.  
 ```java
 manager.loadInterstitial();
 ```
 
-You can get a callback for the successful loading of an ad subscribe `MediationManager.`.  
+You can get a callback for the successful loading of the ads:  
 ```java
-manager.getOnAdLoadEvent.Add(new AdLoadCallbackImpl{...});
+manager.getOnAdLoadEvent.Add(new AdLoadCallback(){...});
 ```
 
-## Check Ad Availability
+## Check the ad availability
 You can ask for the ad availability directly by calling the following function:
 ```java
 boolean adLoaded = manager.isAdReady(AdType.Interstitial);
 ```
 
 ## Show the ad
-Shows the Interstitial ad if available.
-- `activity` The activity from which the Interstitial ad should be shown.
+The `showInterstitial()` method requires `Activity` and [AdCallback](Ad-Content-Callback) instances as arguments. 
+- `activity` The Activity instance should be the activity from which the interstitial ad is presented.
 - `callback` The callback for Interstitial ad events.
 ```java
-manager.showInterstitial(activity, new AdCallbackImpl(){...});
+manager.showInterstitial(activity, new AdCallback(){...});
 ```
 
 ## Minimum interval between Interstitial ads 
 You can limit the posting of an interstitial ad to a period of time in seconds after the ad is closed, during which display attempts will fail.  
-This setting is available for change through the web application settings.  Unlimited by default (0 seconds).
+This setting is available for change through the web application settings.  
+Unlimited by default (0 seconds).  
 
 You can specify minimal interval **before** initialization to allow overrides settings by the web interface for a given session.
 ```java
