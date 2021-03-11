@@ -2,6 +2,7 @@
 2. [Migrate to AndroidX](#migrate-to-androidx)
 3. [Set Java Version](#set-java-version)
 4. [Enable MultiDEX](#enable-multidex)
+5. [Manifest Permissions](#manifest-permissions)
 5. [Add own settings file](#add-own-settings-file)
 ***
 
@@ -62,6 +63,31 @@ dependencies {
 ```
 
 > You can read more about MultiDex on the [Android Deleveloper page](https://developer.android.com/studio/build/multidex).
+
+## Manifest Permissions
+Add the following permissions to your AndroidManifest.xml file inside the manifest tag but outside the <application> tag:
+```xml
+<manifest>
+ <uses-permission android:name="android.permission.INTERNET" />
+ <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+ <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+</manifest>
+```
+#### Optional Permissions
+This permission is used for certain ads that vibrate during play. This is a normal level permission, so this permission just needs to be defined in the manifest to enable this ad feature.
+```xml
+<uses-permission android:name="android.permission.VIBRATE" />
+```
+This permission is used for certain ads that allow the user to save a screenshot to their phone. 
+Note that with this permission on devices running Android 6.0 (API 23) or higher, this permission must be requested from the user. 
+See [Requesting Permissions](https://developer.android.com/training/permissions/requesting) for more details. 
+```xml
+<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+```
+This permission is not a mandatory permission, however, including it will enable accurate ad targeting.
+```xml
+<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+```
 
 ## Add own settings file
 
