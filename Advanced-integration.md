@@ -159,6 +159,6 @@ implementation "com.cleversolutions.ads:mediation-teen:$casVersion"
 ***
 > - Start your [Cross promotion](Cross-promotion) campaign with Clever Ads Solutions.
 > - Some partners are not included and you can combine general solution with partners dependencies from [Advanced integration](Advanced-integration).
-> - Follow our integration guides and initialize our sdk:
->   - [Initialize SDK](Initialize-SDK)
+> - Follow our integration guides and configure our sdk:
+>   - [Configuring SDK](Configuring-SDK)
 > - [Verify your integration](Verify-Integration)
