@@ -1,9 +1,10 @@
 - [Add to the layout](#add-to-the-layout)
 - [Create programmatically](#create-programmatically)
-- [Load Banner Ad](#load-banner-ad)
 - [Ad Size](#ad-size)
   - [Adaptive Banners](#adaptive-banners)
   - [Smart Banners](#smart-banners)
+- [Load Banner Ad](#load-banner-ad)
+- [Check Ad Availability](#check-ad-availability)
 - [Banner refresh rate](#banner-refresh-rate)
 ***
 Banner ads are displayed in CASBannerView objects from module CleverAdsSolutions, so the first step toward integrating banner ads is to include a CASBannerView in your view hierarchy. This is typically done either with the layout or programmatically.
@@ -31,23 +32,11 @@ CASBannerView bannerView = new CASBannerView(this, manager);
 
 // Select banner Size
 bannerView.setSize(AdSize.Standard320x50);
-// OR same
-// manager.bannerSize = AdSize.Standard320x50
-
-bannerView.setPosition(AdPosition.Center);
-bannerView.setListener(new AdCallback(){...});
 
 // Add bannerView to your view hierarchy.
 parentView.addView(bannerView);
 // OR
 activity.addContentView(bannerView, new LayoutParams(...));
-```
-
-## Load Banner Ad
-Manual load manager mode require call `loadNextAd()` after create `CASBannerView` and change banner size.  
-You can use `loadNextAd()` for cancel current impression and load next ad.
-```java
-bannerView.loadNextAd();
 ```
 
 ## Ad Size
@@ -83,10 +72,21 @@ Use the static method getSmartBanner(context) in the AdSize class to get the sma
 ```java
 smartSize = AdSize.getSmartBanner(context);
 
-// After create Smart size need call MediationManager:
-manager.setBannerSize(smartSize);
-// OR same to CASBannerView
+// After create Smart size need call CASBannerView:
 bannerView.setSize(smartSize);
+```
+
+## Load Banner Ad
+Manual load manager mode require call `loadNextAd()` after create `CASBannerView` and change banner size.  
+You can use `loadNextAd()` for cancel current impression and load next ad.
+```java
+bannerView.loadNextAd();
+```
+
+## Check Ad Availability
+You can ask for the ad availability directly by calling the following function:
+```java
+boolean bannerLoaded = manager.isAdReady(AdType.Banner);
 ```
 
 ## Banner refresh rate
