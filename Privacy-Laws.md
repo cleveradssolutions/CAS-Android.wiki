@@ -1,5 +1,5 @@
 > :zap: Before you start  
-> Make sure you have correctly [setup project settings](Project-Setup). 
+> Make sure you have correctly [configure SDK](Configuring-SDK).
 - [GDPR Managing Consent](#GDPR-Managing-Consent)
 - [CCPA Compliance](#CCPA-Compliance)
 - [COPPA and EEA Compliance](#COPPA-and-EEA-Compliance)
