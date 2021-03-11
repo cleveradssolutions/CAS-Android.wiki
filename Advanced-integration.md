@@ -128,7 +128,12 @@ implementation 'com.my.target:mytarget-sdk:5.11.10+'
 ### Tapjoy
 [Home](https://www.tapjoy.com) - ~~Banner~~, Interstitial, Rewarded Video - [Privacy Policy](https://www.tapjoy.com/legal/players/privacy-policy/)
 ```ruby
-implementation 'com.tapjoy:tapjoy-android-sdk:12.7.1@aar'
+repositories {
+      maven { url "https://tapjoy.bintray.com/maven" }
+}
+dependencies {
+    implementation 'com.tapjoy:tapjoy-android-sdk:12.7.1@aar'
+}
 ```
 
 ### Verizon Media
