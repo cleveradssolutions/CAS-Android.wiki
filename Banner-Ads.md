@@ -143,7 +143,7 @@ See the [HW acceleration](https://developer.android.com/guide/topics/graphics/ha
 ***
 > **What’s Next?**  
 > 
-> - Follow our integration guides and implement our Ad Units:
+> - Try another ad format:
 >   - [Interstitial Ads](Interstitial-Ads)
 >   - [Rewarded Ads](Rewarded-Ads)
 >   - [App Open Ads](App-Open-Ads)
