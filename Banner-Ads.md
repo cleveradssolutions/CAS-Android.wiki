@@ -1,3 +1,6 @@
+> :zap: Before you start  
+> Make sure you have correctly [Initialize SDK](Initialize-SDK). 
+
 - [Add to the layout](#add-to-the-layout)
 - [Create programmatically](#create-programmatically)
 - [Ad Size](#ad-size)
@@ -6,11 +9,15 @@
 - [Load Banner Ad](#load-banner-ad)
 - [Check Ad Availability](#check-ad-availability)
 - [Banner refresh rate](#banner-refresh-rate)
+- [Hardware acceleration for video ads](#hardware-acceleration-for-video-ads)
 ***
-Banner ads are displayed in CASBannerView objects from module CleverAdsSolutions, so the first step toward integrating banner ads is to include a CASBannerView in your view hierarchy. This is typically done either with the layout or programmatically.
+
+Banner ads occupy a spot within an app's layout, either at the top or bottom of the device screen. They stay on screen while users are interacting with the app, and can refresh automatically after a certain period of time. If you're new to mobile advertising, they're a great place to start.  
+
+This guide shows you how to integrate banner ads from CAS into an Android app. Banner ads are displayed in CASBannerView objects from module CleverAdsSolutions, so the first step toward integrating banner ads is to include a CASBannerView in your view hierarchy. This is typically done either with the layout or programmatically.
 
 ## Add to the layout 
-The first step toward displaying a banner is to place CASBannerView in the layout for the Activity or Fragment in which you'd like to display it. The easiest way to do this is to add one to the corresponding XML layout file. Here's an example that shows an activity's CASBannerView:  
+The first step toward displaying a banner is to place `CASBannerView` in the layout for the Activity or Fragment in which you'd like to display it. The easiest way to do this is to add one to the corresponding XML layout file. Here's an example that shows an activity's `CASBannerView`:  
 ```xml
 # main_activity.xml
 ...
@@ -24,7 +31,8 @@ The first step toward displaying a banner is to place CASBannerView in the layou
 ...
 ```
 Note the following required attributes:  
-ads:bannerSize - Set this to the ad size you'd like to use. If you don't want to use the standard size defined by the constant, you can set a custom size instead. See the banner size section below for details.  
+`ads:bannerSize` - Set the ad size you'd like to use.  
+See the banner size section below for details.  
 
 ## Create programmatically
 ```java
@@ -76,11 +84,17 @@ smartSize = AdSize.getSmartBanner(context);
 bannerView.setSize(smartSize);
 ```
 
-## Load Banner Ad
-Manual load manager mode require call `loadNextAd()` after create `CASBannerView` and change banner size.  
-You can use `loadNextAd()` for cancel current impression and load next ad.
+## Load Banner Ad 
+By default, the auto-load ads mode is used and a load method does not need to be called.  
+If you use `LoadingManagerMode.Manual` then please call load after create `CASBannerView` and change banner size.  
+Also you can use the load for cancel current impression and load next ad.
 ```java
 bannerView.loadNextAd();
+```
+
+You can get a callback for the successful loading of an ad subscribe `MediationManager.`.  
+```java
+manager.getOnAdLoadEvent.Add(new AdLoadCallbackImpl{...});
 ```
 
 ## Check Ad Availability
@@ -109,3 +123,27 @@ manager = CAS.initialize(..., new OnInitializationListener(){
     }  
 } );
 ```
+
+## Hardware acceleration for video ads
+In order for video ads to show successfully in your banner ad views, [hardware acceleration](https://developer.android.com/guide/topics/graphics/hardware-accel) must be enabled.  
+
+Hardware acceleration is enabled by default, but some apps may choose to disable it. If this applies to your app, we recommend enabling hardware acceleration for Activity classes that use ads.  
+
+If your app does not behave properly with hardware acceleration turned on globally, you can control it for individual activities as well. To enable or disable hardware acceleration, you can use the `android:hardwareAccelerated` attribute for the <[application](https://developer.android.com/guide/topics/manifest/application-element)> and <[activity](https://developer.android.com/guide/topics/manifest/activity-element)> elements in your **AndroidManifest.xml**. The following example enables hardware acceleration for the entire app but disables it for one activity:
+```xml
+<application android:hardwareAccelerated="true">
+    <!-- For activities that use ads, hardwareAcceleration should be true. -->
+    <activity android:hardwareAccelerated="true" />
+    <!-- For activities that don't use ads, hardwareAcceleration can be false. -->
+    <activity android:hardwareAccelerated="false" />
+</application>
+```
+See the [HW acceleration](https://developer.android.com/guide/topics/graphics/hardware-accel) guide for more information about options for controlling hardware acceleration. Note that individual ad views cannot be enabled for hardware acceleration if the Activity is disabled, so the Activity itself must have hardware acceleration enabled.
+
+***
+> **What’s Next?**  
+> 
+> - Follow our integration guides and implement our Ad Units:
+>   - [Interstitial Ads](Interstitial-Ads)
+>   - [Rewarded Ads](Rewarded-Ads)
+>   - [App Open Ads](App-Open-Ads)
