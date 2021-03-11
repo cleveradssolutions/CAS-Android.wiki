@@ -32,9 +32,6 @@ If your app targets Android 11 or higher, you might need to add the `<queries>` 
 ***
 > **What’s Next?**  
 > 
-> - Follow our integration guides and implement our Ad Units:
->   - [Banner Ads](Banner-Ads)
->   - [Interstitial Ads](Interstitial-Ads)
->   - [Rewarded Ads](Rewarded-Ads)
->   - [App Open Ads](App-Open-Ads)
+> - Follow our integration guides and initialize our sdk:
+>   - [Initialize SDK](Initialize-SDK)
 > - [Verify your integration](Verify-Integration)
