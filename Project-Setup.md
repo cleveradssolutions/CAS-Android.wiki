@@ -3,7 +3,7 @@
 3. [Set Java Version](#set-java-version)
 4. [Enable MultiDEX](#enable-multidex)
 5. [Manifest Permissions](#manifest-permissions)
-5. [Add own settings file](#add-own-settings-file)
+6. [Add own settings file](#add-own-settings-file)
 ***
 
 ## Add Maven repositories
