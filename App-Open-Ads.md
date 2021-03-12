@@ -5,6 +5,7 @@
 - [Show the ad](#show-the-ad)
 - [Cold starts and loading screens](#cold-starts-and-loading-screens)
 - [Best practices](#best-practices)
+- [Sample use case](#sample-use-case)
 ***
 
 
@@ -32,7 +33,7 @@ To load an App Open ad, call the CASAppOpen object's loadAd() method. This metho
 - `boolean landscape` The orientation that the ad will be presented in.
 - `LoadAdCallback callback` An object that handles events for loading an app open ad.
 ```java
-appOpenAd.loadAd(this, false, new LoadAdCallback(){
+appOpenAd.loadAd(this, isLandscape, new LoadAdCallback(){
    @Override
    public void onAdFailedToLoad(AdError  error) {
        // Called when an app open ad has failed to load.
@@ -83,6 +84,10 @@ App open ads help you monetize your app's loading screen, when the app first lau
 - Show your first app open ad after your users have used your app a few times.
 - Show app open ads during times when your users would otherwise be waiting for your app to load.
 - If you have a loading screen under the app open ad, and your loading screen completes loading before the ad is dismissed, you may want to dismiss your loading screen in the `onClosed()` method.
+
+## Sample use case
+- [Kotlin sample app](https://github.com/cleveradssolutions/CAS-Android/blob/master/kotlin/app/src/main/java/com/cleversolutions/ads/android/sampleapp/SampleAppOpenAd.kt#L30)
+- [Java sample app](https://github.com/cleveradssolutions/CAS-Android/blob/master/java/app/src/main/java/com/cleversolutions/ads/android/sampleapp/SampleAppOpenAd.java#L44)
 
 ***
 > **What’s Next?**  
