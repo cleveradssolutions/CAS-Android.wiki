@@ -9,7 +9,7 @@
 ***
 
 
-This guide is intended for publishers integrating app open ads using the Google Mobile Ads Android SDK.  
+This guide is intended for publishers integrating app open ads using the CAS Android SDK.  
 
 App open ads are a special ad format intended for publishers wishing to monetize their app load screens. App open ads can be closed at any time, and are designed to be shown when your users bring your app to the foreground.  
 
