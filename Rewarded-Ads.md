@@ -33,8 +33,8 @@ Before displaying a rewarded ad to users, you must present the user with an expl
 
 The `showRewardedAd()` method requires `Activity` and [AdCallback](Ad-Content-Callback) instances as arguments. 
 - `activity` The Activity instance should be the activity from which the rewarded ad is presented.
-- `callback` The callback for Rewarded ad events.
-When you show a rewarded ad, you will use an `AdCallback` object to handle reward events.
+- `callback` The callback for Rewarded ad events.  
+When you show a rewarded ad, you will use an `AdCallback` object to handle reward events `onComplete()`.
 ```java
 manager.showRewardedAd(activity, new AdCallback(){
    @Override
