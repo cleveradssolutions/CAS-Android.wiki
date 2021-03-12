@@ -1,7 +1,7 @@
 > :zap: Before you start  
 > Make sure you have correctly [setup project settings](Project-Setup).
 
-Import sdk to scripts:
+## Import sdk to scripts
 ```java
 import com.cleversolutions.ads.*
 import com.cleversolutions.ads.android.CAS
@@ -36,8 +36,6 @@ Read detailed instructions on [how to create and upload your app-ads.txt file](h
 ***
 > **What’s Next?**  
 > 
-> - Follow our integration guides and implement our Ad Units:
->   - [Banner Ads](Banner-Ads)
->   - [Interstitial Ads](Interstitial-Ads)
->   - [Rewarded Ads](Rewarded-Ads)
->   - [App Open Ads](App-Open-Ads)
+> - Follow our integration guides and configure our sdk:
+>   - [Configuring SDK](Configuring-SDK)
+>   - [Initialize SDK](Initialize-SDK)
