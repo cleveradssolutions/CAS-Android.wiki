@@ -7,7 +7,7 @@ import com.cleversolutions.ads.*
 import com.cleversolutions.ads.android.CAS
 ```
 
-## Main CAS class
+## CAS class
 The `CAS` class gives access to all the possibilities of the SDK.  
 Singleton instance of `AdsSettings` to configure all mediation managers.
 ```java
