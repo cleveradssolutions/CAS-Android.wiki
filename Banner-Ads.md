@@ -58,7 +58,7 @@ activity.addContentView(bannerView, new LayoutParams(...));
 Adaptive banners are the next generation of responsive ads, maximizing performance by optimizing ad size for each device.  
 To pick the best ad size, adaptive banners use fixed aspect ratios instead of fixed heights. This results in banner ads that occupy a more consistent portion of the screen across devices and provide opportunities for improved performance. [You can read more in this article.](https://developers.google.com/admob/android/banner/adaptive)
 
-Use the appropriate static methods on the ad size class, such as AdSize.getAdaptiveBanner(context, maxWidthDPI) to get an adaptive AdSize object.
+Use the appropriate static methods on the ad size class, such as `AdSize.getAdaptiveBanner(context, maxWidthDPI)` to get an adaptive `AdSize` object.
 ```java
 // Get adaptive size in container view group:
 adaptiveSize = AdSize.getAdaptiveBanner(viewGroup);
@@ -92,7 +92,7 @@ Also you can use the load for cancel current impression and load next ad.
 bannerView.loadNextAd();
 ```
 
-You can get a callback for the successful loading of an ad subscribe `MediationManager.`.  
+You can get a callback for the successful loading of an ad subscribe.  
 ```java
 manager.getOnAdLoadEvent.Add(new AdLoadCallbackImpl{...});
 ```
