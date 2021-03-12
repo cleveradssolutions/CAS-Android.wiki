@@ -107,8 +107,9 @@ For android:value insert your own AdMob App ID in quotes, as shown below.
   </application>
 </manifest>
 ```
-***
+**Note:** If you haven't created an CAS account and registered an app yet, now's a great time to do so. In a real app, it is important that you use your actual AdMob app ID, not the one listed above. If you're just looking to experiment with the SDK in a Hello World app, though, you can use the sample App ID shown above.
 
+***
 > **What’s Next?**  
 > 
 > Integrate mediation SDK to the dependencies section of your application:
