@@ -1,4 +1,3 @@
-- [Cross promotion](#cross-promotion)
 - Third party partners:  
 [Google Ads](#google-ads), [Unity Ads](#unity-ads), [IronSource](#ironsource), [AdColony](#adcolony), [Vungle](#vungle), [AppLovin](#applovin), [InMobi](#inmobi), [Yandex Ads](#yandex-ads), [Start Io](#start-io), [MyTarget](#mytarget)  
 - Third party mediation SDK in Beta:  
@@ -78,12 +77,6 @@ User GDPR consent "1" is accepted and "0" is rejected to InMobi
 ```java
 b.withMediationExtras(AdNetwork.INMOBI_GDPR_CONSENT, "0");
 b.withMediationExtras(AdNetwork.INMOBI_GDPR_IAB, iab_string);
-```
-
-## Cross promotion
-Enables/disables endless impression Cross promo creative when waterfall have no loaded ad.
-```java
-b.withMediationExtras(AdNetwork.CROSSPROMO_ENDLESS, "1");
 ```
 
 ## MyTarget
