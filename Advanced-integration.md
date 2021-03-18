@@ -39,6 +39,8 @@ dependencies {
 }
 ```
 
+> ⭐ To receive release updates, subscribe to [this repo](https://github.com/cleveradssolutions/CAS-Android/subscription).
+
 Then you can add dependencies for each required third party mediation SDK.
 
 ### Google Ads
