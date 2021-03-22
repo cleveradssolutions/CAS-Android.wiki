@@ -7,7 +7,7 @@
 7. [Network security configuration](#network-security-configuration)
 ***
 
-> ⭐ Starting from version 2.1.2 Clever Ads Solution migrated from migrated from [Bintray to MavenCentral](https://github.com/cleveradssolutions/CAS-Android/releases/tag/2.1.2). 
+> ⭐ Starting from version 2.1.2 Clever Ads Solution migrated from [Bintray to MavenCentral](https://github.com/cleveradssolutions/CAS-Android/releases/tag/2.1.2). 
 
 ## Add Maven repositories
 Add the following to your app’s **build.gradle** file inside `repositories` block:
