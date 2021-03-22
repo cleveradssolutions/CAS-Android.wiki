@@ -7,6 +7,8 @@
 7. [Network security configuration](#network-security-configuration)
 ***
 
+> ⭐ Starting from version 2.1.2 Clever Ads Solution migrated from migrated from [Bintray to MavenCentral](https://github.com/cleveradssolutions/CAS-Android/releases/tag/2.1.2). 
+
 ## Add Maven repositories
 Add the following to your app’s **build.gradle** file inside `repositories` block:
 ```gradle
@@ -15,12 +17,10 @@ repositories {
      jcenter()
      mavenCentral()
      maven { url "https://jitpack.io" }
-     maven { url "https://dl.bintray.com/cleveradssolutions/CAS-Android" }
      maven { url "https://dl.bintray.com/ironsource-mobile/android-sdk" }
      maven { url "https://dl.bintray.com/superawesome/SuperAwesomeSDK" }
      maven { url "https://chartboostmobile.bintray.com/Chartboost" }
      maven { url "https://sdk.tapjoy.com/" }
-     maven { url "https://fyber.bintray.com/maven" }
       ...
 }
 ```
