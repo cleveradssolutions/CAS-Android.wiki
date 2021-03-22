@@ -95,9 +95,8 @@ This permission is not a mandatory permission, however, including it will enable
 
 1. Follow the [link](http://psvpromo.psvgamestudio.com/cas-settings.php) to download a **cas_settings[own_id].json** file and drop into the `src/res/raw/` folder of your project.  
 
-2. Add your AdMob App ID to your app's **AndroidManifest.xml** file by adding a `<meta-data>` tag with name `com.google.android.gms.ads.APPLICATION_ID`, as shown below.  
-  
-For android:value insert your own AdMob App ID in quotes, as shown below.
+2. (If you use AdMob) Add AdMob App ID to your app's **AndroidManifest.xml** file by adding a `<meta-data>` tag with name `com.google.android.gms.ads.APPLICATION_ID`, as shown below.  
+For `android:value` insert AdMob App ID in quotes, as shown below.
 ```xml
 <manifest>
   <application>
@@ -129,7 +128,7 @@ Android 9.0 (API 28) blocks cleartext (non-HTTPS) traffic by default, which can 
     </domain-config>
 </network-security-config>
 ```
-2. Add the `network_security_config.xml` file to your `AndroidManifest.xml`:
+2. Add the `network_security_config.xml` file to your **AndroidManifest.xml**:
 ```xml
 <manifest>
     <application 
