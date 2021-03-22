@@ -4,6 +4,7 @@
 4. [Enable MultiDEX](#enable-multidex)
 5. [Manifest Permissions](#manifest-permissions)
 6. [Add own settings file](#add-own-settings-file)
+7. [Network security configuration](#network-security-configuration)
 ***
 
 ## Add Maven repositories
@@ -109,6 +110,34 @@ For android:value insert your own AdMob App ID in quotes, as shown below.
 </manifest>
 ```
 **Note:** If you haven't created an CAS account and registered an app yet, now's a great time to do so. In a real app, it is important that you use your actual AdMob app ID, not the one listed above. If you're just looking to experiment with the SDK in a Hello World app, though, you can use the sample App ID shown above.
+
+## Network security configuration
+Android 9.0 (API 28) blocks cleartext (non-HTTPS) traffic by default, which can prevent ads from serving correctly. Read more about [Network security configuration](https://developer.android.com/training/articles/security-config)  
+
+1. Create `res/xml/network_security_config.xml` file, add `base-config` tag with sets `cleartextTrafficPermitted` attribute to `true`:
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="user" />
+        </trust-anchors>
+    </base-config>
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">127.0.0.1</domain>
+    </domain-config>
+</network-security-config>
+```
+2. Add the `network_security_config.xml` file to your `AndroidManifest.xml`:
+```xml
+<manifest>
+    <application 
+		...
+        android:networkSecurityConfig="@xml/network_security_config">
+    </application>
+</manifest>
+```
 
 ***
 > **What’s Next?**  
