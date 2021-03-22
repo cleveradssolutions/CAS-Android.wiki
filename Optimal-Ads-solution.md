@@ -8,7 +8,7 @@ dependencies {
 }
 ```
 
-> ⭐ To receive release updates, subscribe to [this repo](https://github.com/cleveradssolutions/CAS-Android/subscription).
+> ⭐ To receive release updates [![](https://img.shields.io/github/watchers/cleveradssolutions/CAS-Android?label=Subscribe&style=social)](https://github.com/cleveradssolutions/CAS-Android/subscription).
 
 The solution of mediation networks that are always recommended to be used:  
 |      Network     |       Banner       |    Interstitial    |      Rewarded      | Privacy Policy |       Home       |
