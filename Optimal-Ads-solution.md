@@ -4,7 +4,7 @@
 Add solution to the dependencies section of your application:
 ```gradle
 dependencies {
-    implementation 'com.cleversolutions.ads:cas-sdk-teen:2+'
+    implementation 'com.cleveradssolutions:cas:2.1.2'
 }
 ```
 
@@ -20,11 +20,9 @@ The solution of mediation networks that are always recommended to be used:
 |       Kidoz      | :white_check_mark: | :white_check_mark: | :white_check_mark: | [Privacy Policy](https://kidoz.net/privacy-policy/) |     [kidoz.net](https://kidoz.net)    |
 |      Vungle      | :white_check_mark: | :white_check_mark: | :white_check_mark: | [Privacy Policy](https://vungle.com/privacy/) |    [vungle.com](https://vungle.com)    |
 |     AppLovin     | :white_check_mark: | :white_check_mark: | :white_check_mark: | [Privacy Policy](https://www.applovin.com/privacy/) |   [applovin.com](https://www.applovin.com)   |
-|     Start.io     | :white_check_mark: | :white_check_mark: | :white_check_mark: | [Privacy Policy](https://www.start.io/policy/privacy-policy/) |   [star.io](https://www.start.io)   |
 |      InMobi      | :white_check_mark: | :white_check_mark: | :white_check_mark: | [Privacy Policy](https://www.inmobi.com/privacy-policy/) |    [inmobi.com](https://www.inmobi.com)    |
 | Audience Network | :white_check_mark: | :white_check_mark: | :white_check_mark: | [Privacy Policy](https://developers.facebook.com/docs/audience-network/policy/) |   [facebook.com](https://www.facebook.com/business/marketing/audience-network)   |
 |    Yandex Ads    | :white_check_mark: | :white_check_mark: | :heavy_minus_sign: | [Privacy Policy](https://yandex.com/legal/mobileads_sdk_agreement/) |    [yandex.com](https://yandex.com/dev/mobile-ads/)    |
-|       MoPup      | :white_check_mark: | :white_check_mark: | :white_check_mark: | [Privacy Policy](https://www.mopub.com/en/legal/privacy) |     [mopub.com](https://www.mopub.com/)    |
 
 ***
 > **What’s Next?**  
