@@ -96,6 +96,7 @@ CAS.getTargetingOptions().setLocation(userLocation)
 ***
 > **What’s Next?**  
 >
+> - Please see the [Privacy section](Privacy-laws) for ensuring your application is compliant with privacy regulations.
 > - [Initialize SDK](Initialize-SDK)
 > - Follow our integration guides and implement our Ad Units:
 >   - [Banner Ads](Banner-Ads)
