@@ -24,7 +24,7 @@ Then you can add dependencies for each required third party mediation SDK.
 <tbody>
     <tr align="center">
         <td rowspan="2">
-            <a href="https://cleveradssolutions.com/">
+            <a href="https://cleveradssolutions.com/" target="_blank" rel="noopener noreferrer">
                 <img src="https://img.shields.io/maven-central/v/com.cleveradssolutions/cas-sdk?label=CAS%20Core" alt="CAS childrens-online-privacy-protection-rule"></a>
         </td>
         <td>:white_check_mark:</td>
