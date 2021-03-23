@@ -9,7 +9,7 @@ Integrate one of the solutions: [Optimal Ads solution](Optimal-Ads-solution) or 
 Else add CAS core sdk to the dependencies section of your application.  
 Then you can add dependencies for each required third party mediation SDK.  
 
-> ⭐ To receive release updates, subscribe to [this repo](https://github.com/cleveradssolutions/CAS-Android/subscription).
+> ⭐ To receive release updates [![Subscribe](https://img.shields.io/github/watchers/cleveradssolutions/CAS-Android?label=Subscribe&style=social)](https://github.com/cleveradssolutions/CAS-Android/subscription)
 
 <table>
 <thead><tr>
