@@ -122,7 +122,7 @@ Then you can add dependencies for each required third party mediation SDK.
         <td>:white_check_mark:</td>
         <td>:white_check_mark:</td>
         <td><a href="https://www.superawesome.com/privacy-hub/privacy-policy/" target="_blank" rel="noopener noreferrer">Privacy Policy</a></td>
-        <td>:heavy_minus_sign:</td>
+        <td><a href="https://sa-mobile-sdk-android.superawesome.tv" target="_blank" rel="noopener noreferrer">Changelog</a></td>
     </tr>
     <tr>
         <td colspan="6"><code>implementation "tv.superawesome.sdk.publisher:superawesome:7.2.19"</code></td>
