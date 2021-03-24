@@ -152,7 +152,7 @@ Then you can add dependencies for each required third party mediation SDK.
         <td>:white_check_mark:</td>
         <td>:white_check_mark:</td>
         <td><a href="https://www.applovin.com/privacy/" target="_blank" rel="noopener noreferrer">Privacy Policy</a></td>
-        <td>:heavy_minus_sign:</td>
+        <td><a href="https://github.com/AppLovin/AppLovin-MAX-SDK-Android/releases" target="_blank" rel="noopener noreferrer">Changelog</a></td>
     </tr>
     <tr>
         <td colspan="6"><code>implementation "com.applovin:applovin-sdk:10.0.1"</code></td>
