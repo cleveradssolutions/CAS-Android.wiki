@@ -35,7 +35,7 @@ Then you can add dependencies for each required third party mediation SDK.
         <td><a href="https://github.com/cleveradssolutions/CAS-Android/releases" target="_blank" rel="noopener noreferrer">Changelog</a></td>
     </tr>
     <tr>
-        <td colspan="6"><code>implementation "com.cleveradssolutions:cas-sdk:2.1.2"</code></td>
+        <td colspan="6"><code>implementation "com.cleveradssolutions:cas-sdk:2.1.4"</code></td>
     </tr>
     <tr align="center">
         <td rowspan="2">
@@ -65,7 +65,7 @@ Then you can add dependencies for each required third party mediation SDK.
         <td><a href="https://github.com/Unity-Technologies/unity-ads-android/releases" target="_blank" rel="noopener noreferrer">Changelog</a></td>
     </tr>
     <tr>
-        <td colspan="6"><code>implementation "com.unity3d.ads:unity-ads:3.7.0"</code></td>
+        <td colspan="6"><code>implementation "com.unity3d.ads:unity-ads:3.7.1"</code></td>
     </tr>
     <tr align="center">
         <td rowspan="2">
@@ -80,7 +80,7 @@ Then you can add dependencies for each required third party mediation SDK.
         <td><a href="https://developers.ironsrc.com/ironsource-mobile/android/sdk-change-log/" target="_blank" rel="noopener noreferrer">Changelog</a></td>
     </tr>
     <tr>
-        <td colspan="6"><code>implementation "com.ironsource.sdk:mediationsdk:7.1.4"</code></td>
+        <td colspan="6"><code>implementation "com.ironsource.sdk:mediationsdk:7.1.4.1"</code></td>
     </tr>
     <tr align="center">
         <td rowspan="2">
@@ -95,7 +95,7 @@ Then you can add dependencies for each required third party mediation SDK.
         <td><a href="https://github.com/AdColony/AdColony-Android-SDK/blob/master/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Changelog</a></td>
     </tr>
     <tr>
-        <td colspan="6"><code>implementation "com.adcolony:sdk:4.4.1"</code></td>
+        <td colspan="6"><code>implementation "com.adcolony:sdk:4.5.0"</code></td>
     </tr>
     <tr align="center">
         <td rowspan="2">
@@ -155,22 +155,7 @@ Then you can add dependencies for each required third party mediation SDK.
         <td><a href="https://github.com/AppLovin/AppLovin-MAX-SDK-Android/releases" target="_blank" rel="noopener noreferrer">Changelog</a></td>
     </tr>
     <tr>
-        <td colspan="6"><code>implementation "com.applovin:applovin-sdk:10.0.1"</code></td>
-    </tr>
-    <tr align="center">
-        <td rowspan="2">
-            <a href="https://www.start.io/" target="_blank" rel="noopener noreferrer">
-                <img src="https://img.shields.io/maven-central/v/com.cleveradssolutions/startio?label=Start.Io" alt="Start.Io"></a>
-        </td>
-        <td>:white_check_mark:</td>
-        <td>:white_check_mark:</td>
-        <td>:white_check_mark:</td>
-        <td>:white_check_mark:</td>
-        <td><a href="https://www.start.io/policy/privacy-policy/" target="_blank" rel="noopener noreferrer">Privacy Policy</a></td>
-        <td>:heavy_minus_sign:</td>
-    </tr>
-    <tr>
-        <td colspan="6"><code>implementation "com.cleveradssolutions:startio:4.8.4.0"</code></td>
+        <td colspan="6"><code>implementation "com.applovin:applovin-sdk:10.1.2"</code></td>
     </tr>
     <tr align="center">
         <td rowspan="2">
@@ -185,12 +170,13 @@ Then you can add dependencies for each required third party mediation SDK.
         <td><a href="https://support.inmobi.com/monetize/download-sdk/android-changelogs" target="_blank" rel="noopener noreferrer">Changelog</a></td>
     </tr>
     <tr>
-        <td colspan="6"><code>implementation 'com.inmobi.monetization:inmobi-ads:9.1.6'</code></td>
+        <td colspan="6"><code>implementation 'com.inmobi.monetization:inmobi-ads:9.1.7'</code></td>
     </tr>
     <tr align="center">
         <td rowspan="2">
             <a href="https://www.facebook.com/business/marketing/audience-network" target="_blank" rel="noopener noreferrer">
                 <img src="https://img.shields.io/maven-central/v/com.facebook.android/audience-network-sdk?label=Audience%20Network" alt="Audience Network"></a>
+                <br><a href="#audience-network-bidding">#FAN Bidding</a>
         </td>
         <td>:white_check_mark:</td>
         <td>:white_check_mark:</td>
@@ -206,7 +192,7 @@ Then you can add dependencies for each required third party mediation SDK.
         <td rowspan="2">
             <a href="https://yandex.com/dev/mobile-ads/" target="_blank" rel="noopener noreferrer">
                 <img src="https://img.shields.io/maven-central/v/com.yandex.android/mobileads?label=Yandex%20Ads" alt="Yandex Ads"></a><br>
-                <a href="#yandex-metrica">Yandex Metrica</a>
+                <a href="#yandex-metrica">#Yandex Metrica</a>
         </td>
         <td>:white_check_mark:</td>
         <td>:white_check_mark:</td>
@@ -231,7 +217,7 @@ Then you can add dependencies for each required third party mediation SDK.
         <td><a href="https://developers.mopub.com/publishers/android/changelog/" target="_blank" rel="noopener noreferrer">Changelog</a></td>
     </tr>
     <tr>
-        <td colspan="6"><code>implementation 'com.mopub:mopub-sdk-banner:5.16.2+'</code><br><code>implementation 'com.mopub:mopub-sdk-fullscreen:5.16.2+'</code></td>
+        <td colspan="6"><code>implementation 'com.mopub:mopub-sdk-banner:5.16.4'</code><br><code>implementation 'com.mopub:mopub-sdk-fullscreen:5.16.4'</code></td>
     </tr>
     <tr align="center">
         <td rowspan="2">
@@ -246,7 +232,23 @@ Then you can add dependencies for each required third party mediation SDK.
         <td><a href="https://target.my.com/help/partners/androidhistory/en" target="_blank" rel="noopener noreferrer">Changelog</a></td>
     </tr>
     <tr>
-        <td colspan="6"><code>implementation 'com.my.target:mytarget-sdk:5.12.1'</code></td>
+        <td colspan="6"><code>implementation 'com.my.target:mytarget-sdk:5.12.2'</code></td>
+    </tr>
+    <tr align="center">
+        <td rowspan="2">
+            <a href="https://www.start.io/" target="_blank" rel="noopener noreferrer">
+                <img src="https://img.shields.io/maven-central/v/com.cleveradssolutions/startio?label=Start.Io" alt="Start.Io">
+            </a>
+        </td>
+        <td>:white_check_mark:</td>
+        <td>:white_check_mark:</td>
+        <td>:white_check_mark:</td>
+        <td>:white_check_mark:</td>
+        <td><a href="https://www.start.io/policy/privacy-policy/" target="_blank" rel="noopener noreferrer">Privacy Policy</a></td>
+        <td>:heavy_minus_sign:</td>
+    </tr>
+    <tr>
+        <td colspan="6"><code>implementation "com.cleveradssolutions:startio:4.8.4.0"</code></td>
     </tr>
     <tr align="center">
         <td rowspan="2">
@@ -262,6 +264,21 @@ Then you can add dependencies for each required third party mediation SDK.
     </tr>
     <tr>
         <td colspan="6"><code>implementation "com.cleveradssolutions:chartboost:8.2.0.0"</code></td>
+    </tr>
+    <tr align="center">
+        <td rowspan="2">
+            <a href="https://www.fyber.com/" target="_blank" rel="noopener noreferrer">
+                <img src="https://img.shields.io/maven-central/v/com.cleveradssolutions/fairbid?label=FairBid" alt="FairBid"></a>
+        </td>
+        <td>:white_check_mark:</td>
+        <td>:white_check_mark:</td>
+        <td>:white_check_mark:</td>
+        <td>:white_check_mark:</td>
+        <td><a href="https://www.fyber.com/privacy-policy/" target="_blank" rel="noopener noreferrer">Privacy Policy</a></td>
+        <td><a href="https://developer.fyber.com/hc/en-us/articles/360010834177-Marketplace-Android-Changelog" target="_blank" rel="noopener noreferrer">Changelog</a></td>
+    </tr>
+    <tr>
+        <td colspan="6"><code>implementation 'com.cleveradssolutions:fairbid:3.13.0.0'</code></td>
     </tr>
     <tr align="center">
         <td rowspan="2">
@@ -281,7 +298,7 @@ Then you can add dependencies for each required third party mediation SDK.
     <tr align="center">
         <td rowspan="2">
             <a href="https://www.fyber.com/" target="_blank" rel="noopener noreferrer">
-                <img src="https://img.shields.io/maven-central/v/com.cleveradssolutions/fyber?color=yellow&label=Fyber" alt="Fyber"></a>
+                <img src="https://img.shields.io/maven-central/v/com.cleveradssolutions/fyber?color=orange&label=Fyber" alt="Fyber"></a>
         </td>
         <td>:white_check_mark:</td>
         <td>:white_check_mark:</td>
