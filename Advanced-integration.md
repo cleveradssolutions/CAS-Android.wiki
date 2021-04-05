@@ -362,6 +362,10 @@ Tags:
 ![beta](https://img.shields.io/badge/beta-version-yellow)
 ![obsolete](https://img.shields.io/badge/obsolete-version-orange)
 
+## Audience Network Bidding
+Audience Network to become bidding only in 2021. Read more on [Audience Network blog post](https://www.facebook.com/audiencenetwork/news-and-insights/audience-network-to-become-bidding-only-beginning-with-ios-in-2021/).  
+To use the FAN Bidding, you need to add the FairBid dependency to your build gradle.
+
 ## Yandex Metrica
 Yandex Ads requires a Yandex App Metrica in dependencies.
 
