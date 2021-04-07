@@ -103,6 +103,8 @@ b.withMediationExtras(AdNetwork.YANDEXADS_GDPR_CONSENT, "0");
 
 ## Tapjoy
 User GDPR consent "1" is accepted and "0" is rejected to Tapjoy.
+User CCPA do not sell data "0" and "1" is use data in ad.
 ```java
 b.withMediationExtras(AdNetwork.TAPJOY_GDPR_CONSENT, "0");
+b.withMediationExtras(AdNetwork.TAPJOY_CCPA_OPTED_OUT, "0");
 ```
