@@ -108,3 +108,11 @@ User CCPA do not sell data "1" and "0" is use data in ad to Tapjoy.
 b.withMediationExtras(AdNetwork.TAPJOY_GDPR_CONSENT, "0");
 b.withMediationExtras(AdNetwork.TAPJOY_CCPA_OPTED_OUT, "0");
 ```
+
+## Fyber and FairBid
+User GDPR consent "1" is accepted and "0" is rejected to Fyber and FairBid.  
+User CCPA do not sell data "1" and "0" is use data in ad to Fyber and FairBid.
+```java
+b.withMediationExtras(AdNetwork.FYBER_GDPR_CONSENT, "0");
+b.withMediationExtras(AdNetwork.FYBER_CCPA_OPTED_OUT, "0");
+```
