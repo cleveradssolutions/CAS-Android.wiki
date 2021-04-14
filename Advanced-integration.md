@@ -278,7 +278,7 @@ Then you can add dependencies for each required third party mediation SDK.
         <td><a href="https://developer.fyber.com/hc/en-us/articles/360010834177-Marketplace-Android-Changelog" target="_blank" rel="noopener noreferrer">Changelog</a></td>
     </tr>
     <tr>
-        <td colspan="6"><code>implementation 'com.cleveradssolutions:fairbid:3.13.0.0'</code></td>
+        <td colspan="6"><code>implementation 'com.cleveradssolutions:fairbid:3.14.0.0'</code></td>
     </tr>
     <tr align="center">
         <td rowspan="2">
