@@ -70,7 +70,7 @@ Then you can add dependencies for each required third party mediation SDK.
     <tr align="center">
         <td rowspan="2">
             <a href="https://www.ironsrc.com/" target="_blank" rel="noopener noreferrer">
-                <img src="https://img.shields.io/maven-metadata/v?label=IronSource&metadataUrl=https%3A%2F%2Fjcenter.bintray.com%2Fcom%2Fironsource%2Fsdk%2Fmediationsdk%2Fmaven-metadata.xml" alt="IronSource"></a>
+                <img src="https://img.shields.io/maven-metadata/v?label=IronSource&metadataUrl=https%3A%2F%2Fdl.bintray.com%2Fironsource-mobile%2Fandroid-sdk%2Fcom%2Fironsource%2Fsdk%2Fmediationsdk%2Fmaven-metadata.xml" alt="IronSource"></a>
         </td>
         <td>:heavy_minus_sign:</td>
         <td>:white_check_mark:</td>
