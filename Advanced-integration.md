@@ -35,7 +35,7 @@ Then you can add dependencies for each required third party mediation SDK.
         <td><a href="https://github.com/cleveradssolutions/CAS-Android/releases" target="_blank" rel="noopener noreferrer">Changelog</a></td>
     </tr>
     <tr>
-        <td colspan="6"><code>implementation "com.cleveradssolutions:cas-sdk:2.1.4"</code></td>
+        <td colspan="6"><code>implementation "com.cleveradssolutions:cas-sdk:2.1.5"</code></td>
     </tr>
     <tr align="center">
         <td rowspan="2">
@@ -50,7 +50,7 @@ Then you can add dependencies for each required third party mediation SDK.
         <td><a href="https://developers.google.com/admob/android/rel-notes" target="_blank" rel="noopener noreferrer">Changelog</a></td>
     </tr>
     <tr>
-        <td colspan="6"><code>implementation "com.google.android.gms:play-services-ads:19.8.0"</code></td>
+        <td colspan="6"><code>implementation "com.google.android.gms:play-services-ads:20.0.0"</code></td>
     </tr>
     <tr align="center">
         <td rowspan="2">
@@ -80,7 +80,7 @@ Then you can add dependencies for each required third party mediation SDK.
         <td><a href="https://developers.ironsrc.com/ironsource-mobile/android/sdk-change-log/" target="_blank" rel="noopener noreferrer">Changelog</a></td>
     </tr>
     <tr>
-        <td colspan="6"><code>implementation "com.ironsource.sdk:mediationsdk:7.1.4.1"</code></td>
+        <td colspan="6"><code>implementation "com.ironsource.sdk:mediationsdk:7.1.5"</code></td>
     </tr>
     <tr align="center">
         <td rowspan="2">
@@ -110,7 +110,7 @@ Then you can add dependencies for each required third party mediation SDK.
         <td><a href="https://github.com/Kidoz-SDK/KIDOZ_Android_SDK_Example-Android-Studio/blob/master/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Changelog</a></td>
     </tr>
     <tr>
-        <td colspan="6"><code>implementation "com.kidoz.sdk:KidozSDK:8.9.0"</code></td>
+        <td colspan="6"><code>implementation "com.kidoz.sdk:KidozSDK:8.9.1"</code></td>
     </tr>
     <tr align="center">
         <td rowspan="2">
