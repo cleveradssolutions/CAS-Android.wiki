@@ -248,7 +248,7 @@ Then you can add dependencies for each required third party mediation SDK.
         <td>:heavy_minus_sign:</td>
     </tr>
     <tr>
-        <td colspan="6"><code>implementation "com.cleveradssolutions:startio:4.8.2.1"</code></td>
+        <td colspan="6"><code>implementation "com.cleveradssolutions:startio:4.8.4.1"</code></td>
     </tr>
     <tr align="center">
         <td rowspan="2">
@@ -263,7 +263,7 @@ Then you can add dependencies for each required third party mediation SDK.
         <td><a href="https://answers.chartboost.com/en-us/child_article/android-amazon" target="_blank" rel="noopener noreferrer">Changelog</a></td>
     </tr>
     <tr>
-        <td colspan="6"><code>implementation "com.cleveradssolutions:chartboost:8.2.0.0"</code></td>
+        <td colspan="6"><code>implementation "com.cleveradssolutions:chartboost:8.2.0.1"</code></td>
     </tr>
     <tr align="center">
         <td rowspan="2">
@@ -278,7 +278,7 @@ Then you can add dependencies for each required third party mediation SDK.
         <td><a href="https://developer.fyber.com/hc/en-us/articles/360010834177-Marketplace-Android-Changelog" target="_blank" rel="noopener noreferrer">Changelog</a></td>
     </tr>
     <tr>
-        <td colspan="6"><code>implementation 'com.cleveradssolutions:fairbid:3.14.0.0'</code></td>
+        <td colspan="6"><code>implementation 'com.cleveradssolutions:fairbid:3.14.1.1'</code></td>
     </tr>
     <tr align="center">
         <td rowspan="2">
@@ -293,7 +293,7 @@ Then you can add dependencies for each required third party mediation SDK.
         <td><a href="https://dev.tapjoy.com/en/android-sdk/Changelog/" target="_blank" rel="noopener noreferrer">Changelog</a></td>
     </tr>
     <tr>
-        <td colspan="6"><code>implementation "com.cleveradssolutions:tapjoy:12.8.0.0"</code></td>
+        <td colspan="6"><code>implementation "com.cleveradssolutions:tapjoy:12.8.0.1"</code></td>
     </tr>
     <tr align="center">
         <td rowspan="2">
@@ -323,7 +323,7 @@ Then you can add dependencies for each required third party mediation SDK.
         <td><a href="https://github.com/mobfox/mfx-android-sdk/releases/" target="_blank" rel="noopener noreferrer">Changelog</a></td>
     </tr>
     <tr>
-        <td colspan="6"><code>implementation 'com.cleveradssolutions:mobfox:4.3.2.0'</code></td>
+        <td colspan="6"><code>implementation 'com.cleveradssolutions:mobfox:4.3.2.1'</code></td>
     </tr>
     <tr align="center">
         <td rowspan="2">
