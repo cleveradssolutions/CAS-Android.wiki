@@ -35,7 +35,7 @@ Then you can add dependencies for each required third party mediation SDK.
         <td><a href="https://github.com/cleveradssolutions/CAS-Android/releases" target="_blank" rel="noopener noreferrer">Changelog</a></td>
     </tr>
     <tr>
-        <td colspan="6"><code>implementation "com.cleveradssolutions:cas-sdk:2.1.5"</code></td>
+        <td colspan="6"><code>implementation "com.cleveradssolutions:cas-sdk:2.1.6"</code></td>
     </tr>
     <tr align="center">
         <td rowspan="2">
