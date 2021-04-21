@@ -35,7 +35,7 @@ Then you can add dependencies for each required third party mediation SDK.
         <td><a href="https://github.com/cleveradssolutions/CAS-Android/releases" target="_blank" rel="noopener noreferrer">Changelog</a></td>
     </tr>
     <tr>
-        <td colspan="6"><code>implementation "com.cleveradssolutions:cas-sdk:2.1.6"</code></td>
+        <td colspan="6"><code>implementation "com.cleveradssolutions:cas-sdk:2.1.7"</code></td>
     </tr>
     <tr align="center">
         <td rowspan="2">
@@ -110,7 +110,7 @@ Then you can add dependencies for each required third party mediation SDK.
         <td><a href="https://github.com/Kidoz-SDK/KIDOZ_Android_SDK_Example-Android-Studio/blob/master/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Changelog</a></td>
     </tr>
     <tr>
-        <td colspan="6"><code>implementation "com.kidoz.sdk:KidozSDK:8.9.1"</code></td>
+        <td colspan="6"><code>implementation "com.kidoz.sdk:KidozSDK:8.9.0"</code></td>
     </tr>
     <tr align="center">
         <td rowspan="2">
@@ -186,7 +186,7 @@ Then you can add dependencies for each required third party mediation SDK.
         <td><a href="https://developers.facebook.com/docs/audience-network/changelog-android" target="_blank" rel="noopener noreferrer">Changelog</a></td>
     </tr>
     <tr>
-        <td colspan="6"><code>implementation "com.facebook.android:audience-network-sdk:6.3.0"</code></td>
+        <td colspan="6"><code>implementation "com.facebook.android:audience-network-sdk:6.4.0"</code></td>
     </tr>
     <tr align="center">
         <td rowspan="2">
