@@ -25,6 +25,15 @@ repositories {
 }
 ```
 
+#### ⚠️ Please ignore the following Android Studio warning.
+```
+Please remove usages of `jcenter()` Maven repository from your build scripts and migrate your build to other Maven repositories.
+This repository is deprecated and it will be shut down in the future. 
+```
+Some networks did not have time for migrate to alternative maven. Such as Kidoz and Unity Ads.  
+We will keep you informed.
+
+
 ## Migrate to AndroidX 
 As of SDK 18.0.0, Google migrated from Android Support Libraries to Jetpack (AndroidX) Libraries. Refer to the [Google Play services release notes](https://developers.google.com/android/guides/releases#june_17_2019) for more information.  
 
