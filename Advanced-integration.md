@@ -248,7 +248,7 @@ Then you can add dependencies for each required third party mediation SDK.
         <td>:heavy_minus_sign:</td>
     </tr>
     <tr>
-        <td colspan="6"><code>implementation 'com.cleveradssolutions:startio:4.8.4.1'</code></td>
+        <td colspan="6"><code>implementation 'com.cleveradssolutions:startio:4.8.7.0'</code></td>
     </tr>
     <tr align="center">
         <td rowspan="2">
