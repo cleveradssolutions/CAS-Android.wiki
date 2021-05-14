@@ -14,13 +14,12 @@ Add the following to your app’s **build.gradle** file inside `repositories` bl
 ```gradle
 repositories {
      google()
-     jcenter()
      mavenCentral()
-     maven { url "https://jitpack.io" }
-     maven { url "https://dl.bintray.com/ironsource-mobile/android-sdk" }
+     jcenter() // Still used by Kidoz and Unity Ads
+     maven { url "https://android-sdk.is.com/" }
      maven { url "https://dl.bintray.com/superawesome/SuperAwesomeSDK" }
-     maven { url "https://chartboostmobile.bintray.com/Chartboost" }
      maven { url "https://sdk.tapjoy.com/" }
+     maven { url  "https://dl-maven-android.mintegral.com/repository/mbridge_android_sdk_oversea" }
       ...
 }
 ```
