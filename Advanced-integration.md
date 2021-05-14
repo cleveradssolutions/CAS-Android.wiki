@@ -202,7 +202,7 @@ Then you can add dependencies for each required third party mediation SDK.
         <td><a href="https://github.com/yandexmobile/yandex-ads-sdk-android/blob/master/SDK/mobileads/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Changelog</a></td>
     </tr>
     <tr>
-        <td colspan="6"><code>implementation "com.yandex.android:mobileads:4.0.0"</code><br><code>implementation "com.yandex.android:mobmetricalib:3.18.0"</code></td>
+        <td colspan="6"><code>implementation "com.yandex.android:mobileads:4.1.0"</code><br><code>implementation "com.yandex.android:mobmetricalib:3.18.0"</code></td>
     </tr>
     <tr align="center">
         <td rowspan="2">
