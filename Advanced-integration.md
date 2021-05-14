@@ -35,7 +35,7 @@ Then you can add dependencies for each required third party mediation SDK.
         <td><a href="https://github.com/cleveradssolutions/CAS-Android/releases" target="_blank" rel="noopener noreferrer">Changelog</a></td>
     </tr>
     <tr>
-        <td colspan="6"><code>implementation "com.cleveradssolutions:cas-sdk:2.1.7"</code></td>
+        <td colspan="6"><code>implementation "com.cleveradssolutions:cas-sdk:2.2.0"</code></td>
     </tr>
     <tr align="center">
         <td rowspan="2">
@@ -50,7 +50,7 @@ Then you can add dependencies for each required third party mediation SDK.
         <td><a href="https://developers.google.com/admob/android/rel-notes" target="_blank" rel="noopener noreferrer">Changelog</a></td>
     </tr>
     <tr>
-        <td colspan="6"><code>implementation "com.google.android.gms:play-services-ads:20.0.0"</code></td>
+        <td colspan="6"><code>implementation "com.google.android.gms:play-services-ads:20.1.0"</code></td>
     </tr>
     <tr align="center">
         <td rowspan="2">
@@ -80,7 +80,7 @@ Then you can add dependencies for each required third party mediation SDK.
         <td><a href="https://developers.ironsrc.com/ironsource-mobile/android/sdk-change-log/" target="_blank" rel="noopener noreferrer">Changelog</a></td>
     </tr>
     <tr>
-        <td colspan="6"><code>implementation "com.ironsource.sdk:mediationsdk:7.1.5.1"</code></td>
+        <td colspan="6"><code>implementation 'com.ironsource.sdk:mediationsdk:7.1.5.1'</code></td>
     </tr>
     <tr align="center">
         <td rowspan="2">
@@ -110,7 +110,7 @@ Then you can add dependencies for each required third party mediation SDK.
         <td><a href="https://github.com/Kidoz-SDK/KIDOZ_Android_SDK_Example-Android-Studio/blob/master/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Changelog</a></td>
     </tr>
     <tr>
-        <td colspan="6"><code>implementation "com.kidoz.sdk:KidozSDK:8.9.0"</code></td>
+        <td colspan="6"><code>implementation 'com.kidoz.sdk:KidozSDK:8.9.1'</code></td>
     </tr>
     <tr align="center">
         <td rowspan="2">
@@ -155,7 +155,7 @@ Then you can add dependencies for each required third party mediation SDK.
         <td><a href="https://github.com/AppLovin/AppLovin-MAX-SDK-Android/releases" target="_blank" rel="noopener noreferrer">Changelog</a></td>
     </tr>
     <tr>
-        <td colspan="6"><code>implementation "com.applovin:applovin-sdk:10.1.2"</code></td>
+        <td colspan="6"><code>implementation "com.applovin:applovin-sdk:10.2.1"</code></td>
     </tr>
     <tr align="center">
         <td rowspan="2">
@@ -170,7 +170,7 @@ Then you can add dependencies for each required third party mediation SDK.
         <td><a href="https://support.inmobi.com/monetize/download-sdk/android-changelogs" target="_blank" rel="noopener noreferrer">Changelog</a></td>
     </tr>
     <tr>
-        <td colspan="6"><code>implementation 'com.inmobi.monetization:inmobi-ads:9.1.7'</code></td>
+        <td colspan="6"><code>implementation 'com.inmobi.monetization:inmobi-ads:9.1.9'</code></td>
     </tr>
     <tr align="center">
         <td rowspan="2">
@@ -217,7 +217,7 @@ Then you can add dependencies for each required third party mediation SDK.
         <td><a href="https://developers.mopub.com/publishers/android/changelog/" target="_blank" rel="noopener noreferrer">Changelog</a></td>
     </tr>
     <tr>
-        <td colspan="6"><code>implementation 'com.mopub:mopub-sdk-banner:5.16.4'</code><br><code>implementation 'com.mopub:mopub-sdk-fullscreen:5.16.4'</code></td>
+        <td colspan="6"><code>implementation 'com.mopub:mopub-sdk-banner:5.17.0'</code><br><code>implementation 'com.mopub:mopub-sdk-fullscreen:5.17.0'</code></td>
     </tr>
     <tr align="center">
         <td rowspan="2">
@@ -248,7 +248,7 @@ Then you can add dependencies for each required third party mediation SDK.
         <td>:heavy_minus_sign:</td>
     </tr>
     <tr>
-        <td colspan="6"><code>implementation "com.cleveradssolutions:startio:4.8.4.1"</code></td>
+        <td colspan="6"><code>implementation 'com.cleveradssolutions:startio:4.8.4.1'</code></td>
     </tr>
     <tr align="center">
         <td rowspan="2">
@@ -263,7 +263,7 @@ Then you can add dependencies for each required third party mediation SDK.
         <td><a href="https://answers.chartboost.com/en-us/child_article/android-amazon" target="_blank" rel="noopener noreferrer">Changelog</a></td>
     </tr>
     <tr>
-        <td colspan="6"><code>implementation "com.cleveradssolutions:chartboost:8.2.0.1"</code></td>
+        <td colspan="6"><code>implementation 'com.cleveradssolutions:chartboost:8.2.0.2'</code></td>
     </tr>
     <tr align="center">
         <td rowspan="2">
@@ -278,7 +278,7 @@ Then you can add dependencies for each required third party mediation SDK.
         <td><a href="https://developer.fyber.com/hc/en-us/articles/360010834177-Marketplace-Android-Changelog" target="_blank" rel="noopener noreferrer">Changelog</a></td>
     </tr>
     <tr>
-        <td colspan="6"><code>implementation 'com.cleveradssolutions:fairbid:3.14.1.1'</code></td>
+        <td colspan="6"><code>implementation 'com.fyber:fairbid-sdk:3.14.2'</code></td>
     </tr>
     <tr align="center">
         <td rowspan="2">
