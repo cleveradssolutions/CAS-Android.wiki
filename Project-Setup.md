@@ -28,8 +28,7 @@ repositories {
 > Please remove usages of `jcenter()` Maven repository from your build scripts and migrate your build to other Maven repositories.  
 > This repository is deprecated and it will be shut down in the future.  
 
-Some networks did not have time for migrate to alternative maven. Such as Kidoz and Unity Ads.  
-We will keep you informed.
+Some networks did not have time for migrate to alternative maven. Such as Kidoz. We will keep you informed.
 
 
 ## Migrate to AndroidX 
