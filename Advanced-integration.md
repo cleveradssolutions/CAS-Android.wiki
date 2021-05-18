@@ -14,7 +14,7 @@ Then you can add dependencies for each required third party mediation SDK.
 <table>
 <thead>
 <tr>
-    <th>Mediation</th>
+    <th>Ad Source</th>
     <th>Banner</th>
     <th>Interstitial</th>
     <th>Rewarded</th>
