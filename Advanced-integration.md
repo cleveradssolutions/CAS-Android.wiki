@@ -35,7 +35,7 @@ Then you can add dependencies for each required third party mediation SDK.
         <td><a href="https://github.com/cleveradssolutions/CAS-Android/releases" target="_blank" rel="noopener noreferrer">Changelog</a></td>
     </tr>
     <tr>
-        <td colspan="6"><code>implementation "com.cleveradssolutions:cas-sdk:2.2.1"</code></td>
+        <td colspan="6"><code>implementation "com.cleveradssolutions:cas-sdk:2.2.2"</code></td>
     </tr>
     <tr align="center">
         <td rowspan="2">
@@ -95,7 +95,7 @@ Then you can add dependencies for each required third party mediation SDK.
         <td><a href="https://github.com/AdColony/AdColony-Android-SDK/blob/master/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Changelog</a></td>
     </tr>
     <tr>
-        <td colspan="6"><code>implementation "com.adcolony:sdk:4.5.0"</code></td>
+        <td colspan="6"><code>implementation "com.adcolony:sdk:4.4.1"</code></td>
     </tr>
     <tr align="center">
         <td rowspan="2">
@@ -125,7 +125,7 @@ Then you can add dependencies for each required third party mediation SDK.
         <td><a href="https://sa-mobile-sdk-android.superawesome.tv" target="_blank" rel="noopener noreferrer">Changelog</a></td>
     </tr>
     <tr>
-        <td colspan="6"><code>implementation "tv.superawesome.sdk.publisher:superawesome:7.2.19"</code></td>
+        <td colspan="6"><code>implementation "tv.superawesome.sdk.publisher:superawesome:7.2.20"</code></td>
     </tr>
     <tr align="center">
         <td rowspan="2">
@@ -186,7 +186,7 @@ Then you can add dependencies for each required third party mediation SDK.
         <td><a href="https://developers.facebook.com/docs/audience-network/changelog-android" target="_blank" rel="noopener noreferrer">Changelog</a></td>
     </tr>
     <tr>
-        <td colspan="6"><code>implementation "com.facebook.android:audience-network-sdk:6.4.0"</code></td>
+        <td colspan="6"><code>implementation "com.facebook.android:audience-network-sdk:6.5.0"</code></td>
     </tr>
     <tr align="center">
         <td rowspan="2">
