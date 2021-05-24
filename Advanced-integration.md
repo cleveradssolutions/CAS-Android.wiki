@@ -304,7 +304,7 @@ Then you can add dependencies for each required third party mediation SDK.
     <td rowspan="2">
         <a href="https://www.mintegral.com/">Mintegral</a>
     </td>
-    <td>:heavy_minus_sign:</td>
+    <td>:white_check_mark:</td>
     <td>:white_check_mark:</td>
     <td>:white_check_mark:</td>
     <td>:white_check_mark:</td>
