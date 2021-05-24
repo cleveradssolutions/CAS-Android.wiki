@@ -347,8 +347,10 @@ Attention. You should take into account some features of the AppMetrica library 
 The code in the `Application.onCreate()` method runs for all processes. If you encounter an initialization error after integrating a third-party library (such as Clever Ads Solutions), make sure that the third-party library is initialized only in the main process. For more information, see [Error descriptions](https://yandex.ru/dev/appmetrica/doc/mobile-sdk-dg/concepts/android-errors.html).
 
 ## MoPub do not comply with COPPA
-Publisher may not provide MoPub with data from end users under age 13. Publisher Partners must not register for MoPub’s services using this website if any of their apps are either: (1) directed to children under age 13 (even if children are not the app’s primary audience), or (2) collect information from children that Publisher Partners know are under age 13.  
-Learn more about [MoPub and COPPA](https://developers.mopub.com/publishers/get-started/).
+Publisher may not provide MoPub with data from end users under age 13. Publisher Partners must not register for MoPub’s services using this website if any of their apps are either: (1) directed to children under age 13 (even if children are not the app’s primary audience), or (2) collect information from children that Publisher Partners know are under age 13. Learn more about [MoPub and COPPA](https://developers.mopub.com/publishers/get-started/).
+
+CAS SDK will limit the use of MoPub if it is clearly not specified like `NotChildren` audience.  
+Learn more about [COPPA and EEA Compliance](Privacy-Laws#coppa-and-eea-compliance).
 
 ***
 > **What’s Next?**  
