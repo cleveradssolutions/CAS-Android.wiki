@@ -73,28 +73,46 @@ dependencies {
 > You can read more about MultiDex on the [Android Deleveloper page](https://developer.android.com/studio/build/multidex).
 
 ## Manifest Permissions
-Add the following permissions to your AndroidManifest.xml file inside the manifest tag but outside the <application> tag:
+Add the following permissions to your `AndroidManifest.xml` file inside the `<manifest>` tag but outside the `<application>` tag:
 ```xml
 <manifest>
  <uses-permission android:name="android.permission.INTERNET" />
  <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
  <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+ <application></application>
 </manifest>
 ```
-#### Optional Permissions
-This permission is used for certain ads that vibrate during play. This is a normal level permission, so this permission just needs to be defined in the manifest to enable this ad feature.
+### Optional permissions
+`VIBRATE` permission is used for certain ads that vibrate during play. This is a normal level permission, so this permission just needs to be defined in the manifest to enable this ad feature.
 ```xml
-<uses-permission android:name="android.permission.VIBRATE" />
+<manifest>
+ <uses-permission android:name="android.permission.VIBRATE" />
+</manifest>
 ```
-This permission is used for certain ads that allow the user to save a screenshot to their phone. 
+`ACCESS_COARSE_LOCATION` or `ACCESS_FINE_LOCATION` permissions is not a mandatory permission, however, including it will enable accurate ad targeting.
+```xml
+<manifest>
+ <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+ <!-- OR -->
+ <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+</manifest>
+```
+`WRITE_EXTERNAL_STORAGE` permission is used for certain ads that allow the user to save a screenshot to their phone. 
 Note that with this permission on devices running Android 6.0 (API 23) or higher, this permission must be requested from the user. 
 See [Requesting Permissions](https://developer.android.com/training/permissions/requesting) for more details. 
 ```xml
-<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+<manifest>
+ <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+</manifest>
 ```
-This permission is not a mandatory permission, however, including it will enable accurate ad targeting.
+### Included permissions in SDK
+Sometimes permissions are included in the partner SDK’s internal AndroidManifest.  
+To remove a specific embedded permission (for example, ACCESS_COARSE_LOCATION), add the following tag to your top level AndroidManifest during integration:
 ```xml
-<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+<manifest>
+  <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" tools:node="remove" />
+  <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" tools:node="remove"/>
+</manifest>
 ```
 
 ## Add own settings file
