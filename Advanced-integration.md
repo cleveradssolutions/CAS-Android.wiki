@@ -314,7 +314,7 @@ Then you can add dependencies for each required third party mediation SDK.
 </tr>
 <tr>
     <td colspan="6">
-        <code>implementation 'com.cleveradssolutions:mintegral:15.5.2.0'</code>
+        <code>implementation 'com.cleveradssolutions:mintegral:15.5.21.0'</code>
     </td>
 </tr>
 <tr align="center">
