@@ -15,7 +15,7 @@ Add the following to your app’s **build.gradle** file inside `repositories` bl
 repositories {
      google()
      mavenCentral()
-     jcenter() // Still used by Kidoz and Unity Ads
+     jcenter() // Still used by Kidoz
      maven { url "https://android-sdk.is.com/" }
      maven { url "https://dl.bintray.com/superawesome/SuperAwesomeSDK" }
      maven { url "https://sdk.tapjoy.com/" }
