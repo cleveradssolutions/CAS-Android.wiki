@@ -4,7 +4,7 @@
 Add solution to the dependencies section of your application:
 ```gradle
 dependencies {
-    implementation 'com.cleveradssolutions:cas:2.2.2'
+    implementation 'com.cleveradssolutions:cas:2.2.4'
 }
 ```
 
