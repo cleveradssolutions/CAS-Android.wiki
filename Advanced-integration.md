@@ -37,7 +37,7 @@ Then you can add dependencies for each required third party mediation SDK.
 </tr>
 <tr>
     <td colspan="6">
-        <code>implementation 'com.cleveradssolutions:cas-sdk:2.2.2'</code>
+        <code>implementation 'com.cleveradssolutions:cas-sdk:2.2.4'</code>
     </td>
 </tr>
 <tr align="center">
@@ -69,7 +69,7 @@ Then you can add dependencies for each required third party mediation SDK.
 </tr>
 <tr>
     <td colspan="6">
-        <code>implementation 'com.unity3d.ads:unity-ads:3.7.1'</code>
+        <code>implementation 'com.unity3d.ads:unity-ads:3.7.2'</code>
     </td>
 </tr>
 <tr align="center">
@@ -85,7 +85,7 @@ Then you can add dependencies for each required third party mediation SDK.
 </tr>
 <tr>
     <td colspan="6">
-        <code>implementation 'com.ironsource.sdk:mediationsdk:7.1.5.1'</code>
+        <code>implementation 'com.ironsource.sdk:mediationsdk:7.1.6'</code>
     </td>
 </tr>
 <tr align="center">
@@ -165,7 +165,7 @@ Then you can add dependencies for each required third party mediation SDK.
 </tr>
 <tr>
     <td colspan="6">
-        <code>implementation 'com.applovin:applovin-sdk:10.2.1'</code>
+        <code>implementation 'com.applovin:applovin-sdk:10.3.0'</code>
     </td>
 </tr>
 <tr align="center">
