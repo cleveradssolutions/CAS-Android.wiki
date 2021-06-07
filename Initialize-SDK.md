@@ -18,7 +18,7 @@ class MainApplication extends Application implements OnInitializationListener{
       super.onCreate();
       // Configure AdsSettings before initialize
       manager = CAS.buildManager()
-                   .withManagerId(own_identifier)
+                   .withManagerId(BuildConfig.APPLICATION_ID)
                    .withInitListener(this)       // OnInitializationListener implementation
                    .withEnabledAdTypes(AdTypeFlags.Everything)
                    .withTestAdMode(isTestBuild)
