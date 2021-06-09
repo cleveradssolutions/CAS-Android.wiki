@@ -15,21 +15,14 @@ Add the following to your app’s **build.gradle** file inside `repositories` bl
 repositories {
      google()
      mavenCentral()
-     jcenter() // Still used by Kidoz
      maven { url "https://android-sdk.is.com/" }
-     maven { url "https://dl.bintray.com/superawesome/SuperAwesomeSDK" }
      maven { url "https://sdk.tapjoy.com/" }
-     maven { url  "https://dl-maven-android.mintegral.com/repository/mbridge_android_sdk_oversea" }
+     maven { url "https://dl-maven-android.mintegral.com/repository/mbridge_android_sdk_oversea" }
+     maven { url "https://dl.bintray.com/superawesome/SuperAwesomeSDK" }
+     maven { url "https://aa-sdk.s3-eu-west-1.amazonaws.com/android_repo" }
       ...
 }
 ```
-
-#### ⚠️ Please ignore the following Android Studio warning.
-> Please remove usages of `jcenter()` Maven repository from your build scripts and migrate your build to other Maven repositories.  
-> This repository is deprecated and it will be shut down in the future.  
-
-Some networks did not have time for migrate to alternative maven. Such as Kidoz. We will keep you informed.
-
 
 ## Migrate to AndroidX 
 As of SDK 18.0.0, Google migrated from Android Support Libraries to Jetpack (AndroidX) Libraries. Refer to the [Google Play services release notes](https://developers.google.com/android/guides/releases#june_17_2019) for more information.  
