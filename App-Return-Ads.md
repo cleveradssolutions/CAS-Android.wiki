@@ -1,7 +1,7 @@
 > :zap: Before you start  
 > Make sure you have correctly [Initialize SDK](Initialize-SDK). 
 
-- [Enable an ad](#enable-an-ad)
+- [Enable the ad](#enable-the-ad)
 - [Disable the ad](#disable-the-ad)
 - [Skip next return](#skip-next-return)
 ***
@@ -10,7 +10,7 @@ The Return Ads which is displayed once the user returns to your application afte
 To minimize the intrusiveness, short time periods are ignored.  
 Return ads are disabled by default.
 
-### Enable an ad
+### Enable the ad
 If you want to enable the Return Ads, simply pass AdCallback as the parameter of the method.
 ```java
 manager.enableAppReturnAds(new AdCallback(){...})
