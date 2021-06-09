@@ -37,7 +37,7 @@ Then you can add dependencies for each required third party mediation SDK.
 </tr>
 <tr>
     <td colspan="6">
-        <code>implementation 'com.cleveradssolutions:cas-sdk:2.2.4'</code>
+        <code>implementation 'com.cleveradssolutions:cas-sdk:2.3.0'</code>
     </td>
 </tr>
 <tr align="center">
@@ -53,7 +53,7 @@ Then you can add dependencies for each required third party mediation SDK.
 </tr>
 <tr>
     <td colspan="6">
-        <code>implementation 'com.google.android.gms:play-services-ads:20.1.0'</code>
+        <code>implementation 'com.google.android.gms:play-services-ads:20.2.0'</code>
     </td>
 </tr>
 <tr align="center">
@@ -117,7 +117,7 @@ Then you can add dependencies for each required third party mediation SDK.
 </tr>
 <tr>
     <td colspan="6">
-        <code>implementation 'com.kidoz.sdk:KidozSDK:8.9.1'</code>
+        <code>implementation 'com.cleveradssolutions:kidoz:8.9.2'</code>
     </td>
 </tr>
 <tr align="center">
@@ -133,6 +133,9 @@ Then you can add dependencies for each required third party mediation SDK.
 </tr>
 <tr>
     <td colspan="6">
+        For Kotlin runtime 1.5.0 and newer:<br>
+        <code>implementation 'tv.superawesome.sdk.publisher:superawesome:8.1.2'</code><br>
+        For Kotlin runtime older than 1.5.0:<br>
         <code>implementation 'tv.superawesome.sdk.publisher:superawesome:7.2.20'</code>
     </td>
 </tr>
@@ -207,7 +210,7 @@ Then you can add dependencies for each required third party mediation SDK.
         <a href="#yandex-metrica">#Yandex Metrica</a>
     </td>
     <td>:white_check_mark:</td>
-    <td>:white_check_mark:</td>
+    <td>:heavy_minus_sign:</td>
     <td>:heavy_minus_sign:</td>
     <td>:white_check_mark:</td>
     <td><a href="https://yandex.com/legal/mobileads_sdk_agreement/">Privacy Policy</a></td>
@@ -215,7 +218,7 @@ Then you can add dependencies for each required third party mediation SDK.
 </tr>
 <tr>
     <td colspan="6">
-        <code>implementation 'com.yandex.android:mobileads:4.1.0'</code><br>
+        <code>implementation 'com.yandex.android:mobileads:4.1.1'</code><br>
         <code>implementation 'com.yandex.android:mobmetricalib:3.18.0'</code>
     </td>
 </tr>
@@ -250,7 +253,7 @@ Then you can add dependencies for each required third party mediation SDK.
 </tr>
 <tr>
     <td colspan="6">
-        <code>implementation 'com.my.target:mytarget-sdk:5.12.2'</code>
+        <code>implementation 'com.my.target:mytarget-sdk:5.12.3'</code>
     </td>
 </tr>
 <tr align="center">
@@ -266,7 +269,7 @@ Then you can add dependencies for each required third party mediation SDK.
 </tr>
 <tr>
     <td colspan="6">
-        <code>implementation 'com.cleveradssolutions:startio:4.8.7.0'</code>
+        <code>implementation 'com.cleveradssolutions:startio:4.8.9.0'</code>
     </td>
 </tr>
 <tr align="center">
@@ -282,7 +285,7 @@ Then you can add dependencies for each required third party mediation SDK.
 </tr>
 <tr>
     <td colspan="6">
-        <code>implementation 'com.cleveradssolutions:chartboost:8.2.0.2'</code>
+        <code>implementation 'com.cleveradssolutions:chartboost:8.2.1.0'</code>
     </td>
 </tr>
 <tr align="center">
@@ -298,7 +301,7 @@ Then you can add dependencies for each required third party mediation SDK.
 </tr>
 <tr>
     <td colspan="6">
-        <code>implementation 'com.fyber:fairbid-sdk:3.14.2'</code>
+        <code>implementation 'com.fyber:fairbid-sdk:3.15.1'</code>
     </td>
 </tr>
 <tr align="center">
@@ -314,23 +317,7 @@ Then you can add dependencies for each required third party mediation SDK.
 </tr>
 <tr>
     <td colspan="6">
-        <code>implementation 'com.cleveradssolutions:mintegral:15.5.21.0'</code>
-    </td>
-</tr>
-<tr align="center">
-    <td rowspan="2">
-        <a href="https://www.tapjoy.com/">Tapjoy(beta)</a>
-    </td>
-    <td>:heavy_minus_sign:</td>
-    <td>:white_check_mark:</td>
-    <td>:white_check_mark:</td>
-    <td>:white_check_mark:</td>
-    <td><a href="https://www.tapjoy.com/legal/players/privacy-policy/">Privacy Policy</a></td>
-    <td><a href="https://dev.tapjoy.com/en/android-sdk/Changelog/">Changelog</a></td>
-</tr>
-<tr>
-    <td colspan="6">
-        <code>implementation 'com.cleveradssolutions:tapjoy:12.8.0.1'</code>
+        <code>implementation 'com.cleveradssolutions:mintegral:15.5.31.0'</code>
     </td>
 </tr>
 </tbody>
