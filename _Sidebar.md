@@ -1,12 +1,14 @@
-[**Project Setup**](Project-Setup)  
+**Integration**
+- [Project Setup](Project-Setup)  
 - [Optimal Ads solution](Optimal-Ads-solution)
 - [Families Ads solution](Families-Ads-solution)
 - [Cross Promotion](Cross-promotion) 
 - [Advanced integration](Advanced-integration)
+- [Verify Integration](Verify-Integration)
 
-[**Implementation**](Implementation)  
+**Implementation**
+- [Import](Implementation)  
 - [Configuring SDK](Configuring-SDK)
-- [Privacy Laws](Privacy-Laws)
 - [Initialize SDK](Initialize-SDK)
 - Ad Units
   - [Banner](Banner-Ads)
@@ -15,6 +17,8 @@
   - [App Return](App-Return-Ads)
   - [App Open](App-Open-Ads)
 - [Ad Content Callback](Ad-Content-Callback)
+
+**Advanced Settings**
+- [Privacy Laws (GDPR,CCPA,COPPA)](Privacy-Laws)
 - [Configuring Last Page Ad](Configuring-Last-Page-Ad)
-- [Verify Integration](Verify-Integration)
 - [Mediation Extras](Mediation-Extras)
