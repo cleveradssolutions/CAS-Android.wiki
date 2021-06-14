@@ -16,7 +16,6 @@ repositories {
      google()
      mavenCentral()
      maven { url "https://android-sdk.is.com/" }
-     maven { url "https://sdk.tapjoy.com/" }
      maven { url "https://dl-maven-android.mintegral.com/repository/mbridge_android_sdk_oversea" }
      maven { url "https://dl.bintray.com/superawesome/SuperAwesomeSDK" }
      maven { url "https://aa-sdk.s3-eu-west-1.amazonaws.com/android_repo" }
