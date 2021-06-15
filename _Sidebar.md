@@ -1,6 +1,6 @@
 **Integration**
 - [Project Setup](Project-Setup)  
-- **Dependencies**
+- Dependencies
   - [Optimal Ads solution](Optimal-Ads-solution)
   - [Families Ads solution](Families-Ads-solution)
   - [Cross Promotion](Cross-promotion) 
