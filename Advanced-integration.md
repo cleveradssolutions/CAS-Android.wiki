@@ -353,5 +353,5 @@ To remove the embedded permission, add the following tag to your top level `Andr
 > 
 > - Start your [Cross promotion](Cross-promotion) campaign with Clever Ads Solutions.
 > - Follow our integration guides and configure our sdk:
->   - [Configuring SDK](Configuring-SDK)
+>   - [Initialize Manager](Initialize-SDK)
 > - [Verify your integration](Verify-Integration)
