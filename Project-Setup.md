@@ -111,6 +111,8 @@ To remove a specific embedded permission (for example, ACCESS_COARSE_LOCATION), 
 
 1. Follow the [link](http://psvpromo.psvgamestudio.com/cas-settings.php) to download a **cas_settings[own_id].json** file and drop into the `src/res/raw/` folder of your project.  
 
+> ⚠️ `[own_id]` is not an identifier of the manager. You enter a manager ID to download settings file.
+
 2. (If you use AdMob) Add AdMob App ID to your app's **AndroidManifest.xml** file by adding a `<meta-data>` tag with name `com.google.android.gms.ads.APPLICATION_ID`, as shown below.  
 For `android:value` insert AdMob App ID in quotes, as shown below.
 ```xml
