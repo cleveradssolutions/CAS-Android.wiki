@@ -1,28 +1,36 @@
 > :zap: Before you start  
-> Make sure you have correctly [configure SDK](Configuring-SDK).
+> Make sure you have correctly [setup project settings](Project-Setup).
 
+- [Import SDK to scripts](Import-SDK-to-scripts)
 - [Initialize MediationManager](#initialize-mediationmanager)
 - [Always test with test ads](#always-test-with-test-ads)
 - [Subscribe listener to Ad Loading response](#subscribe-listener-to-ad-loading-response)
+- [CAS class description](cas-class-description)
 ***
 
+## Import SDK to scripts
+```java
+import com.cleversolutions.ads.*
+import com.cleversolutions.ads.android.CAS
+```
+
+## Initialize MediationManager
 A `managerID` is a unique ID number assigned to each of your ad placements when they're created in CAS. The manager ID is added to your app's code and used to identify ad requests.  
 
 If you haven't created an CAS account and registered an app yet, now's a great time to do so at [cleveradssolutions.com](https://cleveradssolutions.com). In a real app, it is important that you use your actual CAS manager ID.  
 
-# Initialize MediationManager
 ```java
 class MainApplication extends Application implements OnInitializationListener{
-  MediationManager manager;
+  static MediationManager manager;
   void onCreate() {
       super.onCreate();
       // Configure AdsSettings before initialize
       manager = CAS.buildManager()
                    .withManagerId(BuildConfig.APPLICATION_ID)
-                   .withInitListener(this)       // OnInitializationListener implementation
-                   .withEnabledAdTypes(AdTypeFlags.Everything)
+                   .withInitListener(this) // OnInitializationListener implementation
+                   .withAdTypes(AdType.Banner, AdType.Interstitial, AdType.Rewarded)
                    .withTestAdMode(isTestBuild)
-                   .initialize(this);            // Application
+                   .initialize(this); // Application
       );  
   }
 
@@ -54,6 +62,29 @@ manager.getOnAdLoadEvent().add(new AdLoadCallback(){
         // Callback on AdType loaded and ready to shown.
     }
 })
+```
+
+
+## CAS class description
+The `CAS` class gives access to all the possibilities of the SDK.  
+Singleton instance of `AdsSettings` to configure all mediation managers.
+```java
+AdsSettings sdkSettings = CAS.getSettings();
+```
+Singleton instance of `TargetingOptions` to inform SDK of the users details.
+```java
+TargetingOptions targetingOptions = CAS.getTargetingOptions();
+```
+Last initialized instance of `MediationManager` stored with strong pointer. May be **null** before calling the `CAS.initialize` function.
+> :warning: It is not recommended that you rely on this static method to always return a manager reference.  
+> Your application process can be killed and all static fields cleared.  
+> Therefore, we recommend storing a non-static reference to the initialized `MediationManager` in your `Application` or `Activity` class and re-initialize if the reference is lost.
+```java
+MediationManager lastManager = CAS.getManager();
+```
+The CAS SDK version string.
+```java
+String sdkVersion = CAS.getSDKVersion();
 ```
 
 ***
