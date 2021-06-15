@@ -1,11 +1,11 @@
 > :zap: Before you start  
 > Make sure you have correctly [setup project settings](Project-Setup).
 
-- [Import SDK to scripts](Import-SDK-to-scripts)
+- [Import SDK to scripts](#import-sdk-to-scripts)
 - [Initialize MediationManager](#initialize-mediationmanager)
 - [Always test with test ads](#always-test-with-test-ads)
 - [Subscribe listener to Ad Loading response](#subscribe-listener-to-ad-loading-response)
-- [CAS class description](cas-class-description)
+- [CAS class description](#cas-class-description)
 ***
 
 ## Import SDK to scripts
