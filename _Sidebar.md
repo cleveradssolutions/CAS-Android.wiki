@@ -1,4 +1,4 @@
-**Integration**
+## Integration
 - [Project Setup](Project-Setup)  
 - Dependencies
   - [Optimal Ads solution](Optimal-Ads-solution)
@@ -7,7 +7,7 @@
   - [Advanced integration](Advanced-integration)
 - [Verify Integration](Verify-Integration)
 
-**Implementation**
+## Implementation
 - [Import](Implementation)  
 - [Configuring SDK](Configuring-SDK)
 - [Initialize SDK](Initialize-SDK)
@@ -19,7 +19,7 @@
   - [App Open](App-Open-Ads)
 - [Ad Content Callback](Ad-Content-Callback)
 
-**Advanced Settings**
+## Advanced Settings
 - [App-ads.txt](https://github.com/cleveradssolutions/App-ads.txt#cleveradssolutions-app-adstxt)
 - [Privacy Laws](Privacy-Laws)  
   GDPR | CCPA | COPPA
