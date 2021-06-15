@@ -8,7 +8,7 @@
 - [Verify Integration](Verify-Integration)
 
 ## Implementation
-- [Import](Implementation)  
+- [Import SDK](Implementation)  
 - [Configuring SDK](Configuring-SDK)
 - [Initialize SDK](Initialize-SDK)
 - Ad Units
