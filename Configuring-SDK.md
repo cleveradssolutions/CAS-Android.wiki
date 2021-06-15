@@ -8,14 +8,6 @@
 - [Targeting Options](#targeting-options)
 ***
 
-## Debug log mode
-The enabled Debug Mode will display a lot of useful information for debugging about the states of the sdk with tag CAS.   
-Disabling Debug Mode may improve application performance.  
-Disabled by default.  
-```java
-CAS.getSettings().setDebugMode(true);
-```
-
 ## Test Device IDs
 Identifiers corresponding to test devices which will always request test ads.  
 The test device identifier for the current device is logged to the console when the first ad request is made.  
