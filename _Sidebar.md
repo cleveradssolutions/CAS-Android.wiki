@@ -8,9 +8,8 @@
 - [Verify Integration](Verify-Integration)
 
 ## Implementation
-- [Import SDK](Implementation)  
-- [Configuring SDK](Configuring-SDK)
-- [Initialize SDK](Initialize-SDK)
+- [Import SDK](Implementation)
+- [Initialize Manager](Initialize-SDK)
 - Ad Units
   - [Banner](Banner-Ads)
   - [Interstitial](Interstitial-Ads)
@@ -20,6 +19,7 @@
 - [Ad Content Callback](Ad-Content-Callback)
 
 ## Advanced Settings
+- [Runtime settings](Configuring-SDK)
 - [App-ads.txt](https://github.com/cleveradssolutions/App-ads.txt#cleveradssolutions-app-adstxt)
 - [Privacy Laws](Privacy-Laws)  
   GDPR | CCPA | COPPA
