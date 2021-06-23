@@ -94,7 +94,7 @@ Note that with this permission on devices running Android 6.0 (API 23) or higher
 See [Requesting Permissions](https://developer.android.com/training/permissions/requesting) for more details. 
 ```xml
 <manifest>
- <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+ <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" tools:node="replace"/> 
 </manifest>
 ```
 ### Included permissions in SDK
