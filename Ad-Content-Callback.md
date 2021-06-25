@@ -1,6 +1,6 @@
 Through the use of `AdCallback`, you can listen for lifecycle events, such as when an ad is closed or the user leaves the app. 
 
-To register for ad events, set the `listener` property on CASBannerView to an object for banner or set argument on show ad, that implements the AdCallback interface. Generally, the class that implements banner ads also acts as the listener class, in which case, the `listener` property can be set to `this`. 
+To register for ad events, set the `listener` property on [CASBannerView](Banner-Ads) to an object for banner or set argument on show ad, that implements the AdCallback interface. Generally, the class that implements banner ads also acts as the listener class, in which case, the `listener` property can be set to `this`. 
 
 ```java
 class MyActivity implements AdCallback{
@@ -40,3 +40,12 @@ class MyActivity implements AdCallback{
 
 ⚠️ Warning. When an error occurs during ad impression, executed the `onShowFailed()` only.  
 `onClosed()` in this case will not be executed, since the impression is not considered successful.
+
+***
+> **What’s Next?**  
+> 
+> - Follow our integration guides and implement our Ad Units:
+>   - [Banner Ads](Banner-Ads)
+>   - [Interstitial Ads](Interstitial-Ads)
+>   - [Rewarded Ads](Rewarded-Ads)
+>   - [App Open Ads](App-Open-Ads)
