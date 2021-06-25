@@ -3,24 +3,40 @@ Through the use of `AdCallback`, you can listen for lifecycle events, such as wh
 To register for ad events, set the `listener` property on CASBannerView to an object for banner or set argument on show ad, that implements the AdCallback interface. Generally, the class that implements banner ads also acts as the listener class, in which case, the `listener` property can be set to `this`. 
 
 ```java
-// Executed when the ad is displayed.
-// @param ad Information of ad impression.
-void onShown(AdStatusHandler ad);
+class MyActivity implements AdCallback{
+  @Override
+  void onShown(AdStatusHandler ad){
+     // Executed when the ad is begin displayed.
+     // AdStatusHandler is information of ad impression.
+     String accuracy = ad.priceAccuracy == 1 ? "an average": "a floor" 
+     Log.d(tag, String.format("Begin impression %s ads with %s cost of %.4f CPM from %s.", 
+                               ad.adType.name(), accuracy, ad.getCpm(), ad.getNetwork()))
+  }
 
-// Executed when the ad is failed to display.
-// The Banner may automatically appear when the Ad is ready again.
-// This will trigger the [onShown] callback again.
-void onShowFailed(String message);
+  @Override
+  void onShowFailed(String message){
+    // Executed when the ad is failed to display.
+  }
 
-// Executed when the user clicks on an ad.
-void onClicked();
+  @Override
+  void onClicked(){
+    // Executed when the user clicks on an ad.
+  }
 
-// Executed when the Ad is completed.
-// Banner Ad does not use this callback.
-void onComplete();
+  @Override
+  void onComplete(){
+    // Executed when the Ad is completed.
+    // Banner Ad does not use this callback.
+  }
 
-// Executed when the ad is closed.
-// The Banner Ad cannot be displayed automatically after this callback for the current view.
-// If you decide to show the Banner Ad on this view then you need refresh view visibility.
-void onClosed();
+  @Override
+  void onClosed(){
+    // Executed when the ad is closed.
+    // The Banner Ad cannot be displayed automatically after this callback for the current view.
+    // If you decide to show the Banner Ad on this view then you need refresh view visibility.
+  }
+}
 ```
+
+⚠️ Warning. When an error occurs during ad impression, executed the `onShowFailed()` only.  
+`onClosed()` in this case will not be executed, since the impression is not considered successful.
