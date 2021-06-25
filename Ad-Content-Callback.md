@@ -4,8 +4,8 @@ To register for ad events, set the `listener` property on CASBannerView to an ob
 
 ```java
 // Executed when the ad is displayed.
-// @param ad Information of displayed ad.
-void onShown(com.cleversolutions.ads.AdStatusHandler ad);
+// @param ad Information of ad impression.
+void onShown(AdStatusHandler ad);
 
 // Executed when the ad is failed to display.
 // The Banner may automatically appear when the Ad is ready again.
