@@ -3,14 +3,19 @@ Through the use of `AdCallback`, you can listen for lifecycle events, such as wh
 To register for ad events, set the `listener` property on [CASBannerView](Banner-Ads) to an object for banner or set argument on show ad, that implements the AdCallback interface. Generally, the class that implements banner ads also acts as the listener class, in which case, the `listener` property can be set to `this`. 
 
 ```java
-class MyActivity implements AdCallback{
+class MyActivity implements AdCallback {
   @Override
   void onShown(AdStatusHandler ad){
      // Executed when the ad is begin displayed.
      // AdStatusHandler is information of ad impression.
-     String accuracy = ad.priceAccuracy == 1 ? "an average": "a floor" 
-     Log.d(tag, String.format("Begin impression %s ads with %s cost of %.4f CPM from %s.", 
-                               ad.adType.name(), accuracy, ad.getCpm(), ad.getNetwork()))
+
+    if(ad.getPriceAccuracy() == PriceAccuracy.UNDISCLOSED) {
+        Log.d(tag,"Begin impression " + ad.getAdType().name() + " ads with undisclosed cost from " + ad.getNetwork());
+    } else {
+        val accuracy = ad.getPriceAccuracy() == PriceAccuracy.FLOOR ? "a floor" : "an average";
+        Log.d(tag, String.format("Begin impression %s ads with %s cost of %.4f CPM from %s.",
+            ad.getAdType().name(), accuracy, ad.getCpm(), ad.getNetwork()));
+    }
   }
 
   @Override
