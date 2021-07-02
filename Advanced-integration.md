@@ -37,7 +37,7 @@ Then you can add dependencies for each required third party mediation SDK.
 </tr>
 <tr>
     <td colspan="6">
-        <code>implementation 'com.cleveradssolutions:cas-sdk:2.3.0'</code>
+        <code>implementation 'com.cleveradssolutions:cas-sdk:2.4.0'</code>
     </td>
 </tr>
 <tr align="center">
@@ -85,7 +85,7 @@ Then you can add dependencies for each required third party mediation SDK.
 </tr>
 <tr>
     <td colspan="6">
-        <code>implementation 'com.ironsource.sdk:mediationsdk:7.1.6'</code>
+        <code>implementation 'com.ironsource.sdk:mediationsdk:7.1.6.1'</code>
     </td>
 </tr>
 <tr align="center">
@@ -117,7 +117,7 @@ Then you can add dependencies for each required third party mediation SDK.
 </tr>
 <tr>
     <td colspan="6">
-        <code>implementation 'com.cleveradssolutions:kidoz:8.9.2'</code>
+        <code>implementation 'com.cleveradssolutions:kidoz:8.9.2.1'</code>
     </td>
 </tr>
 <tr align="center">
@@ -168,7 +168,7 @@ Then you can add dependencies for each required third party mediation SDK.
 </tr>
 <tr>
     <td colspan="6">
-        <code>implementation 'com.applovin:applovin-sdk:10.3.0'</code>
+        <code>implementation 'com.applovin:applovin-sdk:10.3.1'</code>
     </td>
 </tr>
 <tr align="center">
@@ -201,7 +201,7 @@ Then you can add dependencies for each required third party mediation SDK.
 </tr>
 <tr>
     <td colspan="6">
-        <code>implementation 'com.facebook.android:audience-network-sdk:6.5.0'</code>
+        <code>implementation 'com.facebook.android:audience-network-sdk:6.5.1'</code>
     </td>
 </tr>
 <tr align="center">
@@ -253,7 +253,7 @@ Then you can add dependencies for each required third party mediation SDK.
 </tr>
 <tr>
     <td colspan="6">
-        <code>implementation 'com.my.target:mytarget-sdk:5.12.3'</code>
+        <code>implementation 'com.my.target:mytarget-sdk:5.13.0'</code>
     </td>
 </tr>
 <tr align="center">
@@ -269,7 +269,7 @@ Then you can add dependencies for each required third party mediation SDK.
 </tr>
 <tr>
     <td colspan="6">
-        <code>implementation 'com.cleveradssolutions:startio:4.8.9.0'</code>
+        <code>implementation 'com.cleveradssolutions:startio:4.8.9.1'</code>
     </td>
 </tr>
 <tr align="center">
@@ -285,7 +285,7 @@ Then you can add dependencies for each required third party mediation SDK.
 </tr>
 <tr>
     <td colspan="6">
-        <code>implementation 'com.cleveradssolutions:chartboost:8.2.1.0'</code>
+        <code>implementation 'com.cleveradssolutions:chartboost:8.2.1.1'</code>
     </td>
 </tr>
 <tr align="center">
@@ -301,7 +301,7 @@ Then you can add dependencies for each required third party mediation SDK.
 </tr>
 <tr>
     <td colspan="6">
-        <code>implementation 'com.fyber:fairbid-sdk:3.15.1'</code>
+        <code>implementation 'com.fyber:fairbid-sdk:3.16.0'</code>
     </td>
 </tr>
 <tr align="center">
@@ -317,7 +317,7 @@ Then you can add dependencies for each required third party mediation SDK.
 </tr>
 <tr>
     <td colspan="6">
-        <code>implementation 'com.cleveradssolutions:mintegral:15.5.31.0'</code>
+        <code>implementation 'com.cleveradssolutions:mintegral:15.5.51.1'</code>
     </td>
 </tr>
 </tbody>
