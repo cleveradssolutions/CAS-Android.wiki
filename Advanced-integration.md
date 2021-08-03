@@ -37,7 +37,7 @@ Then you can add dependencies for each required third party mediation SDK.
 </tr>
 <tr>
     <td colspan="6">
-        <code>implementation 'com.cleveradssolutions:cas-sdk:2.4.0'</code>
+        <code>implementation 'com.cleveradssolutions:cas-sdk:2.4.1'</code>
     </td>
 </tr>
 <tr align="center">
@@ -69,7 +69,7 @@ Then you can add dependencies for each required third party mediation SDK.
 </tr>
 <tr>
     <td colspan="6">
-        <code>implementation 'com.unity3d.ads:unity-ads:3.7.2'</code>
+        <code>implementation 'com.unity3d.ads:unity-ads:3.7.5'</code>
     </td>
 </tr>
 <tr align="center">
@@ -85,7 +85,7 @@ Then you can add dependencies for each required third party mediation SDK.
 </tr>
 <tr>
     <td colspan="6">
-        <code>implementation 'com.ironsource.sdk:mediationsdk:7.1.6.1'</code>
+        <code>implementation 'com.ironsource.sdk:mediationsdk:7.1.7'</code>
     </td>
 </tr>
 <tr align="center">
@@ -134,7 +134,7 @@ Then you can add dependencies for each required third party mediation SDK.
 <tr>
     <td colspan="6">
         For Kotlin runtime 1.5.0 and newer:<br>
-        <code>implementation 'tv.superawesome.sdk.publisher:superawesome:8.1.2'</code><br>
+        <code>implementation 'tv.superawesome.sdk.publisher:superawesome:8.1.3'</code><br>
         For Kotlin runtime older than 1.5.0:<br>
         <code>implementation 'tv.superawesome.sdk.publisher:superawesome:7.2.20'</code>
     </td>
@@ -168,7 +168,7 @@ Then you can add dependencies for each required third party mediation SDK.
 </tr>
 <tr>
     <td colspan="6">
-        <code>implementation 'com.applovin:applovin-sdk:10.3.1'</code>
+        <code>implementation 'com.applovin:applovin-sdk:10.3.2'</code>
     </td>
 </tr>
 <tr align="center">
@@ -184,7 +184,7 @@ Then you can add dependencies for each required third party mediation SDK.
 </tr>
 <tr>
     <td colspan="6">
-        <code>implementation 'com.inmobi.monetization:inmobi-ads:9.1.9'</code>
+        <code>implementation 'com.inmobi.monetization:inmobi-ads:9.2.0'</code>
     </td>
 </tr>
 <tr align="center">
@@ -218,8 +218,8 @@ Then you can add dependencies for each required third party mediation SDK.
 </tr>
 <tr>
     <td colspan="6">
-        <code>implementation 'com.yandex.android:mobileads:4.1.1'</code><br>
-        <code>implementation 'com.yandex.android:mobmetricalib:3.18.0'</code>
+        <code>implementation 'com.yandex.android:mobileads:4.2.0'</code><br>
+        <code>implementation 'com.yandex.android:mobmetricalib:3.20.1'</code>
     </td>
 </tr>
 <tr align="center">
@@ -253,7 +253,7 @@ Then you can add dependencies for each required third party mediation SDK.
 </tr>
 <tr>
     <td colspan="6">
-        <code>implementation 'com.my.target:mytarget-sdk:5.13.0'</code>
+        <code>implementation 'com.my.target:mytarget-sdk:5.13.1'</code>
     </td>
 </tr>
 <tr align="center">
@@ -301,7 +301,7 @@ Then you can add dependencies for each required third party mediation SDK.
 </tr>
 <tr>
     <td colspan="6">
-        <code>implementation 'com.fyber:fairbid-sdk:3.16.0'</code>
+        <code>implementation 'com.fyber:fairbid-sdk:3.17.0'</code>
     </td>
 </tr>
 <tr align="center">
