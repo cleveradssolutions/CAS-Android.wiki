@@ -323,6 +323,20 @@ Then you can add dependencies for each required third party mediation SDK.
 </tbody>
 </table>
 
+## Vungle
+[WRITE_EXTERNAL_STORAGE permission issue](https://support.vungle.com/hc/en-us/articles/360031895992).  
+"WRITE_EXTERNAL_STORAGE" is a permission we recommend to apply for, but it is not required. If there is any conflict with your application, you can choose to remove or modify it.  
+
+Please add the following code in Androidmanifest.xml according to your project requirements:
+Remove permission:
+```xml
+<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="18" tools:node="remove"/>
+```
+Modify permission:
+```xml
+<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" tools:node="replace"/>
+```
+
 ## Audience Network Bidding
 Audience Network to become bidding only in 2021. Read more on [Audience Network blog post](https://www.facebook.com/audiencenetwork/news-and-insights/audience-network-to-become-bidding-only-beginning-with-ios-in-2021/).  
 To use the FAN Bidding, you need to add the FairBid dependency to your build gradle.
