@@ -36,10 +36,14 @@ See the banner size section below for details.
 
 ## Create programmatically
 ```java
+// Get banner from layout
+CASBannerView bannerView = findViewById<CASBannerView>(R.id.bannerView);
+bannerView.setManager(manager);
+// OR create new view
 CASBannerView bannerView = new CASBannerView(this, manager);
 
 // Select banner Size
-bannerView.setSize(AdSize.Standard320x50);
+bannerView.setSize(AdSize.BANNER);
 
 // Add bannerView to your view hierarchy.
 parentView.addView(bannerView);
@@ -68,8 +72,6 @@ adaptiveSize = AdSize.getAdaptiveBannerInScreen(context);
 adaptiveSize = AdSize.getAdaptiveBanner(context, maxWidthDPI);
 
 // After create Apadtive size need call MediationManager:
-manager.setBannerSize(adaptiveSize);
-// OR same to CASBannerView
 bannerView.setSize(adaptiveSize);
 ```
 
@@ -94,24 +96,28 @@ bannerView.loadNextAd();
 
 You can get a callback for the successful loading of an ad subscribe.  
 ```java
-manager.getOnAdLoadEvent.Add(new AdLoadCallbackImpl{...});
+bannerView.setLoadCallback(new LoadAdCallback{...});
 ```
 
 ## Check Ad Availability
 You can ask for the ad availability directly by calling the following function:
 ```java
-boolean bannerLoaded = manager.isAdReady(AdType.Banner);
+boolean bannerLoaded = bannerView.isAdReady();
 ```
 
 ## Banner refresh rate
 An ad unit’s automatic refresh rate determines how often a new ad request is generated for that ad unit.  
-We recommend using 30 seconds (Default) refresh rate.  
 You may also set a custom refresh rate of 5-360 seconds.  
-This setting is available for change through the web application settings.   
+Default: 30 seconds.  
+The ad refresh for AdSize.MEDIUM_RECTANGLE is permanently disabled.  
 
-You can specify refresh rate **before** initialization to allow overrides settings by the web interface for a given session.
 ```java
-CAS.getSettings().setBannerRefreshInterval(interval);
+bannerView.setRefreshInterval(interval);
+```
+
+To disable auto refresh ads call:
+```java
+bannerView.disableAdRefresh();
 ```
 
 ## Hardware acceleration for video ads
