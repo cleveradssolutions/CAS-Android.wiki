@@ -9,7 +9,7 @@ Add sdk to the dependencies section of your application:
 ```gradle
 dependencies {
   ...
-  implementation "com.cleveradssolutions:cas-promo:2.4.1"
+  implementation "com.cleveradssolutions:cas-promo:2.5.0"
 }
 ```
 
