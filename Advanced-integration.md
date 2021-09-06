@@ -37,7 +37,7 @@ Then you can add dependencies for each required third party mediation SDK.
 </tr>
 <tr>
     <td colspan="6">
-        <code>implementation 'com.cleveradssolutions:cas-sdk:2.5.0'</code>
+        <code>implementation 'com.cleveradssolutions:cas-sdk:2.5.2'</code>
     </td>
 </tr>
 <tr align="center">
@@ -53,7 +53,7 @@ Then you can add dependencies for each required third party mediation SDK.
 </tr>
 <tr>
     <td colspan="6">
-        <code>implementation 'com.google.android.gms:play-services-ads:20.2.0'</code>
+        <code>implementation 'com.google.android.gms:play-services-ads:20.3.0'</code>
     </td>
 </tr>
 <tr align="center">
@@ -85,7 +85,7 @@ Then you can add dependencies for each required third party mediation SDK.
 </tr>
 <tr>
     <td colspan="6">
-        <code>implementation 'com.ironsource.sdk:mediationsdk:7.1.8'</code>
+        <code>implementation 'com.ironsource.sdk:mediationsdk:7.1.10'</code>
     </td>
 </tr>
 <tr align="center">
@@ -101,7 +101,7 @@ Then you can add dependencies for each required third party mediation SDK.
 </tr>
 <tr>
     <td colspan="6">
-        <code>implementation 'com.adcolony:sdk:4.6.1'</code>
+        <code>implementation 'com.adcolony:sdk:4.6.3'</code>
     </td>
 </tr>
 <tr align="center">
@@ -117,7 +117,7 @@ Then you can add dependencies for each required third party mediation SDK.
 </tr>
 <tr>
     <td colspan="6">
-        <code>implementation 'com.cleveradssolutions:kidoz:8.9.2.2'</code>
+        <code>implementation 'com.cleveradssolutions:kidoz:8.9.2.4'</code>
     </td>
 </tr>
 <tr align="center">
@@ -152,7 +152,7 @@ Then you can add dependencies for each required third party mediation SDK.
 </tr>
 <tr>
     <td colspan="6">
-        <code>implementation 'com.vungle:publisher-sdk-android:6.10.1'</code>
+        <code>implementation 'com.vungle:publisher-sdk-android:6.10.2'</code>
     </td>
 </tr>
 <tr align="center">
@@ -168,7 +168,7 @@ Then you can add dependencies for each required third party mediation SDK.
 </tr>
 <tr>
     <td colspan="6">
-        <code>implementation 'com.applovin:applovin-sdk:10.3.2'</code>
+        <code>implementation 'com.applovin:applovin-sdk:10.3.3'</code>
     </td>
 </tr>
 <tr align="center">
@@ -184,7 +184,7 @@ Then you can add dependencies for each required third party mediation SDK.
 </tr>
 <tr>
     <td colspan="6">
-        <code>implementation 'com.inmobi.monetization:inmobi-ads:9.2.0'</code>
+        <code>implementation 'com.inmobi.monetization:inmobi-ads:9.1.9'</code>
     </td>
 </tr>
 <tr align="center">
@@ -201,8 +201,8 @@ Then you can add dependencies for each required third party mediation SDK.
 </tr>
 <tr>
     <td colspan="6">
-        <code>implementation 'com.facebook.android:audience-network-sdk:6.5.1'</code><br>
-        <code>implementation 'com.applovin.mediation:facebook-adapter:6.5.1.0'</code>
+        <code>implementation 'com.facebook.android:audience-network-sdk:6.6.0'</code><br>
+        <code>implementation 'com.applovin.mediation:facebook-adapter:6.6.0.0'</code>
     </td>
 </tr>
 <tr align="center">
@@ -270,7 +270,7 @@ Then you can add dependencies for each required third party mediation SDK.
 </tr>
 <tr>
     <td colspan="6">
-        <code>implementation 'com.cleveradssolutions:startio:4.8.10.0'</code>
+        <code>implementation 'com.cleveradssolutions:startio:4.8.11.0'</code>
     </td>
 </tr>
 <tr align="center">
@@ -286,7 +286,7 @@ Then you can add dependencies for each required third party mediation SDK.
 </tr>
 <tr>
     <td colspan="6">
-        <code>implementation 'com.fyber:fairbid-sdk:3.17.0'</code>
+        <code>implementation 'com.fyber:fairbid-sdk:3.18.0'</code>
     </td>
 </tr>
 <tr align="center">
@@ -302,7 +302,39 @@ Then you can add dependencies for each required third party mediation SDK.
 </tr>
 <tr>
     <td colspan="6">
-        <code>implementation 'com.cleveradssolutions:mintegral:15.6.31.0'</code>
+        <code>implementation 'com.cleveradssolutions:mintegral:15.7.21.0'</code>
+    </td>
+</tr>
+<tr align="center">
+    <td rowspan="2">
+        <a href="https://www.pangleglobal.com/">Pangle</a>
+    </td>
+    <td>:heavy_minus_sign:</td>
+    <td>:white_check_mark:</td>
+    <td>:white_check_mark:</td>
+    <td>:white_check_mark:</td>
+    <td><a href="https://www.pangleglobal.com/privacy/enduser-en">Privacy Policy</a></td>
+    <td>:heavy_minus_sign:</td>
+</tr>
+<tr>
+    <td colspan="6">
+        <code>implementation 'com.cleveradssolutions:pangle:3.9.0.4'</code>
+    </td>
+</tr>
+<tr align="center">
+    <td rowspan="2">
+        <a href="https://www.smaato.com/">Smaato</a>
+    </td>
+    <td>:white_check_mark:</td>
+    <td>:white_check_mark:</td>
+    <td>:white_check_mark:</td>
+    <td>:white_check_mark:</td>
+    <td><a href="https://www.smaato.com/privacy/">Privacy Policy</a></td>
+    <td>:heavy_minus_sign:</td>
+</tr>
+<tr>
+    <td colspan="6">
+        <code>implementation 'com.cleveradssolutions:smaato:21.6.3.0'</code>
     </td>
 </tr>
 </tbody>
