@@ -37,7 +37,7 @@ Then you can add dependencies for each required third party mediation SDK.
 </tr>
 <tr>
     <td colspan="6">
-        <code>implementation 'com.cleveradssolutions:cas-sdk:2.5.2'</code>
+        <code>implementation 'com.cleveradssolutions:cas-sdk:2.4.1'</code>
     </td>
 </tr>
 <tr align="center">
