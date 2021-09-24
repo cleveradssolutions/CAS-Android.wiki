@@ -54,7 +54,7 @@ class MyActivity implements AdCallback {
 |cpm|Double|The impression CPM in USD. The value accuracy is returned in the priceAccuracy field.|1.55|
 |priceAccuracy|Int|Accuracy of the CPM value. May return one of the following: <br>0 - FLOOR as minimum eCPMs;<br>1 - BID is the exact and committed value per 1000 impressions;<br>2 - UNDISCLOSED - When the demand source does not agree to disclose the payout of every impression.|PriceAccuracy.FLOOR|
 |versionInfo|String|Version of the mediation network SDK rendering the ad.|"1.2.3"|
-|identifier|String|Internal demand source name in CAS database.|"1.2.3"|
+|identifier|String|Internal demand source name in CAS database.|"Vungle33"|
 
 ***
 > **What’s Next?**  
