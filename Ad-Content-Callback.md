@@ -51,7 +51,7 @@ class MyActivity implements AdCallback {
 |---|---|---|---|
 |adType|AdType|The Placement Type for the impression.|AdType.Banner|
 |network|String|Demand Source name is the name of the mediation-side entity that purchased the impression.|AdNetwork.VUNGLE|
-|cpm|Double|The impression CPM in USD. The value accuracy is returned in the priceAccuracy field.|1.55|
+|cpm|Double|The Cost Per Mille estimated impressions of the ad in USD. The value accuracy is returned in the priceAccuracy property.|1.55|
 |priceAccuracy|Int|Accuracy of the CPM value. May return one of the following: <br>0 - FLOOR as minimum eCPMs;<br>1 - BID is the exact and committed value per 1000 impressions;<br>2 - UNDISCLOSED - When the demand source does not agree to disclose the payout of every impression.|PriceAccuracy.FLOOR|
 |versionInfo|String|Version of the mediation network SDK rendering the ad.|"1.2.3"|
 |identifier|String|Internal demand source name in CAS database.|"Vungle33"|
