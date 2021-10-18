@@ -85,7 +85,7 @@ Then you can add dependencies for each required third party mediation SDK.
 </tr>
 <tr>
     <td colspan="6">
-        <code>implementation 'com.ironsource.sdk:mediationsdk:7.1.11'</code>
+        <code>implementation 'com.ironsource.sdk:mediationsdk:7.1.11.1'</code>
     </td>
 </tr>
 <tr align="center">
