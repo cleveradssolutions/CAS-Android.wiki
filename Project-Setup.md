@@ -15,12 +15,13 @@ Add the following to your app’s **build.gradle** file inside `repositories` bl
 repositories {
      google()
      mavenCentral()
-     maven { url "https://android-sdk.is.com/" }
-     maven { url "https://dl-maven-android.mintegral.com/repository/mbridge_android_sdk_oversea" }
-     maven { url "https://aa-sdk.s3-eu-west-1.amazonaws.com/android_repo" }
-     maven { url "https://artifact.bytedance.com/repository/pangle" }
-     maven { url "https://s3.amazonaws.com/smaato-sdk-releases/" }
-      ...
+     maven { url "https://android-sdk.is.com/" } //IronSource
+     maven { url "https://aa-sdk.s3-eu-west-1.amazonaws.com/android_repo" } //SuperAwesome
+     maven { url "https://dl-maven-android.mintegral.com/repository/mbridge_android_sdk_oversea" } //Mintegral
+     maven { url "https://artifact.bytedance.com/repository/pangle" } //Pangle
+     maven { url "https://s3.amazonaws.com/smaato-sdk-releases/" } // Smaato
+     maven { url "https://sdk.tapjoy.com/" } //TapJoy
+     ...
 }
 ```
 
