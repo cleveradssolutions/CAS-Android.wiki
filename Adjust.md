@@ -47,7 +47,7 @@ If you are not publishing your app in the Google Play Store, use the following `
 
 ### Usage
 
-## Initialization
+#### Initialization
 We recommend using a global Android [Application](http://developer.android.com/reference/android/app/Application.html) class to initialize the SDK. If you don't have one in your app, follow these steps:
 
 - Create a class that extends the Application.
@@ -82,7 +82,7 @@ public class GlobalApplication extends Application {
 }
 ```
 
-## Track Impression Level Data
+#### Track Impression Level Data
 You can track your Impression Level Data with help of our [Ad Content Callback](Ad-Content-Callback).
 
 ```java
