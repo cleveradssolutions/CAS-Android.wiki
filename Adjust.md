@@ -95,6 +95,7 @@ class MyActivity implements AdCallback {
      AdjustEvent adjustEvent = new AdjustEvent(ad.getAdType().name());
      adjustEvent.addCallbackParameter("PriceAccuracy", ad.getPriceAccuracy().ToString());
      adjustEvent.addCallbackParameter("Network", ad.getNetwork());
+     
      if(ad.getPriceAccuracy() != PriceAccuracy.UNDISCLOSED) {
          adjustEvent.setRevenue(ad.getCpm(), "USD");
      }
