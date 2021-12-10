@@ -7,8 +7,9 @@
   - [Track Impression Level Data](#track-impression-level-data)
 
 ### Integtration
-#### Add the SDK to your project
 ***
+#### Add the SDK to your project
+
 If you are using Maven, add the following to your `build.gradle` file:
 
 ```java
@@ -17,7 +18,6 @@ implementation 'com.android.installreferrer:installreferrer:2.2'
 ```
 
 #### Add permission to gather Google advertising ID
-***
 If you are targeting Android 12 and above (API level 31), you need to add the `com.google.android.gms.AD_ID` permission to read the device's advertising ID. Add the following line to your `AndroidManifest.xml` to enable the permission.
 
 ```java
@@ -49,9 +49,8 @@ If you are not publishing your app in the Google Play Store, use the following `
 ```
 
 ### Usage
-
-#### Initialization
 ***
+#### Initialization
 We recommend using a global Android [Application](http://developer.android.com/reference/android/app/Application.html) class to initialize the SDK. If you don't have one in your app, follow these steps:
 
 - Create a class that extends the Application.
