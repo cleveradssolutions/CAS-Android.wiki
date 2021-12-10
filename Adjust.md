@@ -83,7 +83,7 @@ public class GlobalApplication extends Application {
 ```
 
 ## Track Impression Level Data
-You can track your Impression Level Data with help of out [Ad Content Callback](Ad-Content-Callback).
+You can track your Impression Level Data with help of our [Ad Content Callback](Ad-Content-Callback).
 
 ```java
 class MyActivity implements AdCallback {
