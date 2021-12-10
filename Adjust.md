@@ -1,7 +1,6 @@
 - [Integration](#integration) 
   - [Add the SDK to your project](#add-the-sdk-to-your-project)
   - [Add permission to gather Google advertising ID](#add-permission-to-gather-google-advertising-id)
-  - [Proguard settings](#proguard-settings)
 - [Usage](#usage)
   - [Initialization](#initialization)
   - [Track Impression Level Data](#track-impression-level-data)
@@ -26,31 +25,10 @@ If you are targeting Android 12 and above (API level 31), you need to add the `c
 
 For more information, see [Google's AdvertisingIdClient.Info](https://developers.google.com/android/reference/com/google/android/gms/ads/identifier/AdvertisingIdClient.Info#public-string-getid) documentation.
 
-#### Proguard settings
-***
-If you are using Proguard, add these lines to your Proguard file:
-```java
--keep class com.adjust.sdk.** { *; }
--keep class com.google.android.gms.common.ConnectionResult {
-    int SUCCESS;
-}
--keep class com.google.android.gms.ads.identifier.AdvertisingIdClient {
-    com.google.android.gms.ads.identifier.AdvertisingIdClient$Info getAdvertisingIdInfo(android.content.Context);
-}
--keep class com.google.android.gms.ads.identifier.AdvertisingIdClient$Info {
-    java.lang.String getId();
-    boolean isLimitAdTrackingEnabled();
-}
--keep public class com.android.installreferrer.** { *; }
-```
-If you are not publishing your app in the Google Play Store, use the following `com.adjust.sdk` package rules:
-```java
--keep public class com.adjust.sdk.** { *; }
-```
-
 ### Usage
 ***
 #### Initialization
+***
 We recommend using a global Android [Application](http://developer.android.com/reference/android/app/Application.html) class to initialize the SDK. If you don't have one in your app, follow these steps:
 
 - Create a class that extends the Application.
