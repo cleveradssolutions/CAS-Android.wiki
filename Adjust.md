@@ -9,7 +9,7 @@
 ### Integtration
 ***
 #### Add the SDK to your project
-
+***
 If you are using Maven, add the following to your `build.gradle` file:
 
 ```java
