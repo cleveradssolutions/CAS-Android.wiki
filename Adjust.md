@@ -126,3 +126,5 @@ class MyActivity implements AdCallback {
   }
 }
 ```
+
+For more information [link](https://github.com/adjust/android_sdk) here.
