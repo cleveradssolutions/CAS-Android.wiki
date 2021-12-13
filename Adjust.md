@@ -1,29 +1,12 @@
 - [Integration](#integration) 
-  - [Add the SDK to your project](#add-the-sdk-to-your-project)
-  - [Add permission to gather Google advertising ID](#add-permission-to-gather-google-advertising-id)
 - [Usage](#usage)
   - [Initialization](#initialization)
   - [Track Impression Level Data](#track-impression-level-data)
 
 ### Integtration
 ***
-#### Add the SDK to your project
-***
-If you are using Maven, add the following to your `build.gradle` file:
 
-```java
-implementation 'com.adjust.sdk:adjust-android:4.28.8'
-implementation 'com.android.installreferrer:installreferrer:2.2'
-```
-
-#### Add permission to gather Google advertising ID
-If you are targeting Android 12 and above (API level 31), you need to add the `com.google.android.gms.AD_ID` permission to read the device's advertising ID. Add the following line to your `AndroidManifest.xml` to enable the permission.
-
-```java
-<uses-permission android:name="com.google.android.gms.permission.AD_ID"/>
-```
-
-For more information, see [Google's AdvertisingIdClient.Info](https://developers.google.com/android/reference/com/google/android/gms/ads/identifier/AdvertisingIdClient.Info#public-string-getid) documentation.
+For integration Adjust SDK [link](https://github.com/adjust/android_sdk) here.
 
 ### Usage
 ***
@@ -54,6 +37,8 @@ public class GlobalApplication extends Application {
     @Override
     public void onCreate() {
         super.onCreate();
+        
+        CAS.buildManager().initialize()
 
         String appToken = "{YourAppToken}";
         String environment = AdjustConfig.ENVIRONMENT_SANDBOX;
@@ -69,6 +54,10 @@ You can track your Impression Level Data with help of our [Ad Content Callback](
 
 ```java
 class MyActivity implements AdCallback {
+  void showInterstitial() {
+      manager.showInterstitial(activity, this);
+  }
+
   @Override
   void onShown(AdStatusHandler ad) {
      // Executed when the ad is begin displayed.
@@ -109,5 +98,3 @@ class MyActivity implements AdCallback {
   }
 }
 ```
-
-For more information [link](https://github.com/adjust/android_sdk) here.
