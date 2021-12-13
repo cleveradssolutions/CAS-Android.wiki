@@ -62,11 +62,14 @@ class MyActivity implements AdCallback {
      // AdStatusHandler is information of ad impression.
 
      AdjustEvent adjustEvent = new AdjustEvent(ad.getAdType().name());
-     adjustEvent.addCallbackParameter("PriceAccuracy", ad.getPriceAccuracy().ToString());
-     adjustEvent.addCallbackParameter("Network", ad.getNetwork().ToString());
+     adjustEvent.addCallbackParameter("Network", ad.getNetwork());
      
      if(ad.getPriceAccuracy() != PriceAccuracy.UNDISCLOSED) {
          adjustEvent.setRevenue(ad.getCpm(), "USD");
+         adjustEvent.addCallbackParameter("PriceAccuracy", ad.getPriceAccuracy() == PriceAccuracy.FLOOR ? "FLOOR" : "BID");
+     }
+     else { 
+         adjustEvent.addCallbackParameter("PriceAccuracy", "UNDISCLOSED");
      }
     
      Adjust.trackEvent(adjustEvent);
