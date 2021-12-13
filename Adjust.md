@@ -9,7 +9,7 @@
 The integration of Adjust SDK into your application is presented in the official source [here](https://github.com/adjust/android_sdk).
 
 ## Track CAS revenue
-#### Initialization
+### Initialization
 We recommend using a global Android [Application](http://developer.android.com/reference/android/app/Application.html) class to initialize the SDK. If you don't have one in your app, follow these steps:
 
 - Create a class that extends the Application.
@@ -60,7 +60,7 @@ String environment = AdjustConfig.ENVIRONMENT_PRODUCTION;
 
 Adjust use this environment to distinguish between real traffic and test traffic from test devices. Keeping the environment updated according to your current status is very important!
 
-#### Track Impression Level Data
+### Track Impression Level Data
 Use our [Ad Content Callback](Ad-Content-Callback) for tracking your Impression Level Data.
 
 ```java
