@@ -36,7 +36,8 @@ public class GlobalApplication extends Application {
     public void onCreate() {
         super.onCreate();
         
-        CAS.buildManager().initialize()
+        // Default CAS initialization, link [here](#initialization) for more details
+        CAS.buildManager().initialize(); 
 
         String appToken = "{YourAppToken}";
         String environment = AdjustConfig.ENVIRONMENT_SANDBOX;
