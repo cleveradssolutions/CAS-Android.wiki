@@ -12,7 +12,7 @@ class MyActivity implements AdCallback {
     if(ad.getPriceAccuracy() == PriceAccuracy.UNDISCLOSED) {
         Log.d(tag,"Begin impression " + ad.getAdType().name() + " ads with undisclosed cost from " + ad.getNetwork());
     } else {
-        val accuracy = ad.getPriceAccuracy() == PriceAccuracy.FLOOR ? "a floor" : "an average";
+        String accuracy = ad.getPriceAccuracy() == PriceAccuracy.FLOOR ? "a floor" : "an average";
         Log.d(tag, String.format("Begin impression %s ads with %s cost of %.4f CPM from %s.",
             ad.getAdType().name(), accuracy, ad.getCpm(), ad.getNetwork()));
     }
