@@ -3,13 +3,12 @@
   - [Initialization](#initialization)
   - [Track Impression Level Data](#track-impression-level-data)
 
-### Integtration
+## Integtration
 ***
 
-[link](https://github.com/adjust/android_sdk) here for integration Adjust SDK.
+The integration of Adjust SDK into your application is presented in the official source [here](https://github.com/adjust/android_sdk).
 
-### Usage
-***
+## Usage
 #### Initialization
 We recommend using a global Android [Application](http://developer.android.com/reference/android/app/Application.html) class to initialize the SDK. If you don't have one in your app, follow these steps:
 
