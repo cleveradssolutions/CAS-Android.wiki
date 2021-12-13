@@ -91,9 +91,9 @@ class MyActivity implements AdCallback {
      
      if(ad.getPriceAccuracy() != PriceAccuracy.UNDISCLOSED) {
          adjustEvent.setRevenue(ad.getCpm(), "USD");
-         adjustEvent.addCallbackParameter("PriceAccuracy", ad.getPriceAccuracy() == PriceAccuracy.FLOOR ? "FLOOR" : "BID");
-     }
-     else { 
+         adjustEvent.addCallbackParameter("PriceAccuracy", 
+            ad.getPriceAccuracy() == PriceAccuracy.FLOOR ? "FLOOR" : "BID");
+     } else { 
          adjustEvent.addCallbackParameter("PriceAccuracy", "UNDISCLOSED");
      }
     
