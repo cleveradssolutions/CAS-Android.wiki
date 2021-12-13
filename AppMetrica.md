@@ -26,7 +26,7 @@ In our example app, we use an `Application` class named `GlobalApplication. Ther
  </application>
 ```
 
-- In your `Application` class, find or create the `onCreate` method. Add the following code to initialize the `Adjust SDK`:
+- In your `Application` class, find or create the `onCreate` method. Add the following code to initialize the `AppMetrica SDK`:
 ```java
 public class GlobalApplication extends Application {
     @Override
