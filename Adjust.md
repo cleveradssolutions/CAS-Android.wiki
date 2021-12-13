@@ -36,9 +36,10 @@ public class GlobalApplication extends Application {
     public void onCreate() {
         super.onCreate();
         
-        // Default CAS initialization, link [here](#initialization) for more details
+        //Initialize CAS
         CAS.buildManager().initialize(); 
 
+        //Initialize AdjustSDK
         String appToken = "{YourAppToken}";
         String environment = AdjustConfig.ENVIRONMENT_SANDBOX;
         AdjustConfig config = new AdjustConfig(this, appToken, environment);
@@ -46,6 +47,18 @@ public class GlobalApplication extends Application {
     }
 }
 ```
+Replace `{YourAppToken}` with your app token. You can find this in your Adjust [dashboard](https://www.adjust.com).
+
+Next, you must set the `environment` to either `sandbox` or `production` mode:
+
+```java
+String environment = AdjustConfig.ENVIRONMENT_SANDBOX;
+String environment = AdjustConfig.ENVIRONMENT_PRODUCTION;
+```
+
+> ⚠️ Important: Set the value to `AdjustConfig.ENVIRONMENT_SANDBOX` if (and only if) you or someone else is testing your app. Make sure to set the environment to `AdjustConfig.ENVIRONMENT_PRODUCTION` before you publish the app. Set it back to `AdjustConfig.ENVIRONMENT_SANDBOX `if you start developing and testing it again.
+
+Adjust use this environment to distinguish between real traffic and test traffic from test devices. Keeping the environment updated according to your current status is very important!
 
 #### Track Impression Level Data
 You can track your Impression Level Data with help of our [Ad Content Callback](Ad-Content-Callback).
