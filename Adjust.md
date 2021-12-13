@@ -6,7 +6,7 @@
 ### Integtration
 ***
 
-For integration Adjust SDK [link](https://github.com/adjust/android_sdk) here.
+[link](https://github.com/adjust/android_sdk) here for integration Adjust SDK.
 
 ### Usage
 ***
@@ -55,7 +55,7 @@ You can track your Impression Level Data with help of our [Ad Content Callback](
 ```java
 class MyActivity implements AdCallback {
   void showInterstitial() {
-      manager.showInterstitial(activity, this);
+      CAS.getManager().showInterstitial(MyActivity.this, this);
   }
 
   @Override
