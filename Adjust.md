@@ -61,12 +61,24 @@ String environment = AdjustConfig.ENVIRONMENT_PRODUCTION;
 Adjust use this environment to distinguish between real traffic and test traffic from test devices. Keeping the environment updated according to your current status is very important!
 
 #### Track Impression Level Data
-You can track your Impression Level Data with help of our [Ad Content Callback](Ad-Content-Callback).
+Use our [Ad Content Callback](Ad-Content-Callback) for tracking your Impression Level Data.
 
 ```java
 class MyActivity implements AdCallback {
+  MediationManager manager; 
+  CASBannerView banner;
+
+  void createBanner() {
+      banner = new CASBannerView(this, manager);
+      banner.setListener(this);
+  }
+
   void showInterstitial() {
-      CAS.getManager().showInterstitial(MyActivity.this, this);
+      manager.showInterstitial(MyActivity.this, this);
+  }
+
+  void showRewarded() {
+      manager.showRewarded(MyActivity.this, this);
   }
 
   @Override
