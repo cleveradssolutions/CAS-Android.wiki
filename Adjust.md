@@ -1,14 +1,14 @@
-- [Integration](#integration) 
-- [Usage](#usage)
+- [Integrate the SDK into your app](#integrate-the-sdk-into-your-app) 
+- [Track CAS revenue](#track-cas-revenue)
   - [Initialization](#initialization)
   - [Track Impression Level Data](#track-impression-level-data)
 
-## Integtration
+## Integrate the SDK into your app
 ***
 
 The integration of Adjust SDK into your application is presented in the official source [here](https://github.com/adjust/android_sdk).
 
-## Usage
+## Track CAS revenue
 #### Initialization
 We recommend using a global Android [Application](http://developer.android.com/reference/android/app/Application.html) class to initialize the SDK. If you don't have one in your app, follow these steps:
 
