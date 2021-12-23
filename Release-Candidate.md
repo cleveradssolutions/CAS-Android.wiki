@@ -21,7 +21,7 @@ com.facebook.ads.AdSettings.setDataProcessingOptions()
 - Fixed crash when call show full screen ads immediately after CAS initialization with test ads mode.
 - Fixed `java.util.ConcurrentModificationException` when call set Debug or Set Mute immediately after CAS initialize.
 ## Adapters update
-- The composition of the optimal solution has been changed: + Pangle, + TapJoy, + MyTarget, ~~Kidoz~~, ~~SuperAwesome~~, ~~FairBid~~
+- The composition of the optimal solution has been changed: + Pangle, + TapJoy, + MyTarget, ~~Kidoz~~, ~~FairBid~~
 - Removed support for the following networks: FairBid, Start.IO, Smaato, MoPub 
 
 | Network | Version | Dependency | Optimal | Families |
