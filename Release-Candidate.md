@@ -6,7 +6,8 @@
 - Added `CASBannerView.isAutoloadEnabled` property to enable/disable autoload ads for each banner view.
 - Added new `CASBannerView.setAdListener(AdViewListener)` with a more understandable interface `AdViewListener`.
 - Auto refresh of Medium Rectangle banners is available again. The ad will be refreshed when the banner view is hidden from the screen.
-- Requires call Facebook Audience network data processing options.
+- The CAS no longer affects to Facebook Audience network [Data processing options for Users in California](https://developers.facebook.com/docs/marketing-apis/data-processing-options/).  
+⚠️ You will need to implement the flag irrespective of the use of mediation.  
 ```
 com.facebook.ads.AdSettings.setDataProcessingOptions()
 ```
@@ -21,7 +22,7 @@ com.facebook.ads.AdSettings.setDataProcessingOptions()
 - Fixed crash when call show full screen ads immediately after CAS initialization with test ads mode.
 - Fixed `java.util.ConcurrentModificationException` when call set Debug or Set Mute immediately after CAS initialize.
 ## Adapters update
-- The composition of the optimal solution has been changed: + Pangle, + TapJoy, + MyTarget, ~~Kidoz~~, ~~FairBid~~
+- The composition of the `Optimal` solution has been changed: + Pangle, + TapJoy, + MyTarget, ~~Kidoz~~, ~~FairBid~~
 - Removed support for the following networks: FairBid, Start.IO, Smaato, MoPub 
 
 | Network | Version | Dependency | Optimal | Families |
