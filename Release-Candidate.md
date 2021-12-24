@@ -3,6 +3,7 @@
 - Improved the stability of bidding algorithms.
 - Improved Proguard compatibility. Reduced the SDK size.
 - Improved calculation of the Adaptive banner size.
+- Added support for Android 12 devices for apps targeting API 31.
 - Added `CASBannerView.isAutoloadEnabled` property to enable/disable autoload ads for each banner view.
 - Added new `CASBannerView.setAdListener(AdViewListener)` with a more understandable interface `AdViewListener`.
 - Auto refresh of Medium Rectangle banners is available again. The ad will be refreshed when the banner view is hidden from the screen.
@@ -11,6 +12,8 @@
 ```
 com.facebook.ads.AdSettings.setDataProcessingOptions()
 ```
+- Mediation partners includes the `com.google.android.gms.permission.AD_ID` permission in the SDK's manifest that is automatically merged into the app manifest by Android build tools. 
+  > To learn more about the AD_ID permission declaration, including how to disable it, refer to this [Play Console Help article](https://support.google.com/googleplay/android-developer/answer/6048248).
 ## Update Cross promotion
 - Improved stability and performance.
 - Improved detection of installed applications that have cross-promo SDK version 2.6+ on Android 11+. 
