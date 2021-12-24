@@ -24,7 +24,8 @@ com.facebook.ads.AdSettings.setDataProcessingOptions()
 ## Fixes
 - Fixed crash when call show full screen ads immediately after CAS initialization with test ads mode.
 - Fixed `java.util.ConcurrentModificationException` when call set Debug or Set Mute immediately after CAS initialize.
-## Adapters update
+## Mediation partners update
+- Now all partner networks have a separate `com.cleveradssolutions` adapter and there is no need to define dependencies on the SDK network.
 - The composition of the `Optimal` solution has been changed: + Pangle, + TapJoy, + MyTarget, ~~Kidoz~~, ~~FairBid~~
 - Removed support for the following networks: FairBid, Start.IO, Smaato, MoPub 
 
