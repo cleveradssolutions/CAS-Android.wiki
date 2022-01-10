@@ -222,24 +222,6 @@ Then you can add dependencies for each required third party mediation SDK.
 </tr>
 <tr align="center">
     <td rowspan="2">
-        <a href="https://www.mopub.com/">MoPub</a><br>
-        <a href="#mopub-warnings">#Warnings</a><br>
-    </td>
-    <td>:white_check_mark:</td>
-    <td>:white_check_mark:</td>
-    <td>:white_check_mark:</td>
-    <td>:heavy_minus_sign:</td>
-    <td><a href="https://www.mopub.com/en/legal/privacy">Privacy Policy</a></td>
-    <td><a href="https://developers.mopub.com/publishers/android/changelog/">Changelog</a></td>
-</tr>
-<tr>
-    <td colspan="6">
-        <code>implementation 'com.mopub:mopub-sdk-banner:5.18.0'</code><br>
-        <code>implementation 'com.mopub:mopub-sdk-fullscreen:5.18.0'</code>
-    </td>
-</tr>
-<tr align="center">
-    <td rowspan="2">
         <a href="https://target.my.com/">MyTarget</a>
     </td>
     <td>:white_check_mark:</td>
@@ -268,22 +250,6 @@ Then you can add dependencies for each required third party mediation SDK.
 <tr>
     <td colspan="6">
         <code>implementation 'com.cleveradssolutions:startio:4.8.11.0'</code>
-    </td>
-</tr>
-<tr align="center">
-    <td rowspan="2">
-        <a href="https://www.fyber.com/">Fyber FairBid</a>
-    </td>
-    <td>:white_check_mark:</td>
-    <td>:white_check_mark:</td>
-    <td>:white_check_mark:</td>
-    <td>:white_check_mark:</td>
-    <td><a href="https://www.fyber.com/privacy-policy/">Privacy Policy</a></td>
-    <td><a href="https://developer.fyber.com/hc/en-us/articles/360010834177-Marketplace-Android-Changelog">Changelog</a></td>
-</tr>
-<tr>
-    <td colspan="6">
-        <code>implementation 'com.fyber:fairbid-sdk:3.19.0'</code>
     </td>
 </tr>
 <tr align="center">
@@ -318,22 +284,6 @@ Then you can add dependencies for each required third party mediation SDK.
         <code>implementation 'com.cleveradssolutions:pangle:3.9.0.5'</code>
     </td>
 </tr>
-<tr align="center">
-    <td rowspan="2">
-        <a href="https://www.smaato.com/">Smaato</a>
-    </td>
-    <td>:white_check_mark:</td>
-    <td>:white_check_mark:</td>
-    <td>:white_check_mark:</td>
-    <td>:white_check_mark:</td>
-    <td><a href="https://www.smaato.com/privacy/">Privacy Policy</a></td>
-    <td>:heavy_minus_sign:</td>
-</tr>
-<tr>
-    <td colspan="6">
-        <code>implementation 'com.cleveradssolutions:smaato:21.6.3.0'</code>
-    </td>
-</tr>
 </tbody>
 </table>
 
@@ -361,20 +311,6 @@ Yandex Ads requires a Yandex App Metrica in dependencies.
 Attention. You should take into account some features of the AppMetrica library during initialization. For more information, see [Features of the AppMetrica library](https://yandex.ru/dev/appmetrica/doc/mobile-sdk-dg/concepts/android-features.html).  
 
 The code in the `Application.onCreate()` method runs for all processes. If you encounter an initialization error after integrating a third-party library (such as Clever Ads Solutions), make sure that the third-party library is initialized only in the main process. For more information, see [Error descriptions](https://yandex.ru/dev/appmetrica/doc/mobile-sdk-dg/concepts/android-errors.html).
-
-## MoPub warnings
-### MoPub do not comply with COPPA
-Publisher may not provide MoPub with data from end users under age 13. Publisher Partners must not register for MoPub’s services using this website if any of their apps are either: (1) directed to children under age 13 (even if children are not the app’s primary audience), or (2) collect information from children that Publisher Partners know are under age 13. Learn more about [MoPub and COPPA](https://developers.mopub.com/publishers/get-started/).
-
-CAS SDK will limit the use of MoPub if it is clearly not specified like `NotChildren` audience.  
-Learn more about [COPPA and EEA Compliance](Privacy-Laws#coppa-and-eea-compliance).
-### ACCESS_COARSE_LOCATION permission are included in the MoPub SDK internal AndroidManifest
-To remove the embedded permission, add the following tag to your top level `AndroidManifest.xml` during integration: 
-```xml
-<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" tools:node="remove" />
-```
-> `ACCESS_COARSE_LOCATION` are only required if you want the device to automatically send the user’s location for targeting.
-
 
 ***
 > **What’s Next?**  
