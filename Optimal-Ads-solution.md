@@ -1,6 +1,8 @@
 > :zap: Before you start  
 > Make sure you have correctly [setup project settings](Project-Setup).
 
+> :zap: If your application is designed for a children's audience, then we advise you to pay attention to the [Families Solution](Families-Ads-solution).
+***
 Add solution to the dependencies section of your application:
 ```gradle
 dependencies {
