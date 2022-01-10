@@ -10,12 +10,27 @@ dependencies {
 
 > ⭐ To receive release updates [![Subscribe](https://img.shields.io/github/watchers/cleveradssolutions/CAS-Android?label=Subscribe&style=social)](https://github.com/cleveradssolutions/CAS-Android/subscription)
 
+## Google Families Ads Program
 Google is focused on providing a great experience for families on Google Play and wants to help make sure that any ads served to children are appropriate and compliant with our policies. Review our ads and monetization policy in the Developer Policy Center.
 
 If your app's target audience includes children and serves ads using an ad SDK, you must use one of the ad SDKs below. The following ad SDKs have self-certified that their compliance with Play’s [Families Ads Program](https://play.google.com/about/monetization-ads/families-ads-program/) requirements.
 
 > Quote from the Google [Families Ads program](https://support.google.com/googleplay/android-developer/answer/9283445) page.
 
+## Advertising ID
+The [advertising ID](https://support.google.com/googleplay/android-developer/answer/6048248?hl=en) is a unique, user-resettable ID for advertising, provided by Google Play services.  
+
+Some mediation SDKs may already declare `AD_ID` permission in the SDK’s library manifest but Families Policy, require that apps not use the Ad ID.  
+You must prevent the permission from getting merged into your app by including the following element in your manifest.
+To do this, just add the following line to your app `AndroidManifest.xml` file inside the `<manifest>` tag but outside the `<application>` tag:
+```xml
+<manifest>
+<uses-permission android:name="com.google.android.gms.permission.AD_ID" tools:node="remove"/>
+...
+</manifest>
+```
+
+## The Families Solution includes the following partner networks:
 |      Network     |       Banner       |    Interstitial    |      Rewarded      | Privacy Policy |       Home       |
 |:----------------:|:------------------:|:------------------:|:------------------:|----------------|:----------------:|
 |    Google Ads    | :white_check_mark: | :white_check_mark: | :white_check_mark: | [Privacy Policy](https://policies.google.com/technologies/ads) | [admob.google.com](https://admob.google.com/home) |
