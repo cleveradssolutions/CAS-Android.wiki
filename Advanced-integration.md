@@ -18,7 +18,6 @@ Then you can add dependencies for each required third party mediation SDK.
     <th>Banner</th>
     <th>Interstitial</th>
     <th>Rewarded</th>
-    <th><a href="https://www.ftc.gov/enforcement/rules/rulemaking-regulatory-reform-proceedings/childrens-online-privacy-protection-rule">COPPA</a></th>
     <th>Privacy Policy</th>
     <th>Changelog</th>
 </tr>
@@ -31,13 +30,12 @@ Then you can add dependencies for each required third party mediation SDK.
     <td>:white_check_mark:</td>
     <td>:white_check_mark:</td>
     <td>:white_check_mark:</td>
-    <td>:white_check_mark:</td>
     <td><a href="https://cleveradssolutions.com/privacy-policy">Privacy Policy</a></td>
     <td><a href="https://github.com/cleveradssolutions/CAS-Android/releases">Changelog</a></td>
 </tr>
 <tr>
-    <td colspan="6">
-        <code>implementation 'com.cleveradssolutions:cas-sdk:2.5.3'</code>
+    <td colspan="5">
+        <code>implementation 'com.cleveradssolutions:cas-sdk:2.6.1'</code>
     </td>
 </tr>
 <tr align="center">
@@ -47,13 +45,12 @@ Then you can add dependencies for each required third party mediation SDK.
     <td>:white_check_mark:</td>
     <td>:white_check_mark:</td>
     <td>:white_check_mark:</td>
-    <td>:white_check_mark:</td>
     <td><a href="https://policies.google.com/technologies/ads">Privacy Policy</a></td>
     <td><a href="https://developers.google.com/admob/android/rel-notes">Changelog</a></td>
 </tr>
 <tr>
-    <td colspan="6">
-        <code>implementation 'com.google.android.gms:play-services-ads:20.4.0'</code>
+    <td colspan="5">
+        <code>implementation 'com.cleveradssolutions:google:20.5.0'</code>
     </td>
 </tr>
 <tr align="center">
@@ -63,13 +60,12 @@ Then you can add dependencies for each required third party mediation SDK.
     <td>:white_check_mark:</td>
     <td>:white_check_mark:</td>
     <td>:white_check_mark:</td>
-    <td>:white_check_mark:</td>
     <td><a href="https://unity3d.com/legal/privacy-policy">Privacy Policy</a></td>
     <td><a href="https://github.com/Unity-Technologies/unity-ads-android/releases">Changelog</a></td>
 </tr>
 <tr>
-    <td colspan="6">
-        <code>implementation 'com.unity3d.ads:unity-ads:3.7.5'</code>
+    <td colspan="5">
+        <code>implementation 'com.cleveradssolutions:unity:4.0.0.0'</code>
     </td>
 </tr>
 <tr align="center">
@@ -79,13 +75,12 @@ Then you can add dependencies for each required third party mediation SDK.
     <td>:heavy_minus_sign:</td>
     <td>:white_check_mark:</td>
     <td>:white_check_mark:</td>
-    <td>:white_check_mark:</td>
     <td><a href="https://developers.ironsrc.com/ironsource-mobile/air/ironsource-mobile-privacy-policy/">Privacy Policy</a></td>
     <td><a href="https://developers.ironsrc.com/ironsource-mobile/android/sdk-change-log/">Changelog</a></td>
 </tr>
 <tr>
-    <td colspan="6">
-        <code>implementation 'com.ironsource.sdk:mediationsdk:7.1.11.1'</code>
+    <td colspan="5">
+        <code>implementation 'com.cleveradssolutions:ironsource:7.1.14.0'</code>
     </td>
 </tr>
 <tr align="center">
@@ -95,13 +90,12 @@ Then you can add dependencies for each required third party mediation SDK.
     <td>:white_check_mark:</td>
     <td>:white_check_mark:</td>
     <td>:white_check_mark:</td>
-    <td>:white_check_mark:</td>
     <td><a href="https://www.adcolony.com/privacy-policy/">Privacy Policy</a></td>
     <td><a href="https://github.com/AdColony/AdColony-Android-SDK/blob/master/CHANGELOG.md">Changelog</a></td>
 </tr>
 <tr>
-    <td colspan="6">
-        <code>implementation 'com.adcolony:sdk:4.6.4'</code>
+    <td colspan="5">
+        <code>implementation 'com.cleveradssolutions:adcolony:4.6.5.0'</code>
     </td>
 </tr>
 <tr align="center">
@@ -111,13 +105,12 @@ Then you can add dependencies for each required third party mediation SDK.
     <td>:white_check_mark:</td>
     <td>:white_check_mark:</td>
     <td>:white_check_mark:</td>
-    <td>:white_check_mark:</td>
     <td><a href="https://kidoz.net/privacy-policy/">Privacy Policy</a></td>
     <td><a href="https://github.com/Kidoz-SDK/KIDOZ_Android_SDK_Example-Android-Studio/blob/master/CHANGELOG.md">Changelog</a></td>
 </tr>
 <tr>
-    <td colspan="6">
-        <code>implementation 'com.cleveradssolutions:kidoz:8.9.2.4'</code>
+    <td colspan="5">
+        <code>implementation 'com.cleveradssolutions:kidoz:8.9.4.2'</code>
     </td>
 </tr>
 <tr align="center">
@@ -127,13 +120,12 @@ Then you can add dependencies for each required third party mediation SDK.
     <td>:white_check_mark:</td>
     <td>:white_check_mark:</td>
     <td>:white_check_mark:</td>
-    <td>:white_check_mark:</td>
     <td><a href="https://www.superawesome.com/privacy-hub/privacy-policy/">Privacy Policy</a></td>
     <td><a href="https://sa-mobile-sdk-android.superawesome.tv">Changelog</a></td>
 </tr>
 <tr>
-    <td colspan="6">
-        <code>implementation 'tv.superawesome.sdk.publisher:superawesome:8.1.4'</code>
+    <td colspan="5">
+        <code>implementation 'com.cleveradssolutions:superawesome:8.1.6.2'</code>
     </td>
 </tr>
 <tr align="center">
@@ -143,13 +135,12 @@ Then you can add dependencies for each required third party mediation SDK.
     <td>:white_check_mark:</td>
     <td>:white_check_mark:</td>
     <td>:white_check_mark:</td>
-    <td>:white_check_mark:</td>
     <td><a href="https://vungle.com/privacy/">Privacy Policy</a></td>
     <td><a href="https://github.com/Vungle/Android-SDK/blob/master/CHANGELOG.md">Changelog</a></td>
 </tr>
 <tr>
-    <td colspan="6">
-        <code>implementation 'com.vungle:publisher-sdk-android:6.10.2'</code>
+    <td colspan="5">
+        <code>implementation 'com.cleveradssolutions:vungle:6.10.3.3'</code>
     </td>
 </tr>
 <tr align="center">
@@ -159,13 +150,12 @@ Then you can add dependencies for each required third party mediation SDK.
     <td>:white_check_mark:</td>
     <td>:white_check_mark:</td>
     <td>:white_check_mark:</td>
-    <td>:white_check_mark:</td>
     <td><a href="https://www.applovin.com/privacy/">Privacy Policy</a></td>
     <td><a href="https://github.com/AppLovin/AppLovin-MAX-SDK-Android/releases">Changelog</a></td>
 </tr>
 <tr>
-    <td colspan="6">
-        <code>implementation 'com.applovin:applovin-sdk:10.3.3'</code>
+    <td colspan="5">
+        <code>implementation 'com.cleveradssolutions:applovin:11.0.0.0'</code>
     </td>
 </tr>
 <tr align="center">
@@ -175,21 +165,18 @@ Then you can add dependencies for each required third party mediation SDK.
     <td>:white_check_mark:</td>
     <td>:white_check_mark:</td>
     <td>:white_check_mark:</td>
-    <td>:white_check_mark:</td>
     <td><a href="https://www.inmobi.com/privacy-policy/">Privacy Policy</a></td>
     <td><a href="https://support.inmobi.com/monetize/download-sdk/android-changelogs">Changelog</a></td>
 </tr>
 <tr>
-    <td colspan="6">
-        <code>implementation 'com.inmobi.monetization:inmobi-ads:9.2.1'</code>
+    <td colspan="5">
+        <code>implementation 'com.cleveradssolutions:inmobi:10.0.1.2'</code>
     </td>
 </tr>
 <tr align="center">
     <td rowspan="2">
         <a href="https://www.facebook.com/business/marketing/audience-network">Facebook AN</a>
-        <br><a href="#audience-network-bidding">#Bidding</a>
     </td>
-    <td>:white_check_mark:</td>
     <td>:white_check_mark:</td>
     <td>:white_check_mark:</td>
     <td>:white_check_mark:</td>
@@ -197,9 +184,8 @@ Then you can add dependencies for each required third party mediation SDK.
     <td><a href="https://developers.facebook.com/docs/audience-network/changelog-android">Changelog</a></td>
 </tr>
 <tr>
-    <td colspan="6">
-        <code>implementation 'com.facebook.android:audience-network-sdk:6.7.0'</code><br>
-        <code>implementation 'com.applovin.mediation:facebook-adapter:6.6.0.3'</code>
+    <td colspan="5">
+        <code>implementation 'com.cleveradssolutions:facebook:6.8.0.1'</code>
     </td>
 </tr>
 <tr align="center">
@@ -210,14 +196,12 @@ Then you can add dependencies for each required third party mediation SDK.
     <td>:white_check_mark:</td>
     <td>:heavy_minus_sign:</td>
     <td>:heavy_minus_sign:</td>
-    <td>:white_check_mark:</td>
     <td><a href="https://yandex.com/legal/mobileads_sdk_agreement/">Privacy Policy</a></td>
     <td><a href="https://github.com/yandexmobile/yandex-ads-sdk-android/blob/master/SDK/mobileads/CHANGELOG.md">Changelog</a></td>
 </tr>
 <tr>
-    <td colspan="6">
-        <code>implementation 'com.yandex.android:mobileads:4.3.0'</code><br>
-        <code>implementation 'com.yandex.android:mobmetricalib:3.20.1'</code>
+    <td colspan="5">
+        <code>implementation 'com.cleveradssolutions:yandex:4.5.0.1'</code>
     </td>
 </tr>
 <tr align="center">
@@ -227,29 +211,12 @@ Then you can add dependencies for each required third party mediation SDK.
     <td>:white_check_mark:</td>
     <td>:white_check_mark:</td>
     <td>:white_check_mark:</td>
-    <td>:white_check_mark:</td>
     <td><a href="https://legal.my.com/us/mytarget/privacy/">Privacy Policy</a></td>
     <td><a href="https://target.my.com/help/partners/androidhistory/en">Changelog</a></td>
 </tr>
 <tr>
-    <td colspan="6">
-        <code>implementation 'com.my.target:mytarget-sdk:5.14.1'</code>
-    </td>
-</tr>
-<tr align="center">
-    <td rowspan="2">
-        <a href="https://www.start.io/">Start.Io</a>
-    </td>
-    <td>:white_check_mark:</td>
-    <td>:white_check_mark:</td>
-    <td>:white_check_mark:</td>
-    <td>:white_check_mark:</td>
-    <td><a href="https://www.start.io/policy/privacy-policy/">Privacy Policy</a></td>
-    <td>:heavy_minus_sign:</td>
-</tr>
-<tr>
-    <td colspan="6">
-        <code>implementation 'com.cleveradssolutions:startio:4.8.11.0'</code>
+    <td colspan="5">
+        <code>implementation 'com.cleveradssolutions:mytarget:5.14.4.3'</code>
     </td>
 </tr>
 <tr align="center">
@@ -259,20 +226,18 @@ Then you can add dependencies for each required third party mediation SDK.
     <td>:white_check_mark:</td>
     <td>:white_check_mark:</td>
     <td>:white_check_mark:</td>
-    <td>:white_check_mark:</td>
     <td><a href="https://www.mintegral.com/en/privacy/">Privacy Policy</a></td>
     <td><a href="http://cdn-adn.rayjump.com/cdn-adn/v2/markdown_v2/index.html?file=sdk-m_sdk-android&lang=en">Changelog</a></td>
 </tr>
 <tr>
-    <td colspan="6">
-        <code>implementation 'com.cleveradssolutions:mintegral:15.7.21.0'</code>
+    <td colspan="5">
+        <code>implementation 'com.cleveradssolutions:mintegral:15.8.1.2'</code>
     </td>
 </tr>
 <tr align="center">
     <td rowspan="2">
         <a href="https://www.pangleglobal.com/">Pangle</a>
     </td>
-    <td>:heavy_minus_sign:</td>
     <td>:white_check_mark:</td>
     <td>:white_check_mark:</td>
     <td>:white_check_mark:</td>
@@ -280,8 +245,23 @@ Then you can add dependencies for each required third party mediation SDK.
     <td>:heavy_minus_sign:</td>
 </tr>
 <tr>
-    <td colspan="6">
-        <code>implementation 'com.cleveradssolutions:pangle:3.9.0.5'</code>
+    <td colspan="5">
+        <code>implementation 'com.cleveradssolutions:pangle:4.1.1.8'</code>
+    </td>
+</tr>
+<tr align="center">
+    <td rowspan="2">
+        <a href="https://www.tapjoy.com/">Tapjoy</a>
+    </td>
+    <td>:heavy_minus_sign:</td>
+    <td>:white_check_mark:</td>
+    <td>:white_check_mark:</td>
+    <td><a href="https://www.tapjoy.com/legal/players/privacy-policy/">Privacy Policy</a></td>
+    <td><a href="https://dev.tapjoy.com/en/android-sdk/Changelog/">Changelog</a></td>
+</tr>
+<tr>
+    <td colspan="5">
+        <code>implementation 'com.cleveradssolutions:tapjoy:12.8.1.1'</code>
     </td>
 </tr>
 </tbody>
@@ -300,10 +280,6 @@ Modify permission:
 ```xml
 <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" tools:node="replace"/>
 ```
-
-## Audience Network Bidding
-Audience Network to become bidding only in 2021. Read more on [Audience Network blog post](https://www.facebook.com/audiencenetwork/news-and-insights/audience-network-to-become-bidding-only-beginning-with-ios-in-2021/).  
-To use the FAN Bidding, you need to add the FairBid dependency to your build gradle.
 
 ## Yandex Metrica
 Yandex Ads requires a Yandex App Metrica in dependencies.
