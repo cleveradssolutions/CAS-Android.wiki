@@ -3,6 +3,8 @@
 
 ***
 
+The Families solution designed for applications tagged at a children's audience.  
+
 Add solution to the dependencies section of your application:
 ```gradle
 dependencies {
