@@ -1,6 +1,8 @@
 > :zap: Before you start  
 > Make sure you have correctly [setup project settings](Project-Setup).
 
+***
+
 Add solution to the dependencies section of your application:
 ```gradle
 dependencies {
@@ -20,7 +22,7 @@ If your app's target audience includes children and serves ads using an ad SDK, 
 ## Advertising ID
 The [advertising ID](https://support.google.com/googleplay/android-developer/answer/6048248?hl=en) is a unique, user-resettable ID for advertising, provided by Google Play services.  
 
-Some mediation SDKs may already declare `AD_ID` permission in the SDK’s library manifest but Families Policy, require that apps not use the Ad ID.  
+With Android 12 many mediation partners are starting to include the `com.google.android.gms.permission.AD_ID` permission in the SDK’s library manifest but Families Policy, require that apps not use the Ad ID.  
 You must prevent the permission from getting merged into your app by including the following element in your manifest.
 To do this, just add the following line to your app `AndroidManifest.xml` file inside the `<manifest>` tag but outside the `<application>` tag:
 ```xml
@@ -28,6 +30,17 @@ To do this, just add the following line to your app `AndroidManifest.xml` file i
 <uses-permission android:name="com.google.android.gms.permission.AD_ID" tools:node="remove"/>
 ...
 </manifest>
+```
+
+## App set ID
+Add dependency for [App set ID](https://developer.android.com/training/articles/app-set-id) for use cases such as reporting and fraud prevention instead of the Advertising ID.
+
+You can add App set ID `dependencies` to your application in `build.gradle` script:
+```gradle
+dependencies {
+  implementation 'com.google.android.gms:play-services-tasks:17.2.1'
+  implementation 'com.google.android.gms:play-services-appset:16.0.0'
+}
 ```
 
 ## The Families Solution includes the following partner networks:
