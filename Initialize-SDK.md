@@ -3,9 +3,11 @@
 
 - [Import SDK to scripts](#import-sdk-to-scripts)
 - [Initialize MediationManager](#initialize-mediationmanager)
+- [Get the manager](#get-the-manager)
 - [Always test with test ads](#always-test-with-test-ads)
 - [Subscribe listener to Ad Loading response](#subscribe-listener-to-ad-loading-response)
-- [CAS class description](#cas-class-description)
+- [Ads processing](#ads-processing)
+- [Retrieve the Version Number](#retrieve-the-version-number)
 ***
 
 ## Import SDK to scripts
@@ -20,28 +22,39 @@ A `managerID` is a unique ID number assigned to each of your ad placements when 
 If you haven't created an CAS account and registered an app yet, now's a great time to do so at [cleveradssolutions.com](https://cleveradssolutions.com). In a real app, it is important that you use your actual CAS manager ID.  
 
 ```java
-class MainApplication extends Application implements OnInitializationListener{
+class MainApplication extends Application{
   static MediationManager manager;
-  void onCreate() {
+
+  @Override
+  protected void onCreate() {
       super.onCreate();
       // Configure AdsSettings before initialize
       manager = CAS.buildManager()
+                   // Set Manager ID
                    .withManagerId(BuildConfig.APPLICATION_ID)
-                   .withInitListener(this) // OnInitializationListener implementation
+                   .withInitListener((success, error) -> {
+                      // On initialize complete
+                   })
+                   // Set Ad formats used in app
                    .withAdTypes(AdType.Banner, AdType.Interstitial, AdType.Rewarded)
+                   // Set Test ads or live ads
                    .withTestAdMode(isTestBuild)
-                   .initialize(this); // Application
+                   .initialize(this);
       );  
-  }
-
-  public override void onInitialization(boolean success, @Nullable String error){
-    // CAS manager initialization done 
   }
 }
 ```
 
 > ⚠️ Do not initialize mediated advertising SDKs (CAS does that for you).  
 Not following this step will result in noticeable integration issues.
+
+## Get the manager
+Feel free to call initialize again to get the manager when you've lost it:
+```java
+MediationManager manager = CAS.buildManager().withManagerId(BuildConfig.APPLICATION_ID).initialize(this);
+```
+Initialization will only occur if it is needed.
+> Static property `CAS.manager` can give you the last initialized manager or Null, but we do not recommend the property and it may be removed in future releases. Static memory is not stable enough and can be lost during the transition between activities.
 
 ## Always test with test ads
 When building and testing your apps, make sure you use test ads rather than live, production ads. Failure to do so can lead to suspension of your account.
@@ -53,39 +66,40 @@ The easiest way to load test ads is to use `.withTestAdMode(true)`
 ## Subscribe listener to Ad Loading response
 ```java
 manager.getOnAdLoadEvent().add(new AdLoadCallback(){
-    @AnyThread
     @Override
     public void onAdFailedToLoad(AdType type, String error){
         // Callback on AdType failed to load and cant be shown.
     }
     
-    @AnyThread
     @Override
     public void onAdLoaded(AdType type){
         // Callback on AdType loaded and ready to shown.
     }
 })
 ```
+> ⚠️ Please for `AdType.Banner` use new [AdViewListener](Banner-Ads#ad-events) instead.
 
+## Ads processing
+CAS have functionality to limit the processing of specific `AdType`.  
+This can be useful when you need to improve application performance by turning off unused formats.  
+Or if you have determined that the user will no longer need to be shown ads, for example after purchase. 
 
-## CAS class description
-The `CAS` class gives access to all the possibilities of the SDK.  
-Singleton instance of `AdsSettings` to configure all mediation managers.
+List the `AdTypes` that will be used in your application:
 ```java
-AdsSettings sdkSettings = CAS.getSettings();
+managerBuilder.withAdTypes(AdType.Banner, AdType.Interstitial, AdType.Rewarded);
 ```
-Singleton instance of `TargetingOptions` to inform SDK of the users details.
+🌟 Your choice helps us configuring mediation in the most effective way for you, depending on the chosen ad formats.  
+
+Also, the state can be changed after initialization using the following methods:
 ```java
-TargetingOptions targetingOptions = CAS.getTargetingOptions();
+manager.setEnabled(AdType.Interstitial, false);
 ```
-Last initialized instance of `MediationManager` stored with strong pointer. May be **null** before calling the `CAS.initialize` function.
-> :warning: It is not recommended that you rely on this static method to always return a manager reference.  
-> Your application process can be killed and all static fields cleared.  
-> Therefore, we recommend storing a non-static reference to the initialized `MediationManager` in your `Application` or `Activity` class and re-initialize if the reference is lost.
-```java
-MediationManager lastManager = CAS.getManager();
-```
-The CAS SDK version string.
+- If processing is inactive then all calls to the selected ad type will fail with error `AdError.CODE_MANAGER_IS_DISABLED`.
+- ⚠️ Turning off the processing leads to the complete destruction of the ready ads from memory. And reactivation after destruction requires a new load of ads to memory.
+- The state will not be saved between sessions.
+
+## Retrieve the Version Number
+To programmatically retrieve the SDK version number at runtime, CAS provides the following method:
 ```java
 String sdkVersion = CAS.getSDKVersion();
 ```
