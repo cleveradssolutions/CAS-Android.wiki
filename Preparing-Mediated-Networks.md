@@ -105,7 +105,10 @@ dependencies {
 
 ## Advanced Integration
 Advanced integration makes it possible to choose any variations of mediation networks. Feel free not to use ready-made solutions, and choose which mediated ad networks you want to integrate by copy following `dependencies` to `build.gradle` file:  
-> ⚠️ Note: When you are not using a ready-made solution, you must add a CAS Base dependency.  
+> :zap: Note: When you are not using a ready-made solution, you must add a CAS Base dependency.  
+
+> ⚠️ Adapter versions are updated frequently and you should use the latest versions.  
+> To receive release updates [![Subscribe](https://img.shields.io/github/watchers/cleveradssolutions/CAS-Android?label=Subscribe&style=social)](https://github.com/cleveradssolutions/CAS-Android/subscription) 
 ```gradle
 dependencies {
   implementation 'com.cleveradssolutions:cas-sdk:2.6.1'        // CAS Base
@@ -126,7 +129,7 @@ dependencies {
   implementation 'com.cleveradssolutions:yandex:4.5.0.1'       // Yandex Ads
 }
 ```
-
+ 
 ## Additional instructions
 Some networks require additional steps to comply with policies or to correct known issues.
 
