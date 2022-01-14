@@ -41,17 +41,20 @@ manager.showInterstitial(activity, new AdCallback(){...});
 
 ## Minimum interval between impressions
 You can limit the posting of an interstitial ad to a period of time in seconds after the ad is closed, during which display attempts will fail. Unlimited by default 0 seconds.  
-During interval after ad closed, display attempts will fire event `AdCallback.onShowFailed` with `AdError.CODE_INTERVAL_NOT_YET_PASSED`.  
+That the interval starts only after the Interstitial Ad **closes** `AdCallback.onClosed()`.
+During interval after ad closed, display attempts will fire event `AdCallback.onShowFailed()` with `AdError.CODE_INTERVAL_NOT_YET_PASSED`.  
 
 You can specify minimal interval **before** initialization to allow overrides settings by the web interface for a given session.
 ```java
 CAS.getSettings().setInterstitialInterval(interval);
 ```
 
-You can also restart the countdown interval until the next successful ad shown. For example, after closing Rewarded Video Ad.
+If you need to wait for a period of time after the start of the app or after showing a Rewarded Ad until next Interstitial Ad impression then call the following method:
 ```java
 CAS.getSettings().restartInterstitialInterval();
 ``` 
+
+> ⭐ We recommend define the interstitial ad impression interval once before mediation manager is initialized to be able to override the value remotely via the web interface.
 
 ## Some best practices
 - Consider whether interstitial ads are the right type of ad for your app.  
