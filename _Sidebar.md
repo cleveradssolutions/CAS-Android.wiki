@@ -1,10 +1,7 @@
 ## Integration
-- [Project Setup](Project-Setup)  
-- Dependencies
-  - [Optimal Ads solution](Optimal-Ads-solution)
-  - [Families Ads solution](Families-Ads-solution)
-  - [Cross Promotion](Cross-promotion) 
-  - [Advanced integration](Advanced-integration)
+- [Project Setup](Project-Setup) 
+- [Preparing Mediated Networks](Preparing-Mediated-Networks)
+- [Cross Promotion](Cross-promotion) 
 - [Verify Integration](Verify-Integration)
 
 ## Implementation
