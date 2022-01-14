@@ -1,34 +1,13 @@
-1. [Add Maven repositories](#add-maven-repositories)
-2. [Add CAS settings resources](#add-cas-settings-resources)
-3. [Add Google Ads App ID](#add-google-ads-app-id)
-4. [Migrate to AndroidX](#migrate-to-androidx)
-5. [Method Count Reduction](#method-count-reduction)
+1. [Add CAS settings resources](#add-cas-settings-resources)
+2. [Add Google Ads App ID](#add-google-ads-app-id)
+3. [Migrate to AndroidX](#migrate-to-androidx)
+4. [Method Count Reduction](#method-count-reduction)
    - [Enable ProGuard](#enable-proguard)
    - [Enable MultiDEX](#enable-multidex)
-6. [Set Java Version](#set-java-version)
-7. [Manifest Permissions](#manifest-permissions)
-8. [Network security configuration](#network-security-configuration)
+5. [Set Java Version](#set-java-version)
+6. [Manifest Permissions](#manifest-permissions)
+7. [Network security configuration](#network-security-configuration)
 ***
-
-> ⭐ Starting from version 2.1.2 Clever Ads Solution migrated from [Bintray to MavenCentral](https://github.com/cleveradssolutions/CAS-Android/releases/tag/2.1.2). 
-
-## Add Maven repositories
-Open the project-level build.gradle, and add the following `repositories` block:
-```gradle
-allprojects {
-  repositories {
-     google()
-     mavenCentral()
-     maven { url "https://android-sdk.is.com/" } //IronSource
-     maven { url "https://aa-sdk.s3-eu-west-1.amazonaws.com/android_repo" } //SuperAwesome
-     maven { url "https://dl-maven-android.mintegral.com/repository/mbridge_android_sdk_oversea" } //Mintegral
-     maven { url "https://artifact.bytedance.com/repository/pangle" } //Pangle
-     maven { url "https://s3.amazonaws.com/smaato-sdk-releases/" } // Smaato
-     maven { url "https://sdk.tapjoy.com/" } //TapJoy
-     ...
-  }
-}
-```
 
 ## Add CAS settings resources
 ##### Add own settings file
