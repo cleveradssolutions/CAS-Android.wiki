@@ -1,6 +1,7 @@
 > :zap: Before you start  
 > Make sure you have correctly [setup project settings](Project-Setup).
 
+- [Add Maven repositories](#add-maven-repositories)
 - [Solutions](#solutions)
 - [Google Families Ads Program](#google-families-ads-program)
   - [Advertising ID](#advertising-id)
@@ -12,6 +13,24 @@
   - [Yandex Metrica](#yandex-metrica)
 ***
 This page shows you how to integrate CAS mediation network adapters in your app.
+
+## Add Maven repositories
+Open the project-level `build.gradle`, and add the following `repositories` block:
+```gradle
+allprojects {
+  repositories {
+     google()
+     mavenCentral()
+     maven { url "https://android-sdk.is.com/" } //IronSource
+     maven { url "https://aa-sdk.s3-eu-west-1.amazonaws.com/android_repo" } //SuperAwesome
+     maven { url "https://dl-maven-android.mintegral.com/repository/mbridge_android_sdk_oversea" } //Mintegral
+     maven { url "https://artifact.bytedance.com/repository/pangle" } //Pangle
+     maven { url "https://s3.amazonaws.com/smaato-sdk-releases/" } // Smaato
+     maven { url "https://sdk.tapjoy.com/" } //TapJoy
+  }
+}
+```
+> ⭐ Starting from version 2.1.2 Clever Ads Solution migrated from [Bintray to MavenCentral](https://github.com/cleveradssolutions/CAS-Android/releases/tag/2.1.2). 
 
 ## Solutions
 Clever Ads Solutions provide ready-made solutions for you to choose from.  
