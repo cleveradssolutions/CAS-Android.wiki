@@ -6,6 +6,7 @@
 - [Ad Size](#ad-size)
   - [Adaptive Banners](#adaptive-banners)
   - [Smart Banners](#smart-banners)
+- [Ad events](#ad-events)
 - [Autoload Banner Ad](#autoload-banner-ad)
 - [Load Banner Ad](#load-banner-ad)
 - [Banner refresh rate](#banner-refresh-rate)
@@ -95,6 +96,39 @@ Use the static method getSmartBanner(context) in the AdSize class to get the sma
 ```java
 bannerView.setSize(AdSize.getSmartBanner(context));
 ```
+
+## Ad events
+To further customize the behavior of your ad, you can hook onto a number of events in the ad's lifecycle: loading, presenting, clicking, and so on. You can listen for these events through the `AdViewListener` interface.
+To use an `AdViewListener` with Banner View, call the setAdListener() method:
+```java
+bannerView.setAdListener(new AdViewListener() {
+    @Override
+    public void onAdViewLoaded(@NonNull CASBannerView view) {
+      // Invokes this callback when ad loaded and ready to present.
+    }
+
+    @Override
+    public void onAdViewFailed(@NonNull CASBannerView view, @NonNull AdError error) {
+      // Invokes this callback when an error occurred with the ad.
+      // To see the error code, see `AdError.getCode()`.
+      // To see a description of the error, see `AdError.getMessage()`.
+    }
+
+    @Override
+    public void onAdViewPresented(@NonNull CASBannerView view, @NonNull AdStatusHandler info) {
+      // Invokes this callback when the ad did present for a user with info about the impression.
+    }
+
+    @Override
+    public void onAdViewClicked(@NonNull CASBannerView view) {
+      // Invokes this callback when a user clicks the ad.
+    }
+});
+```
+> ⭐ Read more about event `onAdViewPresented` with [Impression Metadata](Ad-Content-Callback#impression-metadata).
+
+> You still have access to other events, such as `setLoadCallback(new LoadAdCallback())` and `setContentCallback(new AdCallback()`, but we encourage you migration to a more understandable interface `AdViewListener`.  
+> Future releases may deprecate these events or remove them from the SDK altogether.
 
 ## Autoload Banner Ad
 A `isAutoloadEnabled()` value that determines whether autoloading of ads in the receiver is enabled.  
