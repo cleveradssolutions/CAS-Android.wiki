@@ -149,7 +149,7 @@ The code in the `Application.onCreate()` method runs for all processes. If you e
 > **What’s Next?**  
 > 
 > - Start your [Cross promotion](Cross-promotion) campaign with Clever Ads Solutions.
+> - [Verify your integration](Verify-Integration)
 > - Follow our integration guides and configure our sdk:
 >   - [Initialize Manager](Initialize-SDK)
-> - [Verify your integration](Verify-Integration)
 > - See the [Privacy section](Privacy-laws) for ensuring your application is compliant with privacy regulations.
