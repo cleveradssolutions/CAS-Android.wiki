@@ -5,7 +5,13 @@ Clever Ads Solutions support partial integration of the third party mediation sd
 To do this, use any combination of third-party SDK partial dependencies and one of the ads solutions.    
 No additional code is required for each partner network.  
 
-Integrate one of the solutions: [Optimal Ads solution](Optimal-Ads-solution) or [Families Ads solution](Families-Ads-solution).  
+## Solutions
+Clever Ads Solutions provide ready-made solutions for you to choose from.
+- [An Optimal Ads Solutions](Optimal-Ads-solution) contains a number of stable partner networks that are recommended for use in most applications.
+- [A Families Ads Solutions](Families-Ads-solution) designed for applications tagged at a children's audience.  
+The solution is fully compatible with apps in the [Google Families Ads Program](), read more below.
+
+
 Else add CAS core sdk to the dependencies section of your application.  
 Then you can add dependencies for each required third party mediation SDK.  
 
@@ -18,6 +24,8 @@ Then you can add dependencies for each required third party mediation SDK.
     <th>Banner</th>
     <th>Interstitial</th>
     <th>Rewarded</th>
+    <th>Optimal</th>
+    <th>Families</th>
     <th>Privacy Policy</th>
     <th>Changelog</th>
 </tr>
