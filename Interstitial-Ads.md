@@ -4,7 +4,7 @@
 - [Load an ad](#load-an-ad)
 - [Check the ad availability](#check-the-ad-availability)
 - [Show the ad](#show-the-ad)
-- [Minimum interval between Interstitial ads](#minimum-interval-between-interstitial-ads)
+- [Minimum interval between impressions](#minimum-interval-between-impressions)
 - [Some best practices](#some-best-practices)
 ***
 
@@ -39,10 +39,9 @@ The `showInterstitial()` method requires `Activity` and [AdCallback](Ad-Content-
 manager.showInterstitial(activity, new AdCallback(){...});
 ```
 
-## Minimum interval between Interstitial ads 
-You can limit the posting of an interstitial ad to a period of time in seconds after the ad is closed, during which display attempts will fail.  
-This setting is available for change through the web application settings.  
-Unlimited by default (0 seconds).  
+## Minimum interval between impressions
+You can limit the posting of an interstitial ad to a period of time in seconds after the ad is closed, during which display attempts will fail. Unlimited by default 0 seconds.  
+During interval after ad closed, display attempts will fire event `AdCallback.onShowFailed` with `AdError.CODE_INTERVAL_NOT_YET_PASSED`.  
 
 You can specify minimal interval **before** initialization to allow overrides settings by the web interface for a given session.
 ```java
