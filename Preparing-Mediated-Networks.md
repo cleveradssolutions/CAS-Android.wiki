@@ -129,6 +129,7 @@ dependencies {
   implementation 'com.cleveradssolutions:yandex:4.5.0.1'       // Yandex Ads
 }
 ```
+> Starting from version [CAS 2.6.1](https://github.com/cleveradssolutions/CAS-Android/releases/tag/2.6.1), all adapters have been migrated to the `com.cleveradssolutions` dependency group and it is no longer necessary to add network SDK dependencies. 
  
 ## Additional instructions
 Some networks require additional steps to comply with policies or to correct known issues.
