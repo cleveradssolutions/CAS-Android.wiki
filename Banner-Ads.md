@@ -54,9 +54,6 @@ protected void onCreate(Bundle savedInstanceState) {
   super.onCreate(savedInstanceState);
   CASBannerView bannerView = new CASBannerView(this, manager);
 
-  // Select banner Size
-  bannerView.setSize(AdSize.BANNER);
-
   // Add bannerView to your view hierarchy.
   addContentView(bannerView, new LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT));
 }
@@ -68,6 +65,11 @@ protected void onCreate(Bundle savedInstanceState) {
 |      320x50      |    Standard Banner   | Phones and Tablets |      BANNER      |
 |      728x90      |    IAB Leaderboard   |       Tablets      |    LEADERBOARD   |
 |      300x250     | IAB Medium Rectangle | Phones and Tablets | MEDIUM_RECTANGLE |
+
+Change the banner ad size using the following method:
+```java
+bannerView.setSize(AdSize.BANNER);
+```
 
 ### Adaptive Banners
 Adaptive banners are the next generation of responsive ads, maximizing performance by optimizing ad size for each device.  
