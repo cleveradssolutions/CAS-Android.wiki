@@ -55,10 +55,11 @@ As of SDK 18.0.0, Google migrated from Android Support Libraries to Jetpack (And
 
 Due to this, we working with the AdMob adapter it’s required that your project migrates from Android Support Libraries to Jetpack Libraries (Android X) if you are using any. Please refer to [Migrating to AndroidX](https://developer.android.com/jetpack/androidx/migrate) for more information.  
 
-In case you can not migrate the project using this tool, you can use the following flags in gradle.properties, to build your project using AndroidX. 
--  android.useAndroidX = true  
--  android.enableJetifier = true  
-
+In case you can not migrate the project using this tool, you can use the following flags in `gradle.properties`, to build your project using AndroidX. 
+```
+android.useAndroidX=true  
+android.enableJetifier=true  
+```
 ## Method Count Reduction
 Adding CAS SDK to your project includes many third party mediation libraries and may cause the 64K limit on methods that can be packaged in an Android DEX file to be breached.  
 Consider the following suggestions to reduce the total number of methods added to your project:
