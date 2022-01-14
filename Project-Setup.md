@@ -211,7 +211,5 @@ Android 9.0 (API 28) blocks cleartext (non-HTTPS) traffic by default, which can 
 > **What’s Next?**  
 > 
 > Integrate mediation SDK to the dependencies section of your application:
-> - [Optimal Ads solution](Optimal-Ads-solution)
-> - [Families Ads solution](Families-Ads-solution)
+> - [Preparing Mediated Networks](Preparing-Mediated-Networks)
 > - [Cross promotion](Cross-promotion)
-> - [Advanced integration](Advanced-integration)
