@@ -57,7 +57,9 @@ Initialization will only occur if it is needed.
 > Static property `CAS.manager` can give you the last initialized manager or Null, but we do not recommend the property and it may be removed in future releases. Static memory is not stable enough and can be lost during the transition between activities.
 
 ## Always test with test ads
-When building and testing your apps, make sure you use test ads rather than live, production ads. Failure to do so can lead to suspension of your account.
+When building and testing your apps, make sure you use test ads rather than live, production ads. 
+
+Warning: If you test with live traffic, some networks might flag this as fraudulent activity. You might also experience issues getting filled due to your waterfall configuration or the network’s targeting parameters. We strongly suggest that you test with live ads when you validate the integration.
 
 The easiest way to load test ads is to use `.withTestAdMode(true)`
 
