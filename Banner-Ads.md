@@ -6,9 +6,12 @@
 - [Ad Size](#ad-size)
   - [Adaptive Banners](#adaptive-banners)
   - [Smart Banners](#smart-banners)
+- [Autoload Banner Ad](#autoload-banner-ad)
 - [Load Banner Ad](#load-banner-ad)
-- [Check Ad Availability](#check-ad-availability)
 - [Banner refresh rate](#banner-refresh-rate)
+- [Check Ad Availability](#check-ad-availability)
+- [Banner Ad visibility](#banner-ad-visibility)
+- [Free Ad memory](#free-ad-memory)
 - [Hardware acceleration for video ads](#hardware-acceleration-for-video-ads)
 ***
 
@@ -34,21 +37,29 @@ Note the following required attributes:
 `ads:bannerSize` - Set the ad size you'd like to use.  
 See the banner size section below for details.  
 
+On create activity you should set Mediation manager to banner view:
+```java
+@Override
+protected void onCreate(Bundle savedInstanceState) {
+  super.onCreate(savedInstanceState);
+  CASBannerView bannerView = findViewById<CASBannerView>(R.id.bannerView);
+  bannerView.setManager(manager);
+}
+```
+
 ## Create programmatically
 ```java
-// Get banner from layout
-CASBannerView bannerView = findViewById<CASBannerView>(R.id.bannerView);
-bannerView.setManager(manager);
-// OR create new view
-CASBannerView bannerView = new CASBannerView(this, manager);
+@Override
+protected void onCreate(Bundle savedInstanceState) {
+  super.onCreate(savedInstanceState);
+  CASBannerView bannerView = new CASBannerView(this, manager);
 
-// Select banner Size
-bannerView.setSize(AdSize.BANNER);
+  // Select banner Size
+  bannerView.setSize(AdSize.BANNER);
 
-// Add bannerView to your view hierarchy.
-parentView.addView(bannerView);
-// OR
-activity.addContentView(bannerView, new LayoutParams(...));
+  // Add bannerView to your view hierarchy.
+  addContentView(bannerView, new LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT));
+}
 ```
 
 ## Ad Size
@@ -76,28 +87,41 @@ bannerView.setSize(adaptiveSize);
 ```
 
 ### Smart Banners
-Typically, Smart Banners on phones have a BANNER size. Or on tablets a LEADERBOARD size.
+Typically, Smart Banners on phones have a `BANNER` size. Or on tablets a `LEADERBOARD` size.
 
 Use the static method getSmartBanner(context) in the AdSize class to get the smart AdSize object.
 ```java
-smartSize = AdSize.getSmartBanner(context);
-
-// After create Smart size need call CASBannerView:
-bannerView.setSize(smartSize);
+bannerView.setSize(AdSize.getSmartBanner(context));
 ```
 
+## Autoload Banner Ad
+A `isAutoloadEnabled()` value that determines whether autoloading of ads in the receiver is enabled.  
+If enabled, you do not need to call the `loadNextAd()` method from next section to load ads.  
+Change the banner autoload ad using the following method:
+```java
+bannerView.setAutoloadEnabled(true);
+```
+By default enabled if global state `AdsSettings.loadingMode` is NOT `LoadingManagerMode.Manual`.
+And changes will override global state of `AdsSettings.loadingMode` for specific Banner View.
+
 ## Load Banner Ad 
-By default, the auto-load ads mode is used and a load method does not need to be called.  
-If you use `LoadingManagerMode.Manual` then please call load after create `CASBannerView` and change banner size.  
-Also you can use the load for cancel current impression and load next ad.
+You can use load regardless of the `isAutoloadEnabled()` value for interrupt ad impression and load next ad.
 ```java
 bannerView.loadNextAd();
 ```
 
-You can get a callback for the successful loading of an ad subscribe.  
+## Banner refresh rate
+An ad unit’s automatic refresh rate determines how often a new ad request is generated for that ad unit.  
+We recommended using refresh rate 30 seconds. However, you can choose any value you want longer than 10 seconds.
+> Ad requests should not be made when the device screen is turned off.  
+
+Change the banner automatic refresh rate using the following method:
 ```java
-bannerView.setLoadCallback(new LoadAdCallback{...});
+bannerView.setRefreshInterval(interval);
+// OR disable auto refresh ads
+bannerView.disableAdRefresh();
 ```
+> ⭐ The `isAutoloadEnabled()` has no effect on refreshing the banner ad.
 
 ## Check Ad Availability
 You can ask for the ad availability directly by calling the following function:
@@ -105,19 +129,22 @@ You can ask for the ad availability directly by calling the following function:
 boolean bannerLoaded = bannerView.isAdReady();
 ```
 
-## Banner refresh rate
-An ad unit’s automatic refresh rate determines how often a new ad request is generated for that ad unit.  
-You may also set a custom refresh rate of 5-360 seconds.  
-Default: 30 seconds.  
-The ad refresh for AdSize.MEDIUM_RECTANGLE is permanently disabled.  
-
+## Banner Ad visibility
+The banner is a normal view so you can feel free to change the visibility with the following method:
 ```java
-bannerView.setRefreshInterval(interval);
+bannerView.setVisibility(View.GONE);
+// And
+bannerView.setVisibility(View.VISIBLE);
 ```
 
-To disable auto refresh ads call:
+## Free Ad memory
+If you no longer need the `bannerView`, please call Destroy to free memory.
 ```java
-bannerView.disableAdRefresh();
+@Override
+protected void onDestroy() {
+  super.onDestroy();
+  bannerView.destroy();
+}
 ```
 
 ## Hardware acceleration for video ads
