@@ -59,7 +59,7 @@ Initialization will only occur if it is needed.
 ## Always test with test ads
 When building and testing your apps, make sure you use test ads rather than live, production ads. 
 
-Warning: If you test with live traffic, some networks might flag this as fraudulent activity. You might also experience issues getting filled due to your waterfall configuration or the network’s targeting parameters. We strongly suggest that you test with live ads when you validate the integration.
+⚠️ Warning: If you test with live traffic, some networks might flag this as fraudulent activity. You might also experience issues getting filled due to your waterfall configuration or the network’s targeting parameters. We strongly suggest that you test with live ads when you validate the integration.
 
 The easiest way to load test ads is to use `.withTestAdMode(true)`
 
