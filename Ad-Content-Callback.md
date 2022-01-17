@@ -31,14 +31,11 @@ class MyActivity implements AdCallback {
   @Override
   void onComplete(){
     // Executed when the Ad is completed.
-    // Banner Ad does not use this callback.
   }
 
   @Override
   void onClosed(){
     // Executed when the ad is closed.
-    // The Banner Ad cannot be displayed automatically after this callback for the current view.
-    // If you decide to show the Banner Ad on this view then you need refresh view visibility.
   }
 }
 ```
