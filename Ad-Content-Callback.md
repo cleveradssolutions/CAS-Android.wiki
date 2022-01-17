@@ -3,7 +3,7 @@ Through the use of `AdCallback`, you can listen for lifecycle events, such as wh
 To register for ad events, set argument on show ad, that implements the `AdCallback` interface. Generally, the class that implements ads also acts as the listener class, in which case, the `callback` property can be set to `this`. 
 
 ```java
-class MyActivity implements AdCallback {
+class MyActivity extends Activity implements AdCallback {
   @Override
   void onShown(AdStatusHandler ad){
      // Executed when the ad is begin displayed.
