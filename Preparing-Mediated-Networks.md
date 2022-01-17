@@ -39,14 +39,14 @@ Such solutions do not require you to add each network adapter separately in depe
 ⚠️ The Optimal ads solution includes Facebook Audience Network and you should to implement [Facebook Data Processing Options](#facebook-data-processing-options).
 ```gradle
 dependencies {
-    implementation 'com.cleveradssolutions:cas:2.6.1' 
+    implementation 'com.cleveradssolutions:cas:2.6.2' 
 }
 ```
 - **A Families Ads Solutions** designed for applications tagged at a children's audience.  
 The solution is fully compatible with apps in the [Google Families Ads Program](#google-families-ads-program), read more below.
 ```gradle
 dependencies {
-    implementation 'com.cleveradssolutions:cas-families:2.6.1' 
+    implementation 'com.cleveradssolutions:cas-families:2.6.2' 
 }
 ```
 
@@ -122,10 +122,10 @@ dependencies {
   implementation 'com.cleveradssolutions:applovin:11.0.0.0'    // AppLovin
   implementation 'com.cleveradssolutions:inmobi:10.0.1.2'      // InMobi
   implementation 'com.cleveradssolutions:facebook:6.8.0.1'     // Facebook AN
-  implementation 'com.cleveradssolutions:mytarget:5.14.4.3'    // MyTarget
-  implementation 'com.cleveradssolutions:mintegral:15.8.1.2'   // Mintegral
-  implementation 'com.cleveradssolutions:pangle:4.1.1.8'       // Pangle
-  implementation 'com.cleveradssolutions:tapjoy:12.8.1.1'      // Tapjoy
+  implementation 'com.cleveradssolutions:mytarget:5.14.4.4'    // MyTarget
+  implementation 'com.cleveradssolutions:mintegral:15.8.1.3'   // Mintegral
+  implementation 'com.cleveradssolutions:pangle:4.1.1.9'       // Pangle
+  implementation 'com.cleveradssolutions:tapjoy:12.9.0.0'      // Tapjoy
   implementation 'com.cleveradssolutions:yandex:4.5.0.1'       // Yandex Ads
 }
 ```
