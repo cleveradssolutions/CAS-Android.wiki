@@ -160,7 +160,7 @@ Add line to modify permission if you need:
 ```
 
 ### Yandex Metrica
-Yandex Ads requires a Yandex App Metrica in dependencies.
+Yandex App Metrics will be added along with Yandex Ads SDK.
 
 Attention. You should take into account some features of the AppMetrica library during initialization. For more information, see [Features of the AppMetrica library](https://yandex.ru/dev/appmetrica/doc/mobile-sdk-dg/concepts/android-features.html).  
 
