@@ -114,7 +114,7 @@ Feel free not to use ready-made (`cas` or `cas-families`) solutions, and choose 
 ```gradle
 dependencies {
   implementation 'com.cleveradssolutions:cas-sdk:2.6.1'        // CAS Base
-  implementation 'com.cleveradssolutions:google:20.5.0.1'        // Google Ads | Admob
+  implementation 'com.cleveradssolutions:google:20.5.0.1'      // Google Ads | Admob
   implementation 'com.cleveradssolutions:unity:4.0.0.0'        // Unity Ads
   implementation 'com.cleveradssolutions:ironsource:7.1.14.0'  // IronSource
   implementation 'com.cleveradssolutions:adcolony:4.6.5.0'     // AdColony
