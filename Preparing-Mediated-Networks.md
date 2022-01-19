@@ -104,8 +104,10 @@ dependencies {
 ```
 
 ## Advanced Integration
-Advanced integration makes it possible to choose any variations of mediation networks. Feel free not to use ready-made solutions, and choose which mediated ad networks you want to integrate by copy following `dependencies` to `build.gradle` file:  
-> :zap: Note: When you are not using a ready-made solution, you must add a CAS Base dependency.  
+Advanced integration makes it possible to choose any variations of mediation networks.  
+Feel free not to use ready-made (`cas` or `cas-families`) solutions, and choose which mediated ad networks you want to integrate by copy following `dependencies` to `build.gradle` file.  
+
+:zap: Note: When you are not using a ready-made solution, you must add a CAS Base (`cas-sdk`) dependency.  
 
 > ⚠️ Adapter versions are updated frequently and you should use the latest versions.  
 > To receive release updates [![Subscribe](https://img.shields.io/github/watchers/cleveradssolutions/CAS-Android?label=Subscribe&style=social)](https://github.com/cleveradssolutions/CAS-Android/subscription) 
