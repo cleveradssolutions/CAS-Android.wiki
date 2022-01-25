@@ -5,7 +5,6 @@
 - [Solutions](#solutions)
 - [Google Families Ads Program](#google-families-ads-program)
   - [Advertising ID](#advertising-id)
-  - [App set ID](#App-set-id)
 - [Advanced Integration](#advanced-integration)
 - [Additional instructions](#additional-instructions)
   - [Facebook Data Processing Options](#facebook-data-processing-options)
@@ -39,14 +38,14 @@ Such solutions do not require you to add each network adapter separately in depe
 ⚠️ The Optimal ads solution includes Facebook Audience Network and you should to implement [Facebook Data Processing Options](#facebook-data-processing-options).
 ```gradle
 dependencies {
-    implementation 'com.cleveradssolutions:cas:2.6.2' 
+    implementation 'com.cleveradssolutions:cas:2.6.3' 
 }
 ```
 - **A Families Ads Solutions** designed for applications tagged at a children's audience.  
 The solution is fully compatible with apps in the [Google Families Ads Program](#google-families-ads-program), read more below.
 ```gradle
 dependencies {
-    implementation 'com.cleveradssolutions:cas-families:2.6.2' 
+    implementation 'com.cleveradssolutions:cas-families:2.6.3' 
 }
 ```
 
@@ -92,17 +91,6 @@ To do this, just add the following line to your app `AndroidManifest.xml` file i
 </manifest>
 ```
 
-### App set ID
-Add dependency for [App set ID](https://developer.android.com/training/articles/app-set-id) for use cases such as reporting and fraud prevention instead of the Advertising ID.
-
-You can add App set ID `dependencies` to your application in `build.gradle` script:
-```gradle
-dependencies {
-  implementation 'com.google.android.gms:play-services-tasks:17.2.1'
-  implementation 'com.google.android.gms:play-services-appset:16.0.0'
-}
-```
-
 ## Advanced Integration
 Advanced integration makes it possible to choose any variations of mediation networks.  
 Feel free not to use ready-made (`cas` or `cas-families`) solutions, and choose which mediated ad networks you want to integrate by copy following `dependencies` to `build.gradle` file.  
@@ -113,20 +101,20 @@ Feel free not to use ready-made (`cas` or `cas-families`) solutions, and choose 
 > To receive release updates [![Subscribe](https://img.shields.io/github/watchers/cleveradssolutions/CAS-Android?label=Subscribe&style=social)](https://github.com/cleveradssolutions/CAS-Android/subscription) 
 ```gradle
 dependencies {
-  implementation 'com.cleveradssolutions:cas-sdk:2.6.2'        // CAS Base
+  implementation 'com.cleveradssolutions:cas-sdk:2.6.3'        // CAS Base
   implementation 'com.cleveradssolutions:google:20.5.0.1'      // Google Ads | Admob
   implementation 'com.cleveradssolutions:unity:4.0.0.0'        // Unity Ads
   implementation 'com.cleveradssolutions:ironsource:7.1.14.0'  // IronSource
   implementation 'com.cleveradssolutions:adcolony:4.6.5.0'     // AdColony
   implementation 'com.cleveradssolutions:kidoz:8.9.4.2'        // Kidoz
   implementation 'com.cleveradssolutions:superawesome:8.1.6.2' // SuperAwesome
-  implementation 'com.cleveradssolutions:vungle:6.10.3.3'      // Vungle
+  implementation 'com.cleveradssolutions:vungle:6.10.3.4'      // Vungle
   implementation 'com.cleveradssolutions:applovin:11.0.0.0'    // AppLovin
-  implementation 'com.cleveradssolutions:inmobi:10.0.1.2'      // InMobi
-  implementation 'com.cleveradssolutions:facebook:6.8.0.1'     // Facebook AN
+  implementation 'com.cleveradssolutions:inmobi:10.0.2.0'      // InMobi
+  implementation 'com.cleveradssolutions:facebook:6.8.0.2'     // Facebook AN
   implementation 'com.cleveradssolutions:mytarget:5.14.4.4'    // MyTarget
   implementation 'com.cleveradssolutions:mintegral:15.8.1.3'   // Mintegral
-  implementation 'com.cleveradssolutions:pangle:4.1.1.9'       // Pangle
+  implementation 'com.cleveradssolutions:pangle:4.1.1.10'      // Pangle
   implementation 'com.cleveradssolutions:tapjoy:12.9.0.0'      // Tapjoy
   implementation 'com.cleveradssolutions:yandex:4.5.0.1'       // Yandex Ads
 }
