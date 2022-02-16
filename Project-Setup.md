@@ -7,7 +7,6 @@
    - [Enable MultiDEX](#enable-multidex)
 6. [Set Java Version](#set-java-version)
 7. [Manifest Permissions](#manifest-permissions)
-8. [Network security configuration](#network-security-configuration)
 ***
 
 ## Link the project with CAS mediation settings
@@ -168,34 +167,6 @@ To remove a specific embedded permission (for example, ACCESS_COARSE_LOCATION), 
 </td></tr>
 </table>
 </details>
-
-## Network security configuration
-Android 9.0 (API 28) blocks cleartext (non-HTTPS) traffic by default, which can prevent ads from serving correctly. Read more about [Network security configuration](https://developer.android.com/training/articles/security-config)  
-
-1. Create `res/xml/network_security_config.xml` file, add `base-config` tag with sets `cleartextTrafficPermitted` attribute to `true`:
-```xml
-<?xml version="1.0" encoding="utf-8"?>
-<network-security-config>
-    <base-config cleartextTrafficPermitted="true">
-        <trust-anchors>
-            <certificates src="system" />
-            <certificates src="user" />
-        </trust-anchors>
-    </base-config>
-    <domain-config cleartextTrafficPermitted="true">
-        <domain includeSubdomains="true">127.0.0.1</domain>
-    </domain-config>
-</network-security-config>
-```
-2. Add the `network_security_config.xml` file to your **AndroidManifest.xml**:
-```xml
-<manifest>
-    <application 
-		...
-        android:networkSecurityConfig="@xml/network_security_config">
-    </application>
-</manifest>
-```
 
 ***
 > **What’s Next?**  
