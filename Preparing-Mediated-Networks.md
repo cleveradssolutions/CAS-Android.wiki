@@ -38,14 +38,14 @@ Such solutions do not require you to add each network adapter separately in depe
 ⚠️ The Optimal ads solution includes Facebook Audience Network and you should to implement [Facebook Data Processing Options](#facebook-data-processing-options).
 ```gradle
 dependencies {
-    implementation 'com.cleveradssolutions:cas:2.6.3' 
+    implementation 'com.cleveradssolutions:cas:2.6.4' 
 }
 ```
 - **A Families Ads Solutions** designed for applications tagged at a children's audience.  
 The solution is fully compatible with apps in the [Google Families Ads Program](#google-families-ads-program), read more below.
 ```gradle
 dependencies {
-    implementation 'com.cleveradssolutions:cas-families:2.6.3' 
+    implementation 'com.cleveradssolutions:cas-families:2.6.4' 
 }
 ```
 
@@ -70,6 +70,7 @@ In the table you can see which partners are included in the solutions.
 | [Pangle](https://www.pangleglobal.com/) | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | :heavy_minus_sign: | [link](https://www.pangleglobal.com/privacy/enduser-en) | [Notes]() |
 | [Tapjoy](https://www.tapjoy.com/) | :heavy_minus_sign: | :white_check_mark: | :white_check_mark: | :white_check_mark: | :heavy_minus_sign: | [link](https://www.tapjoy.com/legal/players/privacy-policy/) | :heavy_minus_sign: |
 | [Yandex Ads](https://yandex.com/dev/mobile-ads/) | :white_check_mark: | :heavy_minus_sign: | :heavy_minus_sign: | :heavy_minus_sign: | :heavy_minus_sign: | [link](https://yandex.com/legal/mobileads_sdk_agreement/) | [Notes](https://github.com/yandexmobile/yandex-ads-sdk-android/blob/master/SDK/mobileads/link.md) |
+| [Chartboost](https://www.chartboost.com) | :white_check_mark: | :white_check_mark: | :white_check_mark: | :heavy_minus_sign: | :heavy_minus_sign: | [link](https://www.cookiebot.com/en/privacy-policy-generator-gdpr/) | [Notes](https://answers.chartboost.com/en-us/child_article/android-amazon) |
 
 ## Google Families Ads Program
 > 🌟 If your application does not participate in Families Ads program, then you can safely skip steps **Advertising ID** and **App set ID**.  
@@ -101,22 +102,23 @@ Feel free not to use ready-made (`cas` or `cas-families`) solutions, and choose 
 > To receive release updates [![Subscribe](https://img.shields.io/github/watchers/cleveradssolutions/CAS-Android?label=Subscribe&style=social)](https://github.com/cleveradssolutions/CAS-Android/subscription) 
 ```gradle
 dependencies {
-  implementation 'com.cleveradssolutions:cas-sdk:2.6.3'        // CAS Base
+  implementation 'com.cleveradssolutions:cas-sdk:2.6.4'        // CAS Base
   implementation 'com.cleveradssolutions:google:20.5.0.1'      // Google Ads | Admob
   implementation 'com.cleveradssolutions:unity:4.0.0.0'        // Unity Ads
-  implementation 'com.cleveradssolutions:ironsource:7.1.14.0'  // IronSource
-  implementation 'com.cleveradssolutions:adcolony:4.6.5.0'     // AdColony
+  implementation 'com.cleveradssolutions:ironsource:7.2.0.0'   // IronSource
+  implementation 'com.cleveradssolutions:adcolony:4.6.5.1'     // AdColony
   implementation 'com.cleveradssolutions:kidoz:8.9.4.2'        // Kidoz
-  implementation 'com.cleveradssolutions:superawesome:8.1.6.2' // SuperAwesome
-  implementation 'com.cleveradssolutions:vungle:6.10.3.4'      // Vungle
-  implementation 'com.cleveradssolutions:applovin:11.0.0.0'    // AppLovin
-  implementation 'com.cleveradssolutions:inmobi:10.0.2.0'      // InMobi
-  implementation 'com.cleveradssolutions:facebook:6.8.0.2'     // Facebook AN
-  implementation 'com.cleveradssolutions:mytarget:5.14.4.4'    // MyTarget
-  implementation 'com.cleveradssolutions:mintegral:15.8.1.3'   // Mintegral
-  implementation 'com.cleveradssolutions:pangle:4.1.1.10'      // Pangle
-  implementation 'com.cleveradssolutions:tapjoy:12.9.0.0'      // Tapjoy
+  implementation 'com.cleveradssolutions:superawesome:8.2.4.0' // SuperAwesome
+  implementation 'com.cleveradssolutions:vungle:6.10.4.0'      // Vungle
+  implementation 'com.cleveradssolutions:applovin:11.1.3.0'    // AppLovin
+  implementation 'com.cleveradssolutions:inmobi:10.0.3.0'      // InMobi
+  implementation 'com.cleveradssolutions:facebook:6.8.0.3'     // Facebook AN
+  implementation 'com.cleveradssolutions:mytarget:5.15.0.0'    // MyTarget
+  implementation 'com.cleveradssolutions:mintegral:16.0.11.0'  // Mintegral
+  implementation 'com.cleveradssolutions:pangle:4.2.5.2'       // Pangle
+  implementation 'com.cleveradssolutions:tapjoy:12.9.0.1'      // Tapjoy
   implementation 'com.cleveradssolutions:yandex:4.5.0.1'       // Yandex Ads
+  implementation 'com.cleveradssolutions:chartboost:8.3.1.0'   // Chartboost
 }
 ```
 > Starting from version [CAS 2.6.1](https://github.com/cleveradssolutions/CAS-Android/releases/tag/2.6.1), all adapters have been migrated to the `com.cleveradssolutions` dependency group and it is no longer necessary to add network SDK dependencies. 
