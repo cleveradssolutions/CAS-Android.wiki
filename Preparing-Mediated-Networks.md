@@ -117,7 +117,7 @@ dependencies {
   implementation 'com.cleveradssolutions:pangle:4.2.5.4'       // Pangle
   implementation 'com.cleveradssolutions:tapjoy:12.9.1.0'      // Tapjoy
   implementation 'com.cleveradssolutions:yandex:4.5.0.1'       // Yandex Ads
-  implementation 'com.cleveradssolutions:chartboost:8.3.1.1'   // Chartboost
+  implementation 'com.cleveradssolutions:chartboost:8.3.1.2'   // Chartboost
 }
 ```
 > Starting from version [CAS 2.6.1](https://github.com/cleveradssolutions/CAS-Android/releases/tag/2.6.1), all adapters have been migrated to the `com.cleveradssolutions` dependency group and it is no longer necessary to add network SDK dependencies. 
