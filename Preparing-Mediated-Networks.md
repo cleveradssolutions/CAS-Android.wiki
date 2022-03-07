@@ -8,7 +8,6 @@
 - [Advanced Integration](#advanced-integration)
 - [Additional instructions](#additional-instructions)
   - [Meta Data Processing Options](#meta-data-processing-options)
-  - [Vungle Issue](#vungle-issue) 
   - [Yandex Metrica](#yandex-metrica)
 ***
 This page shows you how to integrate CAS mediation network adapters in your app.
@@ -158,19 +157,6 @@ The Audience Network Android SDK use `127.0.0.1` (localhost) as a caching proxy 
         android:networkSecurityConfig="@xml/network_security_config">
     </application>
 </manifest>
-```
-
-### Vungle Issue
-[WRITE_EXTERNAL_STORAGE permission issue](https://support.vungle.com/hc/en-us/articles/360031895992).  
-"WRITE_EXTERNAL_STORAGE" is a permission we recommend to apply for, but it is not required.  
-If there is any conflict with your application, you can choose to remove or modify in `Androidmanifest.xml` according to your project:
-Add line to remove permission:
-```xml
-<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="18" tools:node="remove"/>
-```
-Add line to modify permission if you need:
-```xml
-<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" tools:node="replace"/>
 ```
 
 ### Yandex Metrica
