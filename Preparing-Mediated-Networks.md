@@ -113,7 +113,7 @@ dependencies {
   implementation 'com.cleveradssolutions:inmobi:10.0.5.0'      // InMobi
   implementation 'com.cleveradssolutions:facebook:6.8.0.3'     // Facebook AN
   implementation 'com.cleveradssolutions:mytarget:5.15.0.2'    // MyTarget
-  implementation 'com.cleveradssolutions:mintegral:16.0.31.0   // Mintegral
+  implementation 'com.cleveradssolutions:mintegral:16.0.31.0'  // Mintegral
   implementation 'com.cleveradssolutions:pangle:4.3.0.4'       // Pangle
   implementation 'com.cleveradssolutions:tapjoy:12.9.1.0'      // Tapjoy
   implementation 'com.cleveradssolutions:yandex:4.5.0.1'       // Yandex Ads
