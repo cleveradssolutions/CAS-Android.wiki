@@ -103,7 +103,7 @@ Feel free not to use ready-made (`cas` or `cas-families`) solutions, and choose 
 dependencies {
   implementation 'com.cleveradssolutions:cas-sdk:2.6.7'        // CAS Base
   implementation 'com.cleveradssolutions:google:20.6.0.0'      // Google Ads | Admob
-  implementation 'com.cleveradssolutions:ironsource:7.2.1.1'   // Unity Ads
+  implementation 'com.cleveradssolutions:unity:4.1.0.0'        // Unity Ads
   implementation 'com.cleveradssolutions:ironsource:7.2.1.0'   // IronSource
   implementation 'com.cleveradssolutions:adcolony:4.7.0.0'     // AdColony
   implementation 'com.cleveradssolutions:kidoz:8.9.5.0'        // Kidoz
