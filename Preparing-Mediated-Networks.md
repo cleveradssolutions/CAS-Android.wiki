@@ -164,10 +164,14 @@ The Audience Network Android SDK use `127.0.0.1` (localhost) as a caching proxy 
 The default `android.widget.VideoView` is not optimal and may cause an ANR from `android.media.MediaPlayer`.  
 AppLovin may use an alternative player to resolve such ANRs.  
 Just add a ExoPlayer to `build.gradle` dependencies:  
-`implementation 'com.google.android.exoplayer:exoplayer:2.13.3'`  
+```gradle
+implementation 'com.google.android.exoplayer:exoplayer:2.13.3'
+```  
 
 You will also need to disable a `DexingArtifactTransform` in `gradle.properties` to avoid `java.lang.AbstractMethodError` crash from ExoPlayer interface conflict:
-`android.enableDexingArtifactTransform=false`
+```gradle
+android.enableDexingArtifactTransform=false
+```
 
 ### Yandex Metrica
 Yandex App Metrics will be added along with Yandex Ads SDK.
