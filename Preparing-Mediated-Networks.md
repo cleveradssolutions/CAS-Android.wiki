@@ -7,7 +7,7 @@
   - [Advertising ID](#advertising-id)
 - [Advanced Integration](#advanced-integration)
 - [Additional instructions](#additional-instructions)
-  - [Meta Data Processing Options](#meta-data-processing-options)
+  - [Meta Audience Network Data Processing Options](#meta-audience-networkdata-processing-options)
   - [AppLovin and MediaPlayer ANRs](#applovin-and-mediaplayer-anrs)
   - [Yandex Metrica](#yandex-metrica)
 ***
@@ -125,7 +125,7 @@ dependencies {
 # Additional instructions
 Some networks require additional steps to comply with policies or to correct known issues.
 
-## Meta Data Processing Options
+## Meta Audience Network data Processing Options
 For information about how to implement Facebook’s Limited Data Use flag in California, visit [Facebook’s developer documentation](https://developers.facebook.com/docs/marketing-apis/data-processing-options).  
 
 If you do not want to enable Limited Data Use (LDU) mode, pass an empty string array:
