@@ -7,6 +7,7 @@
   - [Advertising ID](#advertising-id)
 - [Advanced Integration](#advanced-integration)
 - [Additional instructions](#additional-instructions)
+  - [AdMob Consent for cookies](#admob-consent-for-cookies)
   - [Meta Audience Network Data Processing Options](#meta-audience-networkdata-processing-options)
   - [AppLovin and MediaPlayer ANRs](#applovin-and-mediaplayer-anrs)
   - [Yandex Metrica](#yandex-metrica)
@@ -130,6 +131,15 @@ dependencies {
  
 # Additional instructions
 Some networks require additional steps to comply with policies or to correct known issues.
+
+## AdMob Consent for cookies
+If your app has special requirements, you can set the optional SharedPreferences `gad_has_consent_for_cookies`.  
+The Google Mobile Ads SDK will enable [limited ads (LTD)](https://support.google.com/admob/answer/10105530) when the `gad_has_consent_for_cookies` preference is set to zero.
+```java
+SharedPreferences sharedPreferences =
+  PreferenceManager.getDefaultSharedPreferences(context);
+sharedPreferences.edit().putInt("gad_has_consent_for_cookies", 0).apply();
+```
 
 ## Meta Audience Network data Processing Options
 For information about how to implement Facebook’s Limited Data Use flag in California, visit [Facebook’s developer documentation](https://developers.facebook.com/docs/marketing-apis/data-processing-options).  
