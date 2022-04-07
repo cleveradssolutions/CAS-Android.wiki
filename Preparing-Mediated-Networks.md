@@ -29,7 +29,6 @@ allprojects {
   }
 }
 ```
-> ⭐ Starting from version 2.1.2 Clever Ads Solution migrated from [Bintray to MavenCentral](https://github.com/cleveradssolutions/CAS-Android/releases/tag/2.1.2). 
 
 ## Solutions
 Clever Ads Solutions provide ready-made solutions for you to choose from.  
@@ -38,14 +37,14 @@ Such solutions do not require you to add each network adapter separately in depe
 ⚠️ The Optimal ads solution includes Facebook Audience Network and you should to implement [Facebook Data Processing Options](#facebook-data-processing-options).
 ```gradle
 dependencies {
-    implementation 'com.cleveradssolutions:cas:2.7.0' 
+    implementation 'com.cleveradssolutions:cas:2.7.1' 
 }
 ```
 - **A Families Ads Solutions** designed for applications tagged at a children's audience.  
 The solution is fully compatible with apps in the [Google Families Ads Program](#google-families-ads-program), read more below.
 ```gradle
 dependencies {
-    implementation 'com.cleveradssolutions:cas-families:2.7.0' 
+    implementation 'com.cleveradssolutions:cas-families:2.7.1' 
 }
 ```
 
@@ -119,7 +118,7 @@ dependencies {
   implementation 'com.cleveradssolutions:facebook:6.8.0.3'     // Facebook AN
   implementation 'com.cleveradssolutions:mytarget:5.15.0.2'    // MyTarget
   implementation 'com.cleveradssolutions:mintegral:16.0.31.0'  // Mintegral
-  implementation 'com.cleveradssolutions:pangle:4.3.0.6'       // Pangle
+  implementation 'com.cleveradssolutions:pangle:4.3.0.7'       // Pangle
   implementation 'com.cleveradssolutions:tapjoy:12.9.1.0'      // Tapjoy
   implementation 'com.cleveradssolutions:yandex:5.0.0.0'       // Yandex Ads
 
