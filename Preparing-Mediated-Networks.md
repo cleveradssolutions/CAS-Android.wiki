@@ -37,7 +37,7 @@ Such solutions do not require you to add each network adapter separately in depe
 ⚠️ The Optimal ads solution includes Facebook Audience Network and you should to implement [Facebook Data Processing Options](#facebook-data-processing-options).
 ```gradle
 dependencies {
-    implementation 'com.cleveradssolutions:cas:2.7.1' 
+    implementation 'com.cleveradssolutions:cas:2.7.1.1' 
 }
 ```
 - **A Families Ads Solutions** designed for applications tagged at a children's audience.  
