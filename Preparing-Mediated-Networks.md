@@ -120,7 +120,9 @@ dependencies {
   implementation 'com.cleveradssolutions:mintegral:16.0.31.0'  // Mintegral
   implementation 'com.cleveradssolutions:pangle:4.3.0.6'       // Pangle
   implementation 'com.cleveradssolutions:tapjoy:12.9.1.0'      // Tapjoy
-  implementation 'com.cleveradssolutions:yandex:5.0.0.0'       // Yandex Ads
+
+  implementation 'com.cleveradssolutions:yandex:5.0.0.0'       // Yandex Ads with API 31
+  //implementation 'com.cleveradssolutions:yandex:4.5.0.1'     // Yandex Ads with API 30
 
   // In closed beta
   implementation 'com.cleveradssolutions:chartboost:8.4.1.2'   // Chartboost
