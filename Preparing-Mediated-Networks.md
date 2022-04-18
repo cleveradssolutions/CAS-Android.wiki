@@ -8,7 +8,7 @@
 - [Advanced Integration](#advanced-integration)
 - [Additional instructions](#additional-instructions)
   - [AdMob Consent for cookies](#admob-consent-for-cookies)
-  - [Audience Network Data Processing Options](#audience-networkdata-processing-options)
+  - [Audience Network Data Processing Options](#audience-network-data-processing-options)
   - [AppLovin and MediaPlayer ANRs](#applovin-and-mediaplayer-anrs)
   - [Yandex Metrica](#yandex-metrica)
 ***
@@ -34,7 +34,7 @@ allprojects {
 Clever Ads Solutions provide ready-made solutions for you to choose from.  
 Such solutions do not require you to add each network adapter separately in dependencies. One dependency per solution is enough.
 - **An Optimal Ads Solutions** contains a number of stable partner networks that are recommended for use in most applications.  
-⚠️ The Optimal ads solution includes Facebook Audience Network and you should to implement [Audience Network Data Processing Options](#audience-networkdata-processing-options).
+⚠️ The Optimal ads solution includes Facebook Audience Network and you should to implement [Audience Network Data Processing Options](#audience-network-data-processing-options).
 ```gradle
 dependencies {
     implementation 'com.cleveradssolutions:cas:2.7.1.1' 
