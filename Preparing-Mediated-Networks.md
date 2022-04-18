@@ -8,7 +8,7 @@
 - [Advanced Integration](#advanced-integration)
 - [Additional instructions](#additional-instructions)
   - [AdMob Consent for cookies](#admob-consent-for-cookies)
-  - [Meta Audience Network Data Processing Options](#meta-audience-networkdata-processing-options)
+  - [Audience Network Data Processing Options](#audience-networkdata-processing-options)
   - [AppLovin and MediaPlayer ANRs](#applovin-and-mediaplayer-anrs)
   - [Yandex Metrica](#yandex-metrica)
 ***
@@ -34,7 +34,7 @@ allprojects {
 Clever Ads Solutions provide ready-made solutions for you to choose from.  
 Such solutions do not require you to add each network adapter separately in dependencies. One dependency per solution is enough.
 - **An Optimal Ads Solutions** contains a number of stable partner networks that are recommended for use in most applications.  
-⚠️ The Optimal ads solution includes Facebook Audience Network and you should to implement [Facebook Data Processing Options](#facebook-data-processing-options).
+⚠️ The Optimal ads solution includes Facebook Audience Network and you should to implement [Audience Network Data Processing Options](#audience-networkdata-processing-options).
 ```gradle
 dependencies {
     implementation 'com.cleveradssolutions:cas:2.7.1.1' 
@@ -142,7 +142,7 @@ SharedPreferences sharedPreferences =
 sharedPreferences.edit().putInt("gad_has_consent_for_cookies", 0).apply();
 ```
 
-## Meta Audience Network data Processing Options
+## Audience Network data Processing Options
 For information about how to implement Facebook’s Limited Data Use flag in California, visit [Facebook’s developer documentation](https://developers.facebook.com/docs/marketing-apis/data-processing-options).  
 
 If you do not want to enable Limited Data Use (LDU) mode, pass an empty string array:
