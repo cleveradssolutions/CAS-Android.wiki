@@ -37,14 +37,14 @@ Such solutions do not require you to add each network adapter separately in depe
 ⚠️ The Optimal ads solution includes Facebook Audience Network and you should to implement [Audience Network Data Processing Options](#audience-network-data-processing-options).
 ```gradle
 dependencies {
-    implementation 'com.cleveradssolutions:cas:2.7.2' 
+    implementation 'com.cleveradssolutions:cas:2.7.3' 
 }
 ```
 - **A Families Ads Solutions** designed for applications tagged at a children's audience.  
 The solution is fully compatible with apps in the [Google Families Ads Program](#google-families-ads-program), read more below.
 ```gradle
 dependencies {
-    implementation 'com.cleveradssolutions:cas-families:2.7.2' 
+    implementation 'com.cleveradssolutions:cas-families:2.7.3' 
 }
 ```
 
@@ -107,7 +107,7 @@ dependencies {
   implementation 'com.cleveradssolutions:ironsource:7.2.1.2'   // IronSource
   implementation 'com.cleveradssolutions:adcolony:4.7.1.0'     // AdColony
   implementation 'com.cleveradssolutions:kidoz:8.9.5.1'        // Kidoz
-  implementation 'com.cleveradssolutions:vungle:6.10.5.1'      // Vungle
+  implementation 'com.cleveradssolutions:vungle:6.10.5.2'      // Vungle
   implementation 'com.cleveradssolutions:applovin:11.3.3.0'    // AppLovin
   implementation 'com.cleveradssolutions:inmobi:10.0.5.1'      // InMobi
 
@@ -115,10 +115,10 @@ dependencies {
   implementation 'com.cleveradssolutions:superawesome:8.3.0.0' // SuperAwesome
 
   // Not certified ad SDKs of Google Designed for Families
-  implementation 'com.cleveradssolutions:facebook:6.10.0.0'    // Facebook AN
+  implementation 'com.cleveradssolutions:facebook:6.10.0.1'    // Facebook AN
   implementation 'com.cleveradssolutions:mytarget:5.15.0.3'    // MyTarget
   implementation 'com.cleveradssolutions:mintegral:16.1.11.0'  // Mintegral
-  implementation 'com.cleveradssolutions:pangle:4.3.0.8'       // Pangle
+  implementation 'com.cleveradssolutions:pangle:4.3.0.9'       // Pangle
   implementation 'com.cleveradssolutions:tapjoy:12.9.1.0'      // Tapjoy
 
   implementation 'com.cleveradssolutions:yandex:5.0.0.0'       // Yandex Ads with API 31
