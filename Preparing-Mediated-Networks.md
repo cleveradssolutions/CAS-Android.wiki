@@ -9,7 +9,6 @@
 - [Additional instructions](#additional-instructions)
   - [AdMob Consent for cookies](#admob-consent-for-cookies)
   - [Audience Network Data Processing Options](#audience-network-data-processing-options)
-  - [AppLovin and MediaPlayer ANRs](#applovin-and-mediaplayer-anrs)
   - [Yandex Metrica](#yandex-metrica)
 ***
 This page shows you how to integrate CAS mediation network adapters in your app.
@@ -175,19 +174,6 @@ The Audience Network Android SDK use `127.0.0.1` (localhost) as a caching proxy 
         android:networkSecurityConfig="@xml/network_security_config">
     </application>
 </manifest>
-```
-
-### AppLovin and MediaPlayer ANRs
-The default `android.widget.VideoView` is not optimal and may cause an ANR from `android.media.MediaPlayer`.  
-AppLovin may use an alternative player to resolve such ANRs.  
-Just add a ExoPlayer to `build.gradle` dependencies:  
-```gradle
-implementation 'com.google.android.exoplayer:exoplayer:2.13.3'
-```  
-
-You will also need to disable a `DexingArtifactTransform` in `gradle.properties` to avoid `java.lang.AbstractMethodError` crash from ExoPlayer interface conflict:
-```gradle
-android.enableDexingArtifactTransform=false
 ```
 
 ### Yandex Metrica
