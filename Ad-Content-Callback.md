@@ -52,6 +52,7 @@ class MyActivity extends Activity implements AdCallback {
 |priceAccuracy|Int|Accuracy of the CPM value. May return one of the following: <br>0 - FLOOR as minimum eCPMs;<br>1 - BID is the exact and committed value per 1000 impressions;<br>2 - UNDISCLOSED - When the demand source does not agree to disclose the payout of every impression.|PriceAccuracy.FLOOR|
 |versionInfo|String|Version of the mediation network SDK rendering the ad.|"1.2.3"|
 |identifier|String|Internal demand source name in CAS database.|"Vungle33"|
+|creativeIdentifier|string|The creative id tied to the ad, if any. May be null.<br>You can report creative issues to our Ad review team using this id.|Any identifier string|
 
 ***
 > **What’s Next?**  
