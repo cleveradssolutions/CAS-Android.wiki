@@ -37,14 +37,14 @@ Such solutions do not require you to add each network adapter separately in depe
 ⚠️ The Optimal ads solution includes Facebook Audience Network and you should to implement [Audience Network Data Processing Options](#audience-network-data-processing-options).
 ```gradle
 dependencies {
-    implementation 'com.cleveradssolutions:cas:2.7.3' 
+    implementation 'com.cleveradssolutions:cas:2.8.1' 
 }
 ```
 - **A Families Ads Solutions** designed for applications tagged at a children's audience.  
 The solution is fully compatible with apps in the [Google Families Ads Program](#google-families-ads-program), read more below.
 ```gradle
 dependencies {
-    implementation 'com.cleveradssolutions:cas-families:2.7.3' 
+    implementation 'com.cleveradssolutions:cas-families:2.8.1' 
 }
 ```
 
@@ -101,31 +101,31 @@ Feel free not to use ready-made (`cas` or `cas-families`) solutions, and choose 
 > To receive release updates [![Subscribe](https://img.shields.io/github/watchers/cleveradssolutions/CAS-Android?label=Subscribe&style=social)](https://github.com/cleveradssolutions/CAS-Android/subscription) 
 ```gradle
 dependencies {
-  implementation 'com.cleveradssolutions:cas-sdk:2.7.2'        // CAS Base
-  implementation 'com.cleveradssolutions:google:20.6.0.1'      // Google Ads | Admob
-  implementation 'com.cleveradssolutions:unity:4.1.0.0'        // Unity Ads
-  implementation 'com.cleveradssolutions:ironsource:7.2.1.2'   // IronSource
-  implementation 'com.cleveradssolutions:adcolony:4.7.1.0'     // AdColony
-  implementation 'com.cleveradssolutions:kidoz:8.9.5.1'        // Kidoz
-  implementation 'com.cleveradssolutions:vungle:6.10.5.2'      // Vungle
-  implementation 'com.cleveradssolutions:applovin:11.3.3.0'    // AppLovin
-  implementation 'com.cleveradssolutions:inmobi:10.0.5.1'      // InMobi
+  implementation 'com.cleveradssolutions:cas-sdk:2.8.1'        // CAS Base
+  implementation 'com.cleveradssolutions:google:21.0.0.0'      // Google Ads | Admob
+  implementation 'com.cleveradssolutions:unity:4.2.1.0'        // Unity Ads
+  implementation 'com.cleveradssolutions:ironsource:7.2.2'     // IronSource
+  implementation 'com.cleveradssolutions:adcolony:4.7.1.1'     // AdColony
+  implementation 'com.cleveradssolutions:kidoz:8.9.7.0'        // Kidoz
+  implementation 'com.cleveradssolutions:vungle:6.11.0.0'      // Vungle
+  implementation 'com.cleveradssolutions:applovin:11.4.2.0'    // AppLovin
+  implementation 'com.cleveradssolutions:inmobi:10.0.7.0'      // InMobi
 
   // Children Audience only
-  implementation 'com.cleveradssolutions:superawesome:8.3.0.0' // SuperAwesome
+  implementation 'com.cleveradssolutions:superawesome:8.3.3.0' // SuperAwesome
 
   // Not certified ad SDKs of Google Designed for Families
-  implementation 'com.cleveradssolutions:facebook:6.10.0.1'    // Facebook AN
-  implementation 'com.cleveradssolutions:mytarget:5.15.0.3'    // MyTarget
-  implementation 'com.cleveradssolutions:mintegral:16.1.11.0'  // Mintegral
-  implementation 'com.cleveradssolutions:pangle:4.3.0.9'       // Pangle
-  implementation 'com.cleveradssolutions:tapjoy:12.9.1.0'      // Tapjoy
+  implementation 'com.cleveradssolutions:facebook:6.11.0.0'    // Facebook AN
+  implementation 'com.cleveradssolutions:mytarget:5.15.0.4'    // MyTarget
+  implementation 'com.cleveradssolutions:mintegral:16.1.21.0'  // Mintegral
+  implementation 'com.cleveradssolutions:pangle:4.5.0.3'       // Pangle
+  implementation 'com.cleveradssolutions:tapjoy:12.10.0.0'     // Tapjoy
 
-  implementation 'com.cleveradssolutions:yandex:5.0.0.0'       // Yandex Ads with API 31
+  implementation 'com.cleveradssolutions:yandex:5.1.0.0'       // Yandex Ads with API 31
   //implementation 'com.cleveradssolutions:yandex:4.5.0.1'     // Yandex Ads with API 30
 
   // In closed beta
-  implementation 'com.cleveradssolutions:chartboost:8.4.1.2'   // Chartboost
+  implementation 'com.cleveradssolutions:chartboost:8.4.3.0'   // Chartboost
 }
 ```
 > Starting from version [CAS 2.6.1](https://github.com/cleveradssolutions/CAS-Android/releases/tag/2.6.1), all adapters have been migrated to the `com.cleveradssolutions` dependency group and it is no longer necessary to add network SDK dependencies. 
