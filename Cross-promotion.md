@@ -13,26 +13,6 @@ dependencies {
 }
 ```
 
-### Do not advertise installed apps to the user
-[Android 11 changes](https://developer.android.com/about/versions/11/privacy/package-visibility) how apps can query and interact with other apps that the user has installed on a device.  
-
-**:star:** Starting from CAS version 2.6.1 SDK can detect other applications with same CAS version without the `<queries>` description.  
-But to detect apps without CAS SDK or with SDK version 2.5.3 and below, you still need to follow these steps.  
-
-Using the `<queries>` element, apps can define the set of other packages that they can access. This element helps encourage the principle of least privilege by telling the system which other packages to make visible to your app, and it helps app stores like Google Play assess the privacy and security that your app provides for users.
-
-If your app targets Android 11 or higher, you might need to add the `<queries>` element in your app's manifest file. Within the `<queries>` element, you can specify packages by names of others applications involved in Cross promotion.
-```xml
-<manifest package="com.example.game">
-  <queries>
-      <!-- Specific apps you interact with, eg: -->
-      <package android:name="com.example.app1" />
-      <package android:name="com.example.app2" />
-  </queries>
-  ...
-</manifest>
-```
-
 ***
 > **What’s Next?**  
 > 
