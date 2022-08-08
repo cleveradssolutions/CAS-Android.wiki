@@ -36,14 +36,14 @@ Such solutions do not require you to add each network adapter separately in depe
 ⚠️ The Optimal ads solution includes Facebook Audience Network and you should to implement [Audience Network Data Processing Options](#audience-network-data-processing-options).
 ```gradle
 dependencies {
-    implementation 'com.cleveradssolutions:cas:2.8.4' 
+    implementation 'com.cleveradssolutions:cas:2.8.5' 
 }
 ```
 - **A Families Ads Solutions** designed for applications tagged at a children's audience.  
 The solution is fully compatible with apps in the [Google Families Ads Program](#google-families-ads-program), read more below.
 ```gradle
 dependencies {
-    implementation 'com.cleveradssolutions:cas-families:2.8.4' 
+    implementation 'com.cleveradssolutions:cas-families:2.8.5' 
 }
 ```
 
@@ -98,7 +98,7 @@ Feel free not to use ready-made (`cas` or `cas-families`) solutions, and choose 
 ### Base sdk
 :zap: Note: When you are not using a ready-made solution, you must add a CAS Base (`cas-sdk`) dependency.
 ```gradle
-  implementation 'com.cleveradssolutions:cas-sdk:2.8.4'        // CAS Base
+  implementation 'com.cleveradssolutions:cas-sdk:2.8.5'        // CAS Base
 ```
 ### Adapters
 > ⚠️ Adapter versions are updated frequently and you should use the latest versions.  
@@ -107,28 +107,28 @@ Feel free not to use ready-made (`cas` or `cas-families`) solutions, and choose 
 > Starting from version [CAS 2.6.1](https://github.com/cleveradssolutions/CAS-Android/releases/tag/2.6.1), all adapters have been migrated to the `com.cleveradssolutions` dependency group and it is no longer necessary to add network SDK dependencies. 
 #### Certified ad SDKs of Google Designed for Families
 ```gradle
-  implementation 'com.cleveradssolutions:google:21.1.0.0'      // Google Ads | Admob
+  implementation 'com.cleveradssolutions:google:21.1.0.1'      // Google Ads | Admob
   implementation 'com.cleveradssolutions:unity:4.3.0.0'        // Unity Ads
   implementation 'com.cleveradssolutions:ironsource:7.2.3.2'   // IronSource
   implementation 'com.cleveradssolutions:adcolony:4.8.0.3'     // AdColony
-  implementation 'com.cleveradssolutions:kidoz:8.9.7.0'        // Kidoz
-  implementation 'com.cleveradssolutions:vungle:6.11.0.2'      // Vungle
+  implementation 'com.cleveradssolutions:kidoz:8.9.7.1'        // Kidoz
+  implementation 'com.cleveradssolutions:vungle:6.12.0.0'      // Vungle
   implementation 'com.cleveradssolutions:applovin:11.4.4.0'    // AppLovin
-  implementation 'com.cleveradssolutions:inmobi:10.0.8.1'      // InMobi
+  implementation 'com.cleveradssolutions:inmobi:10.0.9.0'      // InMobi
 ```
 #### Ad networks available only for children's audience.
 The following networks are also certified Google Designed for Families, and cannot monetize applications that are not included children audience.
 ```gradle
-  implementation 'com.cleveradssolutions:superawesome:8.3.6.0' // SuperAwesome
+  implementation 'com.cleveradssolutions:superawesome:8.3.6.1' // SuperAwesome
 ```
 #### Not certified ad SDKs of Google Designed for Families
 ```gradle
-  implementation 'com.cleveradssolutions:facebook:6.11.0.2'    // Meta Audience Network
+  implementation 'com.cleveradssolutions:facebook:6.11.0.3'    // Meta Audience Network
   implementation 'com.cleveradssolutions:mytarget:5.15.0.7'    // MyTarget
-  implementation 'com.cleveradssolutions:mintegral:16.1.81.0'  // Mintegral
-  implementation 'com.cleveradssolutions:pangle:4.5.0.6'       // Pangle
-  implementation 'com.cleveradssolutions:tapjoy:12.10.0.1'     // Tapjoy
-  implementation 'com.cleveradssolutions:yandex:5.2.0.0'       // Yandex Ads
+  implementation 'com.cleveradssolutions:mintegral:16.2.11.0'  // Mintegral
+  implementation 'com.cleveradssolutions:pangle:4.5.0.7'       // Pangle
+  implementation 'com.cleveradssolutions:tapjoy:12.10.0.2'     // Tapjoy
+  implementation 'com.cleveradssolutions:yandex:5.2.0.1'       // Yandex Ads
 ```
 
 #### Ad Networks in Closed beta
