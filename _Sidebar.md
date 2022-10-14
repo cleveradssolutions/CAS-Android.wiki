@@ -1,5 +1,6 @@
 ## Integration
 - [Project Setup](Project-Setup) 
+- [Link the project](Link-the-project)
 - [Regulation Settings](Regulation-Settings)  
   COPPA | GDPR | CCPA
 - [Google Play’s Families Policy](Google-Plays-Families-Policy)
