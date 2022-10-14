@@ -1,9 +1,10 @@
 ## Integration
 - [Project Setup](Project-Setup) 
-- [Preparing Mediated Networks](Preparing-Mediated-Networks)
 - [Cross Promotion](Cross-promotion) 
+- [Advanced integration](Advanced-integration)
+- [Preparing Mediated Networks](Preparing-Mediated-Networks)
 - [Verify Integration](Verify-Integration)
-
+## Mediation 
 ## Implementation
 - [Initialize Manager](Initialize-SDK)
 - [Ad Content Callback](Ad-Content-Callback)
