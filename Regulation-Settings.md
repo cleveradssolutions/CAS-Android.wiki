@@ -55,7 +55,7 @@ CAS supports your handling of CCPA opt-out values on behalf of supported mediati
 For those networks on whose behalf CAS does not support your handling of CCPA opt-out values, you must work directly with the network to determine any support those networks may provide for purposes of your obligations for CCPA compliance.  
 
 ### Meta Audience Network Data Processing Options for Users in California
-To learn how to implement Meta Audience Network’s “Limited Data Use” flag, read the [Additional Meta AudienceNetwork steps](Additional Meta-AudienceNetwork-steps).
+To learn how to implement Meta Audience Network’s “Limited Data Use” flag, read the [Additional Meta AudienceNetwork steps](Additional-Meta-AudienceNetwork-steps).
 
 ***
 > **What’s Next?**  
