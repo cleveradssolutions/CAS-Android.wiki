@@ -10,6 +10,9 @@
   - [Yandex Mobile Ads](Additional-Yandex-Mobile-Ads-steps)
 - [Advanced integration](Advanced-integration)
 - [Cross Promotion](Cross-promotion) 
+
+## Test Your Integration
+- [Enabling test ads](Enabling-test-ads)
 - [Verify Integration](Verify-Integration)
 
 ## Implementation
