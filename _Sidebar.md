@@ -1,12 +1,14 @@
 ## Integration
 - [Project Setup](Project-Setup) 
+- [Regulation Settings](Regulation-Settings)
+  COPPA | GDPR | CCPA
 - [Google Play’s Families Policy](Google-Plays-Families-Policy)
-- [Cross Promotion](Cross-promotion) 
 - Additional mediation steps
   - [Google AdMob](Additional-Google-AdMob-steps)
   - [Meta AudienceNetwork](Additional-Meta-AudienceNetwork-steps)
   - [Yandex Mobile Ads](Additional-Yandex-Mobile-Ads-steps)
 - [Advanced integration](Advanced-integration)
+- [Cross Promotion](Cross-promotion) 
 - [Verify Integration](Verify-Integration)
 
 ## Implementation
