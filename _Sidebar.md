@@ -1,6 +1,6 @@
 ## Integration
 - [Project Setup](Project-Setup) 
-- [Google Families Ads Program](Google-Families-Ads-Program)
+- [Google Play’s Families Policy](Google-Plays-Families-Policy)
 - [Cross Promotion](Cross-promotion) 
 - [Advanced integration](Advanced-integration)
 - [Preparing Mediated Networks](Preparing-Mediated-Networks)
