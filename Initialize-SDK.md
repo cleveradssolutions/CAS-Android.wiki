@@ -31,9 +31,10 @@ class MainApplication extends Application{
       // Configure AdsSettings before initialize
       manager = CAS.buildManager()
                    // Set Manager ID
-                   .withManagerId(BuildConfig.APPLICATION_ID)
-                   .withInitListener((success, error) -> {
-                      // On initialize complete
+                   .withCasId(BuildConfig.APPLICATION_ID)
+                   .withCompletionListener(config -> {
+                      val successful = config.error == null
+                      val createdManager = config.manager
                    })
                    // Set Ad formats used in app
                    .withAdTypes(AdType.Banner, AdType.Interstitial, AdType.Rewarded)
