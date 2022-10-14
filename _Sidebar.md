@@ -4,7 +4,12 @@
 - [Advanced integration](Advanced-integration)
 - [Preparing Mediated Networks](Preparing-Mediated-Networks)
 - [Verify Integration](Verify-Integration)
-## Mediation 
+
+## Additional mediation steps
+- [Google AdMob](Additional-Google-AdMob-steps)
+- [Meta AudienceNetwork](Additional-Meta-AudienceNetwork-steps)
+- [Yandex Mobile Ads](Additional-Yandex-Mobile-Ads-steps)
+
 ## Implementation
 - [Initialize Manager](Initialize-SDK)
 - [Ad Content Callback](Ad-Content-Callback)
