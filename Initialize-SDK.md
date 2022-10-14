@@ -33,8 +33,8 @@ class MainApplication extends Application{
                    // Set Manager ID
                    .withCasId(BuildConfig.APPLICATION_ID)
                    .withCompletionListener(config -> {
-                      val successful = config.error == null
-                      val createdManager = config.manager
+                      boolean successful = config.getError() == null;
+                      MediationManager manager = config.getManager();
                    })
                    // Set Ad formats used in app
                    .withAdTypes(AdType.Banner, AdType.Interstitial, AdType.Rewarded)
