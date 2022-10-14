@@ -1,12 +1,10 @@
-1. [Link the project with CAS mediation settings](#link-the-project-with-cas-mediation-settings)
-2. [Add CAS settings resources](#add-cas-settings-resources)
-3. [Add Google Ads App ID](#add-google-ads-app-id)
-4. [Migrate to AndroidX](#migrate-to-androidx)
+1.
+2. [Link the project with CAS mediation settings](#link-the-project-with-cas-mediation-settings)
+3. [Add CAS settings resources](#add-cas-settings-resources)
+4. [Add Google Ads App ID](#add-google-ads-app-id)
 5. [Method Count Reduction](#method-count-reduction)
    - [Enable ProGuard](#enable-proguard)
    - [Enable MultiDEX](#enable-multidex)
-6. [Set Java Version](#set-java-version)
-7. [Manifest Permissions](#manifest-permissions)
 ***
 
 ## Link the project with CAS mediation settings
@@ -59,23 +57,14 @@ You can find your Admob App ID in the CAS UI:
 The Google Mobile Ads SDK was initialized incorrectly.
 ```
 
-## Migrate to AndroidX 
-As of SDK 18.0.0, Google migrated from Android Support Libraries to Jetpack (AndroidX) Libraries. Refer to the [Google Play services release notes](https://developers.google.com/android/guides/releases#june_17_2019) for more information.  
-
-Due to this, we working with the AdMob adapter it’s required that your project migrates from Android Support Libraries to Jetpack Libraries (Android X) if you are using any. Please refer to [Migrating to AndroidX](https://developer.android.com/jetpack/androidx/migrate) for more information.  
-
-In case you can not migrate the project using this tool, you can use the following flags in `gradle.properties`, to build your project using AndroidX. 
-```
-android.useAndroidX=true  
-android.enableJetifier=true  
-```
 ## Method Count Reduction
 Adding CAS SDK to your project includes many third party mediation libraries and may cause the 64K limit on methods that can be packaged in an Android DEX file to be breached.  
 Consider the following suggestions to reduce the total number of methods added to your project:
 
 ### Enable ProGuard
 You can enable [ProGuard to shrink](https://developer.android.com/studio/build/shrink-code.html) your project code. It will discard any unused classes at the time of compilation to make the total method count as small as possible. 
-Enable it by setting `minifyEnabled true` in `build.gradle` for the appropriate `buildTypes`, and by providing the rules to keep the classes required by your project.
+Enable it by setting `minifyEnabled true` in `build.gradle` for the appropriate `buildTypes`, and by providing the rules to keep the classes required by your project.  
+Note the CAS SDK and adapters come bundled with the required ProGuard rules in the AARs. Therefore, you do not need to add any additional ProGuard rules to your project.
 
 ### Enable MultiDEX 
 If you are still above a 65K method count, enabling [MultiDEX](https://developer.android.com/studio/build/multidex) may be the only solution provided by Google. You must only configure your project to MultiDex one time, but it will have an impact on build and app startup time.
@@ -96,77 +85,6 @@ dependencies {
     ...
 }
 ```
-
-## Set Java Version
-Our SDK requires for correct operation to determine the Java version in Gradle. Add the following line to the android element in your application `build.gradle` script. 
-```gradle
-android{
-    ...
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_1_8
-        targetCompatibility = JavaVersion.VERSION_1_8
-    }
-}
-```
-
-## Manifest Permissions
-Add the following permissions to your `AndroidManifest.xml` file inside the `<manifest>` tag but outside the `<application>` tag:
-```xml
-<manifest>
- <uses-permission android:name="android.permission.INTERNET" />
- <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
- <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
- <application></application>
-</manifest>
-```
-
-<details><summary>Optional permissions</summary>
-<table>
-<tr><td>
-
-`VIBRATE` permission is used for certain ads that vibrate during play. This is a normal level permission, so this permission just needs to be defined in the manifest to enable this ad feature.
-```xml
-<manifest>
- <uses-permission android:name="android.permission.VIBRATE" />
-</manifest>
-```
-`ACCESS_COARSE_LOCATION` or `ACCESS_FINE_LOCATION` permissions is not a mandatory permission, however, including it will enable accurate ad targeting.
-```xml
-<manifest>
- <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
- <!-- OR -->
- <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
-</manifest>
-```
-`WRITE_EXTERNAL_STORAGE` permission is used for certain ads that allow the user to save a screenshot to their phone. 
-Note that with this permission on devices running Android 6.0 (API 23) or higher, this permission must be requested from the user. 
-See [Requesting Permissions](https://developer.android.com/training/permissions/requesting) for more details. 
-```xml
-<manifest>
- <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" tools:node="replace"/> 
-</manifest>
-```
-
-</td></tr>
-</table>
-</details>
-
-<details><summary>Remove included permissions</summary>
-<table>
-<tr><td>
-
-Sometimes permissions are included in the partner SDK’s internal AndroidManifest.  
-To remove a specific embedded permission (for example, ACCESS_COARSE_LOCATION), add the following tag to your top level AndroidManifest during integration:
-```xml
-<manifest>
-  <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" tools:node="remove" />
-  <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" tools:node="remove"/>
-</manifest>
-```
-
-</td></tr>
-</table>
-</details>
 
 ***
 > **What’s Next?**  
