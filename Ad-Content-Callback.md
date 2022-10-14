@@ -53,6 +53,8 @@ class MyActivity extends Activity implements AdCallback {
 |versionInfo|String|Version of the mediation network SDK rendering the ad.|"1.2.3"|
 |identifier|String|Internal demand source name in CAS database.|"Vungle33"|
 |creativeIdentifier|string|The creative id tied to the ad, if any. May be null.<br>You can report creative issues to our Ad review team using this id.|Any identifier string|
+|impressionDepth|Int|The amount of impressions of all ad formats to the current user for all sessions.|3|
+|lifetimeRevenue|Double|The total revenue in USD from impressions of all ad formats to the current user for all sessions.|0.03|
 
 ***
 > **What’s Next?**  
