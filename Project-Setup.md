@@ -42,38 +42,13 @@
 [DigitalTurbine]: https://www.digitalturbine.com
 [dtNotes]: https://developer.digitalturbine.com/hc/en-us/articles/360010834177-Marketplace-Android-Changelog
 
-1. [Link the project with CAS mediation settings](#link-the-project-with-cas-mediation-settings)
-2. [Add CAS settings resources](#add-cas-settings-resources)
-3. [Add Maven repositories](#add-maven-repositories)
-4. [Add Ads Solutions](#add-ads-solutions)
-5. [Method Count Reduction](#method-count-reduction)
+1. [Add Maven repositories](#add-maven-repositories)
+2. [Add Ads Solutions](#add-ads-solutions)
+3. [Method Count Reduction](#method-count-reduction)
    - [Enable ProGuard](#enable-proguard)
    - [Enable MultiDEX](#enable-multidex)
 ***
 
-## Link the project with CAS mediation settings
-To link your project with the mediation settings, you need to have a registered account and an application in the CAS system.
-
-⭐ **Note:** If you haven't created an CAS account and registered the app yet, now's a great time to do so.  
-In a real app, it is important that you use your actual settings file and AdMob app ID.  
-If you just want to experiment or test the SDK, you can skip adding settings resources and use the sample app ID shown below. 
-
-1. Sign In https://cleveradssolutions.com.
-2. Select the Applications section on the right panel.
-3. Click the plus(**+**) button and follow the instructions on the form. It may take up to 30 minutes to register the app in the CAS system.
-4. After the registration completed, click the **Action** button in the row of your application
-
-![image](https://user-images.githubusercontent.com/22005013/151503585-130afafa-b02c-47d4-ae72-ee9bce7855ce.png)  
-
-## Add CAS settings resources
-###### Add own settings file
-CAS uses a mediation configuration caching system to handle unexpected situations. We recommend that you regularly update settings file to improve the stability of the mediation.
-1. Click the **Download CAS settings** button.
-2. A `cas_settings[settings_id].json` file will be downloaded. Please do not change the name of the file.  
-The `[settings_id]` is the internal unique identifier of the resource.  
-3. Drop the file into the `src/res/raw/` folder of your project.  
-
-> There can be several such settings files in one application if you use several Manager(Placement) IDs.
 
 ## Add Maven repositories
 Add the following `repositories` block to the root-level `build.gradle` file so that Gradle can download the artifacts of ad networks:
