@@ -1,19 +1,9 @@
 > :zap: Before you start  
 > Make sure you have correctly [setup project settings](Project-Setup).
-- [Test Device IDs](#test-device-ids)
 - [Muted Ad sounds](#muted-ad-sounds)
 - [Waterfall Loading Mode](#waterfall-loading-mode)
 - [Analytics collection](#analytics-collection)
 ***
-
-## Test Device IDs
-Identifiers corresponding to test devices which will always request test ads.  
-The test device identifier for the current device is logged to the console when the first ad request is made.  
-
-```java
-CAS.getSettings().setTestDeviceIDs(new HashSet<String>(...));
-CAS.getSettings().getTestDeviceIDs().add("test-device-id");
-```
 
 ## Muted Ad sounds
 Indicates if the application’s audio is muted. Affects initial mute state for all ads.  
