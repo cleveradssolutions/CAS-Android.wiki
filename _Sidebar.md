@@ -2,14 +2,12 @@
 - [Project Setup](Project-Setup) 
 - [Google Play’s Families Policy](Google-Plays-Families-Policy)
 - [Cross Promotion](Cross-promotion) 
+- Additional mediation steps
+  - [Google AdMob](Additional-Google-AdMob-steps)
+  - [Meta AudienceNetwork](Additional-Meta-AudienceNetwork-steps)
+  - [Yandex Mobile Ads](Additional-Yandex-Mobile-Ads-steps)
 - [Advanced integration](Advanced-integration)
-- [Preparing Mediated Networks](Preparing-Mediated-Networks)
 - [Verify Integration](Verify-Integration)
-
-## Additional mediation steps
-- [Google AdMob](Additional-Google-AdMob-steps)
-- [Meta AudienceNetwork](Additional-Meta-AudienceNetwork-steps)
-- [Yandex Mobile Ads](Additional-Yandex-Mobile-Ads-steps)
 
 ## Implementation
 - [Initialize Manager](Initialize-SDK)
