@@ -84,7 +84,7 @@ An example of a cold start is when a user opens your app for the first time. Wit
 
 The preferred way to use app open ads on cold starts is to use a loading screen to load your game or app assets, and to only show the ad from the loading screen. If your app has completed loading and has sent the user to the main content of your app, do not show the ad.  
 
-> Key Point: In order to continue loading app assets while the app open ad is being displayed, always load assets in a background thread.
+> ❕Key Point: In order to continue loading app assets while the app open ad is being displayed, always load assets in a background thread.
 
 ## Best practices
 App open ads help you monetize your app's loading screen, when the app first launches and during app switches, but it's important to keep best practices in mind so that your users enjoy using your app. It's best to:
@@ -103,4 +103,4 @@ App open ads help you monetize your app's loading screen, when the app first lau
 >   - [Banner Ads](Banner-Ads)
 >   - [Interstitial Ads](Interstitial-Ads)
 >   - [Rewarded Ads](Rewarded-Ads)
-> - See the [Privacy section](Privacy-laws) for ensuring your application is compliant with privacy regulations.
+> - See the [Privacy section](Regulation-Settings) for ensuring your application is compliant with privacy regulations.

@@ -1,3 +1,5 @@
+
+
 Advanced integration makes it possible to choose any variations of mediation networks.  
 Feel free not to use ready-made (`cas` or `cas-families`) solutions, and choose which mediated ad networks you want to integrate by copy following `dependencies` to `build.gradle` file.  
 
@@ -15,13 +17,13 @@ All adapters for supported networks are found in the `com.cleveradssolutions` de
   implementation 'com.cleveradssolutions:adcolony:4.8.0.6'     // AdColony
   implementation 'com.cleveradssolutions:kidoz:8.9.7.2'        // Kidoz
   implementation 'com.cleveradssolutions:vungle:6.12.0.3'      // Vungle
-  implementation 'com.cleveradssolutions:applovin:11.5.2.0'    // AppLovin
+  implementation 'com.cleveradssolutions:applovin:11.5.3.0'    // AppLovin
   implementation 'com.cleveradssolutions:inmobi:10.0.9.3'      // InMobi
 ```
-## Ad networks available only for children's audience.
+## Ad networks available only for children's audience
 The following networks are also certified Google Designed for Families, and cannot monetize applications that are not included children audience.
 ```gradle
-  implementation 'com.cleveradssolutions:superawesome:8.4.0.0' // SuperAwesome
+  implementation 'com.cleveradssolutions:superawesome:8.4.2.0' // SuperAwesome
 ```
 
 ## Not certified ad SDKs of Google Designed for Families
@@ -42,3 +44,11 @@ If you would like to work with one of these ad networks, please contact your acc
   implementation 'com.cleveradssolutions:chartboost:9.1.0.0'   // Chartboost
   implementation 'com.cleveradssolutions:fyber:8.2.0.0'        // Fyber (DT Exchange)
 ```
+
+***
+> 🔗 **Done! What’s Next?**  
+> 
+>  Additional mediation steps
+  > - [Google AdMob](Additional-Google-AdMob-steps)
+  > - [Meta AudienceNetwork](Additional-Meta-AudienceNetwork-steps)
+  > - [Yandex Mobile Ads](Additional-Yandex-Mobile-Ads-steps)

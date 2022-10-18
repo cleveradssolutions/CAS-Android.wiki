@@ -13,22 +13,37 @@ Interstitial ads are full-screen ads that cover the interface of their host app.
 This guide explains how to integrate interstitial ads into an Android app.  
 
 ## Load an ad
+> ⭐ By default, the **auto-load ads mode is used** and a load method does not need to be called.
+> Call manual load ad before each show if you use `LoadingManagerMode.Manual` only.
+  
 Manual load Interstitial ads.  
-By default, the **auto-load ads mode is used** and a load method does not need to be called.  
-If you use `LoadingManagerMode.Manual` then please call load before each show ad.  
 ```java
 manager.loadInterstitial();
 ```
 
 You can get a callback for the successful loading of the ads:  
 ```java
-manager.getOnAdLoadEvent.Add(new AdLoadCallback(){...});
+manager.getOnAdLoadEvent().add(new AdLoadCallback() {  
+    @Override  
+    public void onAdLoaded(@NonNull AdType type) {  
+        if (type == AdType.Interstitial) {  
+            // Interstitial loaded  
+        }  
+    }  
+  
+    @Override  
+    public void onAdFailedToLoad(@NonNull AdType type, @Nullable String error) {  
+        if (type == AdType.Interstitial) {  
+            // Interstitial failed to load with error  
+        }  
+    }  
+});
 ```
 
 ## Check the ad availability
 You can ask for the ad availability directly by calling the following function:
 ```java
-boolean adLoaded = manager.isAdReady(AdType.Interstitial);
+boolean adLoaded = manager.isInterstitialReady();
 ```
 
 ## Show the ad
@@ -73,4 +88,4 @@ While increasing the frequency of interstitial ads in your app might seem like a
 >   - [Banner Ads](Banner-Ads)
 >   - [Rewarded Ads](Rewarded-Ads)
 >   - [App Open Ads](App-Open-Ads)
-> - See the [Privacy section](Privacy-laws) for ensuring your application is compliant with privacy regulations.
+> - See the [Privacy section](Regulation-Settings) for ensuring your application is compliant with privacy regulations.

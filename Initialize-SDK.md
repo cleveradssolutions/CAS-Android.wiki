@@ -46,7 +46,7 @@ class MainApplication extends Application{
 ```
 
 > ⚠️ Do not initialize mediated advertising SDKs (CAS does that for you).  
-Not following this step will result in noticeable integration issues.
+> Not following this step will result in noticeable integration issues.
 
 ## Get the manager
 Feel free to call initialize again to get the manager when you've lost it:
@@ -54,7 +54,7 @@ Feel free to call initialize again to get the manager when you've lost it:
 MediationManager manager = CAS.buildManager().withManagerId(BuildConfig.APPLICATION_ID).initialize(this);
 ```
 Initialization will only occur if it is needed.
-> Static property `CAS.manager` can give you the last initialized manager or Null, but we do not recommend the property and it may be removed in future releases. Static memory is not stable enough and can be lost during the transition between activities.
+> ❕Static property `CAS.manager` can give you the last initialized manager or Null, but we do not recommend the property and it may be removed in future releases. Static memory is not stable enough and can be lost during the transition between activities.
 
 ## Subscribe listener to Ad Loading response
 ```java
@@ -88,8 +88,8 @@ Also, the state can be changed after initialization using the following methods:
 manager.setEnabled(AdType.Interstitial, false);
 ```
 - If processing is inactive then all calls to the selected ad type will fail with error `AdError.CODE_MANAGER_IS_DISABLED`.
-- ⚠️ Turning off the processing leads to the complete destruction of the ready ads from memory. And reactivation after destruction requires a new load of ads to memory.
 - The state will not be saved between sessions.
+- ⚠️ Turning off the processing leads to the complete destruction of the ready ads from memory. And reactivation after destruction requires a new load of ads to memory.
 
 ## Retrieve the Version Number
 To programmatically retrieve the SDK version number at runtime, CAS provides the following method:
@@ -106,4 +106,4 @@ String sdkVersion = CAS.getSDKVersion();
 >   - [Interstitial Ads](Interstitial-Ads)
 >   - [Rewarded Ads](Rewarded-Ads)
 >   - [App Open Ads](App-Open-Ads)
-> - See the [Privacy section](Privacy-laws) for ensuring your application is compliant with privacy regulations.
+> - See the [Privacy section](Regulation-Settings) for ensuring your application is compliant with privacy regulations.

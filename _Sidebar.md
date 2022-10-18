@@ -1,8 +1,6 @@
 ## Integration
 - [Project Setup](Project-Setup) 
 - [Link the project](Link-the-project)
-- [Regulation Settings](Regulation-Settings)  
-  COPPA | GDPR | CCPA
 - [Google Play’s Families Policy](Google-Plays-Families-Policy)
 - Additional mediation steps
   - [Google AdMob](Additional-Google-AdMob-steps)
@@ -10,12 +8,11 @@
   - [Yandex Mobile Ads](Additional-Yandex-Mobile-Ads-steps)
 - [Advanced integration](Advanced-integration)
 - [Cross Promotion](Cross-promotion) 
-
-## Test Your Integration
-- [Enabling test ads](Enabling-test-ads)
-- [Verify Integration](Verify-Integration)
+- [App-ads.txt](https://github.com/cleveradssolutions/App-ads.txt#cleveradssolutions-app-adstxt)
 
 ## Implementation
+- [Regulation Settings](Regulation-Settings)  
+  COPPA | GDPR | CCPA
 - [Initialize Manager](Initialize-SDK)
 - [Ad Content Callback](Ad-Content-Callback)
 - Ad Units
@@ -24,9 +21,12 @@
   - [Rewarded](Rewarded-Ads)
   - [App Return](App-Return-Ads)
   - [App Open](App-Open-Ads)
+  
+## Test Your Integration
+- [Enabling test ads](Enabling-test-ads)
+- [Verify Integration](Verify-Integration)
 
 ## Advanced Settings
 - [Runtime settings](Configuring-SDK)
-- [App-ads.txt](https://github.com/cleveradssolutions/App-ads.txt#cleveradssolutions-app-adstxt)
 - [Targeting Options](Targeting-Options)
 - [Configuring Last Page Ad](Configuring-Last-Page-Ad)

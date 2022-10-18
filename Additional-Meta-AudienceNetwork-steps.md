@@ -3,16 +3,16 @@ For information about how to implement Facebook’s Limited Data Use flag in Cal
 
 If you do not want to enable Limited Data Use (LDU) mode, pass an empty string array:
 ```java
-com.facebook.ads.AdSettings.setDataProcessingOptions( new String[] {} );  
+AudienceNetworkSettings.setDataProcessingOptions( new String[] {} );  
 ```
 To enable LDU for users and specify user geography, call `setDataProcessingOptions` in a form like this:
 ```java
-com.facebook.ads.AdSettings.setDataProcessingOptions( new String[] {"LDU"}, 1, 1000 );
+AudienceNetworkSettings.setDataProcessingOptions( new String[] {"LDU"}, 1, 1000 );
 ```
 
 ## Network security configuration
 The Audience Network Android SDK use `127.0.0.1` (localhost) as a caching proxy to cache media files in the SDK. Since Android 9, cleartext traffic (unencrypted HTTP) will be blocked by default, which will affect the functionality of media caching of the SDK and could affect user experience and ads revenue.  
-> Read more on [Meta developers documentation](https://developers.facebook.com/docs/audience-network/android-network-security-config/)  
+> ❕Read more on [Meta developers documentation](https://developers.facebook.com/docs/audience-network/android-network-security-config/)  
 
 1. Create `res/xml/network_security_config.xml` file, add `domain-config` tag with sets `cleartextTrafficPermitted` attribute to `true`:
 ```xml

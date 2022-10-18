@@ -21,4 +21,4 @@ Disabled by default. Disabling Debug Mode may improve application performance.
 CAS.getSettings().setDebugMode(true);
 ```
 
-🌟 If you have discovered the problem in the work of the SDK, please provide us with a description of the problem along with the full log of your device.
+> ⭐ If you have discovered the problem in the work of the SDK, please provide us with a description of the problem along with the full log of your device.

@@ -1,10 +1,5 @@
 [Advanced integration]: Advanced-integration
 [Google Families Ads Program]: Google-Plays-Families-Policy
-[Audience Network Data Processing Options]: Additional-Meta-AudienceNetwork-steps
-
-[Additional AdMob steps]: Additional-Google-AdMob-steps
-[Additional Meta steps]: Additional-Meta-AudienceNetwork-steps
-[Additional Yandex steps]: Additional-Yandex-Mobile-Ads-steps
 
 [CAS Base]: https://cleveradssolutions.com
 [casNotes]: https://github.com/cleveradssolutions/CAS-Android/releases
@@ -43,13 +38,11 @@
 [dtNotes]: https://developer.digitalturbine.com/hc/en-us/articles/360010834177-Marketplace-Android-Changelog
 
 1. [Add Maven repositories](#add-maven-repositories)
-2. [Add Ads Solutions](#add-ads-solutions)
+2. [Add Ads Solution](#add-ads-solution)
 3. [Method Count Reduction](#method-count-reduction)
    - [Enable ProGuard](#enable-proguard)
    - [Enable MultiDEX](#enable-multidex)
 ***
-
-
 ## Add Maven repositories
 Add the following `repositories` block to the root-level `build.gradle` file so that Gradle can download the artifacts of ad networks:
 ```gradle
@@ -66,22 +59,22 @@ allprojects {
 }
 ```
 
-## Add Ads Solutions
+## Add Ads Solution
 Clever Ads Solutions provide ready-made solutions for you to choose from.  
 Such solutions do not require you to add each network adapter separately in dependencies.  
 Add one of the following `dependencies` of the standard Clever Ads Solution to your app-level `build.gradle` file.
 - An **Optimal Ads Solutions** contains a number of stable partner networks that are recommended for use in most applications.  
 ```gradle
-implementation 'com.cleveradssolutions:cas:2.9.3'
+implementation 'com.cleveradssolutions:cas:2.9.4'
 ```
 - A **Families Ads Solutions** designed for applications tagged at a children's audience.  
 The solution is fully compatible with apps in the [Google Families Ads Program], read more below.
 ```gradle
-implementation 'com.cleveradssolutions:cas-families:2.9.3' 
+implementation 'com.cleveradssolutions:cas-families:2.9.4' 
 ```
 - A **Base SDK** of CleverAdsSolutions only without dependencies on third party adapters. Using only the base SDK, you can add any adapters separately.
 ```gradle
-implementation 'com.cleveradssolutions:cas-sdk:2.9.3' 
+implementation 'com.cleveradssolutions:cas-sdk:2.9.4' 
 ```
 
 In the following table, you can see all the ad networks supported by Clever Ads Solutions. And a list of partners that are included in the Optimal and Families Ads solutions.  
@@ -90,7 +83,7 @@ In the following table, you can see all the ad networks supported by Clever Ads 
 
 > ⭐ Those ad networks that are not included in standard solutions can be added separately, read more about [Advanced integration].  
 
-> ⚠️ Please note that some ad networks require you to do Additional integration steps: [Google AdMob][Additional AdMob steps], [Meta AudienceNetwork][Additional Meta steps], [Yandex Mobile Ads][Additional Yandex steps].  
+> ⚠️ Please note that some ad networks require you to do Additional integration steps: [Google AdMob](Additional-Google-AdMob-steps), [Meta AudienceNetwork](Additional-Meta-AudienceNetwork-steps), [Yandex Mobile Ads](Additional-Yandex-Mobile-Ads-steps).  
 
 | Network | Banner | Interstitial | Rewarded | Optimal | Families  | Notes |
 |:-------:|:------:|:------------:|:--------:|:-------:|:---------:|:-----:|
@@ -144,5 +137,8 @@ dependencies {
 ```
 
 ***
-> **What’s Next?**  
+> 🔗 **Done! What’s Next?**  
 > 
+> - [Link the project](Link-the-project) with CAS service
+> - Read about [Advanced integration](Advanced-integration) to add more ad networks.
+> - Start your [Cross promotion](Cross-promotion) campaign with Clever Ads Solutions.

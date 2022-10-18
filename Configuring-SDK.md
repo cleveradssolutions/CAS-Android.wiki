@@ -80,7 +80,7 @@ CAS provide [Impression-level revenue data](Ad-Content-Callback#impression-metad
 ***
 > **What’s Next?**  
 >
-> - Please see the [Privacy section](Privacy-laws) for ensuring your application is compliant with privacy regulations.
+> - Please see the [Privacy section](Regulation-Settings) for ensuring your application is compliant with privacy regulations.
 > - [Initialize SDK](Initialize-SDK)
 > - Follow our integration guides and implement our Ad Units:
 >   - [Banner Ads](Banner-Ads)

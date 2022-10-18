@@ -1,9 +1,12 @@
+> :zap: Before you start  
+> Make sure you have correctly [setup the project](Project-Setup). 
+
 - [Prohibition on Personal Information from Children](#prohibition-on-personal-information-from-children)
 - [Consent Flags in GDPR and Other Regions](#consent-flags-in-dgpr-and-other-regions)
 - [California Consumer Privacy Act (CCPA)](#california-consumer-privacy-act)
 ***
 
-When you use the CAS SDK, CleverAdsSolutions requires you to correctly set flags that indicate whether users located in certain geographic areas, including in the European Union, European Economic Area, United Kingdom, and Switzerland (collectively, the “European Countries”), have provided opt-in consent for the collection and use of personal data for interest-based advertising. CAS also requires you to set flags indicating whether users are in an age-restricted category or if California users have opted out of sale of their information.
+When you use the CAS SDK, CleverAdsSolutions requires you to correctly set flags that indicate whether users located in certain geographic areas, including in the European Union, European Economic Area, United Kingdom, and Switzerland (collectively, the "European Countries"), have provided opt-in consent for the collection and use of personal data for interest-based advertising. CAS also requires you to set flags indicating whether users are in an age-restricted category or if California users have opted out of sale of their information.
 
 A detailed article on the use of user data can be found in the [Privacy Policy](https://cleveradssolutions.com/privacy-policy).
 
@@ -11,18 +14,35 @@ A detailed article on the use of user data can be found in the [Privacy Policy](
 
 ## Prohibition on Personal Information from Children
 Publishers may designate all inventory within their applications as being child-directed or as COPPA-applicable though our UI. Publishers who have knowledge of specific individuals as being COPPA-applicable should make use of the API discussed below to inform CAS and all downstream consumers of this information.  
-> Read more about [Children’s Online Privacy Protection Act (COPPA)](https://www.ftc.gov/tips-advice/business-center/privacy-and-security/children%27s-privacy)
+> ❕Read more about [Children’s Online Privacy Protection Act (COPPA)](https://www.ftc.gov/tips-advice/business-center/privacy-and-security/children%27s-privacy)
 
-> Please remember that CAS tools are designed to facilitate compliance and do not relieve any particular publisher of its obligations under the law.
+>  ❕Please remember that CAS tools are designed to facilitate compliance and do not relieve any particular publisher of its obligations under the law.
 
+### Audience.CHILDREN
 If you know that the user falls within an age-restricted category (i.e., under the age of 16), you must set the `CHILDREN` audience flag:
 ```java
 CAS.getSettings().setTaggedAudience(Audience.CHILDREN);
 ```
+It also allows application to comply with the Google Play Families Policy requirements:
+ - Ads displayed to those users do not involve interest-based advertising or remarketing;
+ - Ads displayed to those users present content that is appropriate for children;
+ - Ads displayed to those users follow the Families ad format requirements;
+ - Compliance with all applicable legal regulations and industry standards relating to advertising to children.
+
+### Audience.NOT_CHILDREN
 If you know that the user does not fall within an age-restricted category, you must set the `NOT_CHILDREN` audience flag:
 ```java
 CAS.getSettings().setTaggedAudience(Audience.NOT_CHILDREN);
 ```
+
+### Audience.UNDEFINED
+The user's age has not been determined.
+```java
+CAS.getSettings().setTaggedAudience(Audience.UNDEFINED);
+```
+If your app's target age groups include both children and older audiences, any ads that may be shown to children must comply with Google Play's Families Ads Program.  
+A neutral age screen must be implemented so that any ads not suitable for children are only shown to older audiences.  
+A neutral age screen is a mechanism to verify a user's age in a way that doesn't encourage them to falsify their age and gain access to areas of your app that aren't designed for children, for example, an age gate.
 
 ## Consent Flags in GDPR and Other Regions
 The following instructions apply if you are using your own or a third-party party consent mechanism.  
@@ -36,7 +56,7 @@ If the user does NOT consent to interest-based advertising, set the user consent
 CAS.getSettings().setUserConsent(ConsentStatus.DENIED);
 ```
 
-Once you set the consent value to false, CAS will continue to respect that value for the lifetime of your application or until the user consents to interest-based advertising.
+Once you set the consent value, CAS will continue to respect that value for the lifetime of your application or until the user consents to interest-based advertising.
 
 ## California Consumer Privacy Act
 California law may require you to display a “Do Not Sell My Personal Information” link or provide other options to users located in the State of California. If so, you must set a flag that indicates whether a California-based user has opted out of interest-based advertising. 
@@ -58,11 +78,6 @@ For those networks on whose behalf CAS does not support your handling of CCPA op
 To learn how to implement Meta Audience Network’s “Limited Data Use” flag, read the [Additional Meta AudienceNetwork steps](Additional-Meta-AudienceNetwork-steps).
 
 ***
-> **What’s Next?**  
+> 🔗 **Done! What’s Next?**  
 > 
 > - [Initialize SDK](Initialize-SDK)
-> - Follow our integration guides and implement our Ad Units:
->   - [Banner Ads](Banner-Ads)
->   - [Interstitial Ads](Interstitial-Ads)
->   - [Rewarded Ads](Rewarded-Ads)
->   - [App Open Ads](App-Open-Ads)

@@ -1,7 +1,8 @@
 ## Link the project with CAS mediation settings
 To link your project with the mediation settings, you need to have a registered account and an application in the CAS system.
 
-⭐ **Note:** If you haven't created an CAS account and registered the app yet, now's a great time to do so.  
+> ⭐ **Note:** If you haven't created an CAS account and registered the app yet, now's a great time to do so.
+  
 In a real app, it is important that you use your actual settings file and AdMob app ID.  
 If you just want to experiment or test the SDK, you can skip adding settings resources and use the sample app ID shown below. 
 
@@ -20,4 +21,12 @@ CAS uses a mediation configuration caching system to handle unexpected situation
 The `[settings_id]` is the internal unique identifier of the resource.  
 3. Drop the file into the `src/res/raw/` folder of your project.  
 
-> There can be several such settings files in one application if you use several Manager(Placement) IDs.
+> ❕ There can be several such settings files in one application if you use several CAS Manager IDs.
+
+***
+> 🔗 **Done! What’s Next?**  
+> 
+>  Additional mediation steps
+  > - [Google AdMob](Additional-Google-AdMob-steps)
+  > - [Meta AudienceNetwork](Additional-Meta-AudienceNetwork-steps)
+  > - [Yandex Mobile Ads](Additional-Yandex-Mobile-Ads-steps)

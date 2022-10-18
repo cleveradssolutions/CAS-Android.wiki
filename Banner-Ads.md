@@ -5,7 +5,6 @@
 - [Create programmatically](#create-programmatically)
 - [Ad Size](#ad-size)
   - [Adaptive Banners](#adaptive-banners)
-  - [Smart Banners](#smart-banners)
 - [Ad events](#ad-events)
 - [Autoload Banner Ad](#autoload-banner-ad)
 - [Load Banner Ad](#load-banner-ad)
@@ -61,41 +60,40 @@ protected void onCreate(Bundle savedInstanceState) {
 ```
 
 ## Ad Size
-| Size in dp (WxH) |      Description     |    Availability    |  AdSize constant |
+| Size in dp (WxH) |      Description     |    Availability    |  AdSize |
 |:----------------:|:--------------------:|:------------------:|:----------------:|
 |      320x50      |    Standard Banner   | Phones and Tablets |      BANNER      |
 |      728x90      |    IAB Leaderboard   |       Tablets      |    LEADERBOARD   |
 |      300x250     | IAB Medium Rectangle | Phones and Tablets | MEDIUM_RECTANGLE |
+| Adaptive | Adaptive banner | Phones and Tablets | getAdaptiveBanner() |
+| 320x50 or 728x90 | Smart Banner | Phones and Tablets | getSmartBanner() |
+
+> ❕Typically, Smart Banners on phones have a `BANNER` size. Or on tablets a `LEADERBOARD` size.
 
 Change the banner ad size using the following method:
 ```java
-bannerView.setSize(AdSize.BANNER);
+AdSize adSize = AdSize.BANNER;
+bannerView.setSize(adSize);
 ```
 
 ### Adaptive Banners
 Adaptive banners are the next generation of responsive ads, maximizing performance by optimizing ad size for each device.  
-To pick the best ad size, adaptive banners use fixed aspect ratios instead of fixed heights. This results in banner ads that occupy a more consistent portion of the screen across devices and provide opportunities for improved performance. [You can read more in this article.](https://developers.google.com/admob/android/banner/adaptive)
+To pick the best ad size, adaptive banners use fixed aspect ratios instead of fixed heights. This results in banner ads that occupy a more consistent portion of the screen across devices and provide opportunities for improved performance.
+- The height of adaptive banners cannot be less than 50 dp and more than 250 dp.  
+- The width of adaptive banners cannot be less than 300 dp.  
+- The adaptive banners use fixed aspect ratios instead of fixed heights.
 
 Use the appropriate static methods on the ad size class, such as `AdSize.getAdaptiveBanner(context, maxWidthDPI)` to get an adaptive `AdSize` object.
 ```java
 // Get adaptive size in container view group:
-adaptiveSize = AdSize.getAdaptiveBanner(viewGroup);
+adSize = AdSize.getAdaptiveBanner(viewGroup);
 // Get adaptive size in full screen width:
-adaptiveSize = AdSize.getAdaptiveBannerInScreen(context);
+adSize = AdSize.getAdaptiveBannerInScreen(context);
 // Get adaptive size with width parameter:
-adaptiveSize = AdSize.getAdaptiveBanner(context, maxWidthDPI);
-
-// After create Apadtive size need call MediationManager:
-bannerView.setSize(adaptiveSize);
+adSize = AdSize.getAdaptiveBanner(context, maxWidthDPI);
 ```
 
-### Smart Banners
-Typically, Smart Banners on phones have a `BANNER` size. Or on tablets a `LEADERBOARD` size.
-
-Use the static method getSmartBanner(context) in the AdSize class to get the smart AdSize object.
-```java
-bannerView.setSize(AdSize.getSmartBanner(context));
-```
+> ⚠ After changing the screen orientation, you should get the new adaptive ad size using the same method. And pass the size to the view. This will destroy the current ad content and load a new one.
 
 ## Ad events
 To further customize the behavior of your ad, you can hook onto a number of events in the ad's lifecycle: loading, presenting, clicking, and so on. You can listen for these events through the `AdViewListener` interface.
@@ -127,7 +125,7 @@ bannerView.setAdListener(new AdViewListener() {
 ```
 > ⭐ Read more about event `onAdViewPresented` with [Impression Metadata](Ad-Content-Callback#impression-metadata).
 
-> You still have access to other events, such as `setLoadCallback(new LoadAdCallback())` and `setContentCallback(new AdCallback()`, but we encourage you migration to a more understandable interface `AdViewListener`.  
+> ❕You still have access to other events, such as `setLoadCallback(new LoadAdCallback())` and `setContentCallback(new AdCallback()`, but we encourage you migration to a more understandable interface `AdViewListener`.  
 > Future releases may deprecate these events or remove them from the SDK altogether.
 
 ## Autoload Banner Ad
@@ -137,7 +135,7 @@ Change the banner autoload ad using the following method:
 ```java
 bannerView.setAutoloadEnabled(true);
 ```
-By default enabled if global state `AdsSettings.loadingMode` is NOT `LoadingManagerMode.Manual`.
+By default disabled if global state `AdsSettings.loadingMode` is `LoadingManagerMode.Manual`.
 And changes will override global state of `AdsSettings.loadingMode` for specific Banner View.
 
 ## Load Banner Ad 
@@ -145,12 +143,12 @@ You can use load regardless of the `isAutoloadEnabled()` value for interrupt ad 
 ```java
 bannerView.loadNextAd();
 ```
-⚠️ Calling the `loadNextAd()` method if `isAutoloadEnabled()` is active will cause the current ad to be lost and a new ad to start loading.
+> ⚠️ Calling the `loadNextAd()` method if `isAutoloadEnabled()` is active will cause the current ad to be lost and a new ad to start loading.
 
 ## Banner refresh rate
 An ad unit’s automatic refresh rate determines how often a new ad request is generated for that ad unit.  
 We recommended using refresh rate 30 seconds. However, you can choose any value you want longer than 10 seconds.
-> Ad requests should not be made when the device screen is turned off.  
+> ❕Ad requests should not be made when the device screen is turned off.  
 
 Change the banner automatic refresh rate using the following method:
 ```java

@@ -10,22 +10,37 @@
 This guide explains how to integrate rewarded video ads into an Android app.  
 
 ## Load an ad
-Manual load Rewarded ads.  
-By default, the **auto-load ads mode is used** and a load method does not need to be called.  
-If you use `LoadingManagerMode.Manual` then please call load before each show ad.  
+> ⭐ By default, the **auto-load ads mode is used** and a load method does not need to be called.
+> Call manual load ad before each show if you use `LoadingManagerMode.Manual` only.
+
+Manual load Rewarded ads.   
 ```java
 manager.loadRewardedAd();
 ```
 
 You can get a callback for the successful loading of the ads:
 ```java
-manager.getOnAdLoadEvent.Add(new AdLoadCallback(){...});
+manager.getOnAdLoadEvent().add(new AdLoadCallback() {  
+    @Override  
+    public void onAdLoaded(@NonNull AdType type) {  
+        if (type == AdType.Rewarded) {  
+            // Rewarded loaded  
+        }  
+    }  
+  
+    @Override  
+    public void onAdFailedToLoad(@NonNull AdType type, @Nullable String error) {  
+        if (type == AdType.Rewarded) {  
+            // Rewaeded failed to load with error  
+        }  
+    }  
+});
 ```
 
 ## Check the ad availability
 You can ask for the ad availability directly by calling the following function:
 ```java
-boolean adLoaded = manager.isAdReady(AdType.Rewarded);
+boolean adLoaded = manager..isRewardedAdReady();
 ```
 
 ## Show the ad
@@ -40,7 +55,7 @@ manager.showRewardedAd(activity, new AdCallback(){
    @Override
    public void onComplete() {
        // Handle the reward.
-       Log.d("TAG", "The user earned the reward.");
+       Log.d("Sample", "The user earned the reward.");
    }
    ...
 });
@@ -61,4 +76,4 @@ CAS.getSettings().setAllowInterstitialAdsWhenVideoCostAreLower(true);
 >   - [Banner Ads](Banner-Ads)
 >   - [Interstitial Ads](Interstitial-Ads)
 >   - [App Open Ads](App-Open-Ads)
-> - See the [Privacy section](Privacy-laws) for ensuring your application is compliant with privacy regulations.
+> - See the [Privacy section](Regulation-Settings) for ensuring your application is compliant with privacy regulations.
