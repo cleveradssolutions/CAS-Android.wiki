@@ -1,10 +1,12 @@
 > :zap: Before you start  
-> Make sure you have correctly [Initialize SDK](Initialize-SDK). 
+> Make sure you have correctly [Initialize CAS](Initialize-CAS). 
 
 - [Load an ad](#load-an-ad)
 - [Check the ad availability](#check-the-ad-availability)
+- [Ad Callback](#ad-callback)
 - [Show the ad](#show-the-ad)
 - [Allow Interstitial ads](#allow-interstitial-ads)
+- [Muted Ad sounds](#muted-ad-sounds)
 ***
  
 This guide explains how to integrate rewarded video ads into an Android app.  
@@ -43,22 +45,52 @@ You can ask for the ad availability directly by calling the following function:
 boolean adLoaded = manager..isRewardedAdReady();
 ```
 
+## Ad Callback
+The `AdCallback` handles events related to displaying your Rewarded ad.
+```java
+AdCallback callback = new AdCallback() {  
+    @Override  
+    public void onShown(@NonNull AdStatusHandler ad) {  
+        // Called when ad is shown.
+    }  
+  
+    @Override  
+    public void onShowFailed(@NonNull String message) {  
+        // Called when ad fails to show. 
+    }  
+  
+    @Override  
+    public void onClicked() {  
+        // Called when a click is recorded for an ad.  
+    }  
+  
+    @Override  
+    public void onComplete() {  
+        // Called when ad is completed
+        Log.d("Sample", "The user earned the reward.");
+    }  
+  
+    @Override  
+    public void onClosed() {  
+        // Called when ad is dismissed
+    }  
+};
+```
+
+> ⚠️ When an error occurs during ad impression, executed the `onShowFailed()` only.  
+`onClosed()` in this case will not be executed, since the impression is not considered successful.
+
+> ⭐ Read more about event `onShown` with [Impression level data](Impression-Level-Data).
+
 ## Show the ad
 Before displaying a rewarded ad to users, you must present the user with an explicit choice to view rewarded ad content in exchange for a reward. Rewarded ads must always be an opt-in experience.  
 
-The `showRewardedAd()` method requires `Activity` and [AdCallback](Ad-Content-Callback) instances as arguments. 
+The `showRewardedAd()` method requires `Activity` and `AdCallback` instances as arguments. 
 - `activity` The Activity instance should be the activity from which the rewarded ad is presented.
 - `callback` The callback for Rewarded ad events.  
 When you show a rewarded ad, you will use an `AdCallback` object to handle reward events `onComplete()`.
 ```java
-manager.showRewardedAd(activity, new AdCallback(){
-   @Override
-   public void onComplete() {
-       // Handle the reward.
-       Log.d("Sample", "The user earned the reward.");
-   }
-   ...
-});
+manager.showRewardedAd(activity, callback);
 ```
 
 ## Allow Interstitial ads
@@ -69,11 +101,20 @@ Disabled by default.
 CAS.getSettings().setAllowInterstitialAdsWhenVideoCostAreLower(true);
 ```
 
+## Muted Ad sounds
+Indicates if the application’s audio is muted. Affects initial mute state for all ads.  
+Use this method only if your application has its own volume controls.  
+```java
+CAS.getSettings().setMutedAdSounds(true);
+```
+
 ***
-> **What’s Next?**  
-> 
+>  🔗 **Done! What’s Next?**  
+>  
+> - Test Your Integration:
+>   - [Enabling test ads](Enabling-test-ads)
+>   - [Verify Integration](Verify-Integration)
 > - Try another ad format:
 >   - [Banner Ads](Banner-Ads)
 >   - [Interstitial Ads](Interstitial-Ads)
 >   - [App Open Ads](App-Open-Ads)
-> - See the [Privacy section](Regulation-Settings) for ensuring your application is compliant with privacy regulations.

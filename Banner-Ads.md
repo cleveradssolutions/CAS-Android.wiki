@@ -1,5 +1,5 @@
 > :zap: Before you start  
-> Make sure you have correctly [Initialize SDK](Initialize-SDK). 
+> Make sure you have correctly [Initialize CAS](Initialize-CAS). 
 
 - [Add to the layout](#add-to-the-layout)
 - [Create programmatically](#create-programmatically)
@@ -123,7 +123,7 @@ bannerView.setAdListener(new AdViewListener() {
     }
 });
 ```
-> ⭐ Read more about event `onAdViewPresented` with [Impression Metadata](Ad-Content-Callback#impression-metadata).
+> ⭐ Read more about event `onAdViewPresented` with [Impression level data](Impression-Level-Data).
 
 > ❕You still have access to other events, such as `setLoadCallback(new LoadAdCallback())` and `setContentCallback(new AdCallback()`, but we encourage you migration to a more understandable interface `AdViewListener`.  
 > Future releases may deprecate these events or remove them from the SDK altogether.
@@ -199,8 +199,11 @@ If your app does not behave properly with hardware acceleration turned on global
 See the [HW acceleration](https://developer.android.com/guide/topics/graphics/hardware-accel) guide for more information about options for controlling hardware acceleration. Note that individual ad views cannot be enabled for hardware acceleration if the Activity is disabled, so the Activity itself must have hardware acceleration enabled.
 
 ***
-> **What’s Next?**  
-> 
+>  🔗 **Done! What’s Next?**  
+>  
+> - Test Your Integration:
+>   - [Enabling test ads](Enabling-test-ads)
+>   - [Verify Integration](Verify-Integration)
 > - Try another ad format:
 >   - [Interstitial Ads](Interstitial-Ads)
 >   - [Rewarded Ads](Rewarded-Ads)

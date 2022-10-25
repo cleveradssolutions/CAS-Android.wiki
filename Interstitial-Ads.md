@@ -1,10 +1,12 @@
 > :zap: Before you start  
-> Make sure you have correctly [Initialize SDK](Initialize-SDK). 
+> Make sure you have correctly [Initialize CAS](Initialize-CAS). 
 
 - [Load an ad](#load-an-ad)
 - [Check the ad availability](#check-the-ad-availability)
+- [Ad Callback](#ad-callback)
 - [Show the ad](#show-the-ad)
 - [Minimum interval between impressions](#minimum-interval-between-impressions)
+- [Muted Ad sounds](#muted-ad-sounds)
 - [Some best practices](#some-best-practices)
 ***
 
@@ -46,12 +48,48 @@ You can ask for the ad availability directly by calling the following function:
 boolean adLoaded = manager.isInterstitialReady();
 ```
 
+## Ad Callback
+The `AdCallback` handles events related to displaying your Interstitial ad.
+```java
+AdCallback callback = new AdCallback() {  
+    @Override  
+    public void onShown(@NonNull AdStatusHandler ad) {  
+        // Called when ad is shown.
+    }  
+  
+    @Override  
+    public void onShowFailed(@NonNull String message) {  
+        // Called when ad fails to show. 
+    }  
+  
+    @Override  
+    public void onClicked() {  
+        // Called when a click is recorded for an ad.  
+    }  
+  
+    @Override  
+    public void onComplete() {  
+        // Called when ad is completed
+    }  
+  
+    @Override  
+    public void onClosed() {  
+        // Called when ad is dismissed
+    }  
+};
+```
+
+> ⚠️ When an error occurs during ad impression, executed the `onShowFailed()` only.  
+`onClosed()` in this case will not be executed, since the impression is not considered successful.
+
+> ⭐ Read more about event `onShown` with [Impression level data](Impression-Level-Data).
+
 ## Show the ad
-The `showInterstitial()` method requires `Activity` and [AdCallback](Ad-Content-Callback) instances as arguments. 
+The `showInterstitial()` method requires `Activity` and `AdCallback` instances as arguments. 
 - `activity` The Activity instance should be the activity from which the interstitial ad is presented.
 - `callback` The callback for Interstitial ad events.
 ```java
-manager.showInterstitial(activity, new AdCallback(){...});
+manager.showInterstitial(activity, callback);
 ```
 
 ## Minimum interval between impressions
@@ -71,6 +109,13 @@ CAS.getSettings().restartInterstitialInterval();
 
 > ⭐ We recommend define the interstitial ad impression interval once before mediation manager is initialized to be able to override the value remotely via the web interface.
 
+## Muted Ad sounds
+Indicates if the application’s audio is muted. Affects initial mute state for all ads.  
+Use this method only if your application has its own volume controls.  
+```java
+CAS.getSettings().setMutedAdSounds(true);
+```
+
 ## Some best practices
 - Consider whether interstitial ads are the right type of ad for your app.  
 Interstitial ads work best in apps with natural transition points. The conclusion of a task within an app, like sharing an image or completing a game level, creates such a point. Because the user is expecting a break in the action, it's easy to present an interstitial ad without disrupting their experience. Make sure you consider at which points in your app's workflow you'll display interstitial ads and how the user is likely to respond.
@@ -82,10 +127,12 @@ Just as it's important to make sure you display interstitial ads at an appropria
 While increasing the frequency of interstitial ads in your app might seem like a great way to increase revenue, it can also degrade the user experience and lower clickthrough rates. Make sure that users aren't so frequently interrupted that they're no longer able to enjoy the use of your app.
 
 ***
-> **What’s Next?**  
-> 
+>  🔗 **Done! What’s Next?**  
+>  
+> - Test Your Integration:
+>   - [Enabling test ads](Enabling-test-ads)
+>   - [Verify Integration](Verify-Integration)
 > - Try another ad format:
 >   - [Banner Ads](Banner-Ads)
 >   - [Rewarded Ads](Rewarded-Ads)
 >   - [App Open Ads](App-Open-Ads)
-> - See the [Privacy section](Regulation-Settings) for ensuring your application is compliant with privacy regulations.

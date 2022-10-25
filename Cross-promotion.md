@@ -1,5 +1,5 @@
 > :zap: Before you start  
-> Make sure you have correctly [setup project settings](Project-Setup).
+> Make sure you have correctly [setup the project](Project-Setup).
 
 Cross promotion is an app marketing strategy in which app developers promote one of their titles on another one of their titles. Cross promoting is especially effective for developers with large portfolios of games as a means to move users across titles and use the opportunity to scale each of their apps. This is most commonly used by hyper-casual publishers who have relatively low retention, and use cross promotion to keep users within their app portfolio.
 
@@ -14,8 +14,7 @@ dependencies {
 ```
 
 ***
-> **What’s Next?**  
-> 
-> - Follow our integration guides and configure our sdk:
->   - [Initialize Manager](Initialize-SDK)
-> - [Verify your integration](Verify-Integration)
+> 🔗 **Done! What’s Next?**  
+>
+> - Read about [Advanced integration](Advanced-integration) to add more ad networks.
+> - Don’t forget to implement [app-ads.txt](https://github.com/cleveradssolutions/App-ads.txt#cleveradssolutions-app-adstxt)

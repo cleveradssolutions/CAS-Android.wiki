@@ -1,8 +1,9 @@
-
+> :zap: Before you start  
+> Make sure you have correctly [setup the project](Project-Setup).
+***
 
 Advanced integration makes it possible to choose any variations of mediation networks.  
 Feel free not to use ready-made (`cas` or `cas-families`) solutions, and choose which mediated ad networks you want to integrate by copy following `dependencies` to `build.gradle` file.  
-
 > ⚠️ When you are not using a ready-made solution, you must add a CAS Base (`cas-sdk`) dependency.  
 
 > ⚠️ Adapter versions are updated frequently and you should use the latest versions.  
@@ -47,8 +48,10 @@ If you would like to work with one of these ad networks, please contact your acc
 
 ***
 > 🔗 **Done! What’s Next?**  
-> 
->  Additional mediation steps
-  > - [Google AdMob](Additional-Google-AdMob-steps)
-  > - [Meta AudienceNetwork](Additional-Meta-AudienceNetwork-steps)
-  > - [Yandex Mobile Ads](Additional-Yandex-Mobile-Ads-steps)
+>
+> - Follow additional steps to integrate some ad networks if used:
+  >   - [Google AdMob](Additional-Google-AdMob-steps)
+  >   - [Meta AudienceNetwork](Additional-Meta-AudienceNetwork-steps)
+  >   - [Yandex Mobile Ads](Additional-Yandex-Mobile-Ads-steps)
+> - Don’t forget to implement [app-ads.txt](https://github.com/cleveradssolutions/App-ads.txt#cleveradssolutions-app-adstxt)
+> - Start your [Cross promotion](Cross-promotion) campaign with Clever Ads Solutions.

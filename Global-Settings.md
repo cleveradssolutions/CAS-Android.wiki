@@ -1,16 +1,10 @@
 > :zap: Before you start  
-> Make sure you have correctly [setup project settings](Project-Setup).
-- [Muted Ad sounds](#muted-ad-sounds)
+> Make sure you have correctly [Initialize CAS](Initialize-CAS). 
+
 - [Waterfall Loading Mode](#waterfall-loading-mode)
 - [Analytics collection](#analytics-collection)
 ***
-
-## Muted Ad sounds
-Indicates if the application’s audio is muted. Affects initial mute state for all ads.  
-Use this method only if your application has its own volume controls.  
-```java
-CAS.getSettings().setMutedAdSounds(true);
-```
+The `AdSettings` class provides global settings for the CAS SDK.
 
 ## Waterfall Loading Mode
 Managing ad availability is not easy. Keeping a balance between maximum ad availability while minimizing waste (network calls - which may affect user experience and data usage - and calls to mediated networks APIs - which may negatively impact eCPM if their inventory never gets to be shown to a user) can turn out to be harder than expected. In fact, often, it is simply guess work as you cannot predict ahead of time when a user will reach a moment in your application or game where it makes sense to show an Interstitial or offer the possibility to watch a Rewarded ad.
@@ -76,14 +70,3 @@ You can contact support to link your CAS app to Google Analytics.
 The Firebase SDK for Google Analytics automatically logs the [ad_impression](https://firebase.google.com/docs/reference/android/com/google/firebase/analytics/FirebaseAnalytics.Event#public-static-final-string-ad_impression) event whenever your users see an ad impression. The alternative event name can be `CAS_Impression`.
 
 CAS provide [Impression-level revenue data](Ad-Content-Callback#impression-metadata) that you can then use to log Google Analytics `ad_impression` events.
-
-***
-> **What’s Next?**  
->
-> - Please see the [Privacy section](Regulation-Settings) for ensuring your application is compliant with privacy regulations.
-> - [Initialize SDK](Initialize-SDK)
-> - Follow our integration guides and implement our Ad Units:
->   - [Banner Ads](Banner-Ads)
->   - [Interstitial Ads](Interstitial-Ads)
->   - [Rewarded Ads](Rewarded-Ads)
->   - [App Open Ads](App-Open-Ads)

@@ -1,4 +1,7 @@
-## Link the project with CAS mediation settings
+> :zap: Before you start  
+> Make sure you have correctly [setup project settings](Project-Setup).
+***
+
 To link your project with the mediation settings, you need to have a registered account and an application in the CAS system.
 
 > ⭐ **Note:** If you haven't created an CAS account and registered the app yet, now's a great time to do so.
@@ -14,7 +17,6 @@ If you just want to experiment or test the SDK, you can skip adding settings res
 ![image](https://user-images.githubusercontent.com/22005013/151503585-130afafa-b02c-47d4-ae72-ee9bce7855ce.png)  
 
 ## Add CAS settings resources
-###### Add own settings file
 CAS uses a mediation configuration caching system to handle unexpected situations. We recommend that you regularly update settings file to improve the stability of the mediation.
 1. Click the **Download CAS settings** button.
 2. A `cas_settings[settings_id].json` file will be downloaded. Please do not change the name of the file.  
@@ -26,7 +28,8 @@ The `[settings_id]` is the internal unique identifier of the resource.
 ***
 > 🔗 **Done! What’s Next?**  
 > 
->  Additional mediation steps
-  > - [Google AdMob](Additional-Google-AdMob-steps)
-  > - [Meta AudienceNetwork](Additional-Meta-AudienceNetwork-steps)
-  > - [Yandex Mobile Ads](Additional-Yandex-Mobile-Ads-steps)
+> - Read about [Advanced integration](Advanced-integration) to add more ad networks.
+> - Follow additional steps to integrate some ad networks if used:
+  >   - [Google AdMob](Additional-Google-AdMob-steps)
+  >   - [Meta AudienceNetwork](Additional-Meta-AudienceNetwork-steps)
+  >   - [Yandex Mobile Ads](Additional-Yandex-Mobile-Ads-steps)

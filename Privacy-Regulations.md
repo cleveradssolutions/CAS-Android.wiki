@@ -80,4 +80,4 @@ To learn how to implement Meta Audience Network’s “Limited Data Use” flag,
 ***
 > 🔗 **Done! What’s Next?**  
 > 
-> - [Initialize SDK](Initialize-SDK)
+> - [Initialize CAS](Initialize-CAS) before using ad formats.

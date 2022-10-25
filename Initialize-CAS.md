@@ -1,76 +1,48 @@
 > :zap: Before you start  
-> Make sure you have correctly [setup project settings](Project-Setup).
+> Make sure you have correctly [Privacy Regulations](Privacy-Regulations). 
 
-- [Import SDK to scripts](#import-sdk-to-scripts)
 - [Initialize MediationManager](#initialize-mediationmanager)
-- [Get the manager](#get-the-manager)
-- [Subscribe listener to Ad Loading response](#subscribe-listener-to-ad-loading-response)
 - [Ads processing](#ads-processing)
 - [Retrieve the Version Number](#retrieve-the-version-number)
+- [Targeting options](#targeting-options)
 ***
-
-## Import SDK to scripts
-```java
-import com.cleversolutions.ads.*
-import com.cleversolutions.ads.android.CAS
-```
-
 ## Initialize MediationManager
 A `managerID` is a unique ID number assigned to each of your ad placements when they're created in CAS. The manager ID is added to your app's code and used to identify ad requests.  
 
 If you haven't created an CAS account and registered an app yet, now's a great time to do so at [cleveradssolutions.com](https://cleveradssolutions.com). In a real app, it is important that you use your actual CAS manager ID.  
 
 ```java
+import com.cleversolutions.ads.*;
+import com.cleversolutions.ads.android.CAS;
+
 class MainApplication extends Application{
-  static MediationManager manager;
 
   @Override
   protected void onCreate() {
       super.onCreate();
       // Configure AdsSettings before initialize
-      manager = CAS.buildManager()
-                   // Set Manager ID
-                   .withCasId(BuildConfig.APPLICATION_ID)
-                   .withCompletionListener(config -> {
-                      boolean successful = config.getError() == null;
-                      MediationManager manager = config.getManager();
-                   })
-                   // Set Ad formats used in app
-                   .withAdTypes(AdType.Banner, AdType.Interstitial, AdType.Rewarded)
-                   // Set Test ads or live ads
-                   .withTestAdMode(isTestBuild)
-                   .initialize(this);
-      );  
+      MediationManager manager = getAdManager();
+  }
+
+  public MediationManager getAdManager(){
+    return CAS.buildManager()
+       // Set your CAS ID
+       .withCasId(BuildConfig.APPLICATION_ID)
+       .withCompletionListener(config -> {
+          boolean successful = config.getError() == null;
+          MediationManager manager = config.getManager();
+       })
+       // List Ad formats used in app
+       .withAdTypes(AdType.Banner, AdType.Interstitial, AdType.Rewarded)
+       // Use Test ads or live ads
+       .withTestAdMode(isTestBuild)
+       .initialize(this);
   }
 }
 ```
 
 > ⚠️ Do not initialize mediated advertising SDKs (CAS does that for you).  
 > Not following this step will result in noticeable integration issues.
-
-## Get the manager
-Feel free to call initialize again to get the manager when you've lost it:
-```java
-MediationManager manager = CAS.buildManager().withManagerId(BuildConfig.APPLICATION_ID).initialize(this);
-```
-Initialization will only occur if it is needed.
-> ❕Static property `CAS.manager` can give you the last initialized manager or Null, but we do not recommend the property and it may be removed in future releases. Static memory is not stable enough and can be lost during the transition between activities.
-
-## Subscribe listener to Ad Loading response
-```java
-manager.getOnAdLoadEvent().add(new AdLoadCallback(){
-    @Override
-    public void onAdFailedToLoad(AdType type, String error){
-        // Callback on AdType failed to load and cant be shown.
-    }
-    
-    @Override
-    public void onAdLoaded(AdType type){
-        // Callback on AdType loaded and ready to shown.
-    }
-})
-```
-> ⚠️ Please for `AdType.Banner` use new [AdViewListener](Banner-Ads#ad-events) instead.
 
 ## Ads processing
 CAS have functionality to limit the processing of specific `AdType`.  
@@ -97,13 +69,31 @@ To programmatically retrieve the SDK version number at runtime, CAS provides the
 String sdkVersion = CAS.getSDKVersion();
 ```
 
+## Targeting options
+You can now easily tailor the way you serve your ads to fit a specific audience!  
+You’ll need to inform our servers of the users’ details so the SDK will know to serve ads according to the segment the user belongs to.
+
+Set user age. Limitation: 1-99 and 0 is 'unknown'
+```java
+CAS.getTargetingOptions().setAge(12)
+```
+Set user gender.
+```java
+CAS.getTargetingOptions().setGender(TargetingOptions.GENDER_MALE)
+```
+Set the user's current location. Location data is not used to CAS; however, it may be used by third party ad networks.
+```java
+CAS.getTargetingOptions().setLocation(userLocation)
+```
+> ⚠ Do not use Location just for advertising. Your app should have a valid use case for it as well.
+
 ***
-> **What’s Next?**  
+>  🔗 **Done! What’s Next?**  
 > 
 > - Check out the [Ad Content Callback](Ad-Content-Callback).
-> - Follow our integration guides and implement our Ad Units:
+> - Follow our integration guides and implement our Ad Units for:
 >   - [Banner Ads](Banner-Ads)
 >   - [Interstitial Ads](Interstitial-Ads)
 >   - [Rewarded Ads](Rewarded-Ads)
 >   - [App Open Ads](App-Open-Ads)
-> - See the [Privacy section](Regulation-Settings) for ensuring your application is compliant with privacy regulations.
+> - Check out the [Global settings](Global-Settings).

@@ -1,3 +1,6 @@
+> :zap: Before you start  
+> Make sure you have correctly [Initialize CAS](Initialize-CAS). 
+
 - [Create the App Open Ad](#create-the-app-open-ad)
 - [Load an ad](#load-an-ad)
 - [Handle fullscreen callback events](#handle-fullscreen-callback-events)
@@ -29,7 +32,7 @@ You can use one of the following static methods to create App Open Ads:
 ```java
 appOpenAd = CASAppOpen.create(managerId)
 ```
-- A `manager` is an initialized [MediationManager](Initialize-SDK) instance.
+- A `manager` is an initialized [MediationManager](Initialize-CAS) instance.
 ```java
 appOpenAd = CASAppOpen.create(manager)
 ```  
@@ -56,10 +59,35 @@ appOpenAd.loadAd(this, isLandscape, new LoadAdCallback(){
 ⚠️ Attempting to load a new ad from the `onAdFailedToLoad()` method is strongly discouraged. If you must load an ad from `onAdFailedToLoad()`, limit ad load retries to avoid continuous failed ad requests in situations such as limited network connectivity.
 
 ## Handle fullscreen callback events
-A `setContentCallback()` method passing in a [AdCallback](Ad-Content-Callback) anonymous class to handle events such as when the ad is presented, fails to present, or when it is dismissed. If a user returns to your app after having left it by clicking on an app open ad, it makes sure they're not presented with another app open ad.
+A `setContentCallback()` method passing in a `AdCallback` anonymous class to handle events such as when the ad is presented, fails to present, or when it is dismissed. If a user returns to your app after having left it by clicking on an app open ad, it makes sure they're not presented with another app open ad.
 
 ```java
-appOpenAd.setContentCallback(new AdCallback(){...});
+appOpenAd.setContentCallback(new AdCallback() {  
+    @Override  
+    public void onShown(@NonNull AdStatusHandler ad) {  
+        // Called when ad is shown.
+    }  
+  
+    @Override  
+    public void onShowFailed(@NonNull String message) {  
+        // Called when ad fails to show. 
+    }  
+  
+    @Override  
+    public void onClicked() {  
+        // Called when a click is recorded for an ad.  
+    }  
+  
+    @Override  
+    public void onComplete() {  
+        // Called when ad is completed
+    }  
+  
+    @Override  
+    public void onClosed() {  
+        // Called when ad is dismissed
+    }  
+});
 ```
 
 ## Check the ad availability
@@ -97,10 +125,12 @@ App open ads help you monetize your app's loading screen, when the app first lau
 - [Java sample app](https://github.com/cleveradssolutions/CAS-Android/blob/master/java/app/src/main/java/com/cleversolutions/ads/android/sampleapp/SampleAppOpenAd.java#L44)
 
 ***
-> **What’s Next?**  
-> 
+>  🔗 **Done! What’s Next?**  
+>  
+> - Test Your Integration
+>   - [Enabling test ads](Enabling-test-ads)
+>   - [Verify Integration](Verify-Integration)
 > - Try another ad format:
 >   - [Banner Ads](Banner-Ads)
 >   - [Interstitial Ads](Interstitial-Ads)
 >   - [Rewarded Ads](Rewarded-Ads)
-> - See the [Privacy section](Regulation-Settings) for ensuring your application is compliant with privacy regulations.
