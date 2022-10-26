@@ -141,4 +141,3 @@ dependencies {
 > 
 > - [Link the project](Link-the-project) with CAS service
 > - Read about [Advanced integration](Advanced-integration) to add more ad networks.
-> - Start your [Cross promotion](Cross-promotion) campaign with Clever Ads Solutions.
