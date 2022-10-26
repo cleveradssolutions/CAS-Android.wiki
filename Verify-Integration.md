@@ -19,7 +19,6 @@ CAS.getSettings().setDebugMode(true);
 
 > ⭐ If you have discovered the problem in the work of the SDK, please provide us with a description of the problem along with the full log of your device.
 
-***
->  🔗 **Done! What’s Next?**  
->
-> - Don’t forget to implement [app-ads.txt](https://github.com/cleveradssolutions/App-ads.txt#cleveradssolutions-app-adstxt)
+## Don’t forget to implement app-ads.txt
+For both iOS and Android integrations, we encourage our partners to adopt this file and help us combat ad fraud.  
+Read detailed instructions on [how to create and upload your app-ads.txt file](https://github.com/cleveradssolutions/App-ads.txt#cleveradssolutions-app-adstxt).

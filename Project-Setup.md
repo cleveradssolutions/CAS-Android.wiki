@@ -37,6 +37,13 @@
 [DigitalTurbine]: https://www.digitalturbine.com
 [dtNotes]: https://developer.digitalturbine.com/hc/en-us/articles/360010834177-Marketplace-Android-Changelog
 
+
+:zap: Prerequisites:
+- Android Studio 3.2 or higher
+- `minSdkVersion` 19 or higher
+- `compileSdkVersion` 31 or higher
+- Gradle 4.2 or higher
+
 1. [Add Maven repositories](#add-maven-repositories)
 2. [Add Ads Solution](#add-ads-solution)
 3. [Method Count Reduction](#method-count-reduction)
