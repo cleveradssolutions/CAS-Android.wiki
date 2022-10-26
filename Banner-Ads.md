@@ -201,10 +201,8 @@ See the [HW acceleration](https://developer.android.com/guide/topics/graphics/ha
 ***
 >  🔗 **Done! What’s Next?**  
 >  
-> - Test Your Integration:
->   - [Enabling test ads](Enabling-test-ads)
->   - [Verify Integration](Verify-Integration)
 > - Try another ad format:
 >   - [Interstitial Ads](Interstitial-Ads)
 >   - [Rewarded Ads](Rewarded-Ads)
 >   - [App Open Ads](App-Open-Ads)
+> - Read more about [Impression level data](Impression-Level-Data).

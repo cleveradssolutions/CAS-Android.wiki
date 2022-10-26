@@ -111,10 +111,8 @@ CAS.getSettings().setMutedAdSounds(true);
 ***
 >  🔗 **Done! What’s Next?**  
 >  
-> - Test Your Integration:
->   - [Enabling test ads](Enabling-test-ads)
->   - [Verify Integration](Verify-Integration)
 > - Try another ad format:
 >   - [Banner Ads](Banner-Ads)
 >   - [Interstitial Ads](Interstitial-Ads)
 >   - [App Open Ads](App-Open-Ads)
+> - Read more about [Impression level data](Impression-Level-Data).

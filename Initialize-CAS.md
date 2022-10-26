@@ -89,11 +89,12 @@ CAS.getTargetingOptions().setLocation(userLocation)
 
 ***
 >  🔗 **Done! What’s Next?**  
-> 
-> - Check out the [Ad Content Callback](Ad-Content-Callback).
-> - Follow our integration guides and implement our Ad Units for:
+>
+> - Follow the instructions below to Test the integration:
+>   - [Enabling test ads](Enabling-test-ads)
+>   - [Verify Integration](Verify-Integration)
+> - Follow the instructions below to implement Ad Formats:
 >   - [Banner Ads](Banner-Ads)
 >   - [Interstitial Ads](Interstitial-Ads)
 >   - [Rewarded Ads](Rewarded-Ads)
 >   - [App Open Ads](App-Open-Ads)
-> - Check out the [Global settings](Global-Settings).

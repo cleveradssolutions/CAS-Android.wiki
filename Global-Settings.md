@@ -1,9 +1,7 @@
 > :zap: Before you start  
-> Make sure you have correctly [Initialize CAS](Initialize-CAS). 
-
-- [Waterfall Loading Mode](#waterfall-loading-mode)
-- [Analytics collection](#analytics-collection)
+> Make sure you have correctly [Initialize SDK](Initialize-CAS). 
 ***
+
 The `AdSettings` class provides global settings for the CAS SDK.
 
 ## Waterfall Loading Mode
@@ -37,36 +35,3 @@ CAS.getSettings().setLoadingMode(LoadingManagerMode.Optimal);
 <b id="actual-f-2">^2</b>: Potential increase in revenue by increasing the frequency of ad requests. At the same time, it greatly affects the performance of the application.  
 
 <b id="manual-f-3">^3</b>: Manual control loading mediation ads requires manual preparation of advertising content for display. Use ad loading methods before trying to show: `MediationManager.loadInterstitial(), MediationManager.loadRewardedVideo(), CASBannerView.loadNextAd()`.  
-
-## Analytics collection
-Sets CAS analytics collection is enabled for this app on this device.    
-By default it is disabled. This setting is persisted across app sessions.  
-> The Analytics collection has no effect on ad revenue.  
-```java
-CAS.getSettings().setAnalyticsCollectionEnabled(true);
-```
-
-if your application uses [Firebase Analytics](https://firebase.google.com/docs/analytics)  then this service will be used by default.
-You also have the option to implement a custom analytics event handler:
-```java
-import android.os.Bundle;
-import com.cleversolutions.basement.CASAnalytics;
-class CustomCASAnalyticsHandler:CASAnalytics.Handler{
-  public override void log(String eventName, Bungle content){
-    // TODO: Handle event content
-  }
-  
-  public static void attachHandler(){
-     CASAnalytics.setHandler(new CustomCASAnalyticsHandler());
-     CAS.getSettings().setAnalyticsCollectionEnabled(true);
-  }
-}
-```
-
-### Measure ad revenue
-Measuring your revenue sources helps you understand the lifetime value of your users and grow your app business.  
-Started from CAS 2.8.0 SDK have feature to automatic measurement of ad revenue. 
-You can contact support to link your CAS app to Google Analytics.  
-The Firebase SDK for Google Analytics automatically logs the [ad_impression](https://firebase.google.com/docs/reference/android/com/google/firebase/analytics/FirebaseAnalytics.Event#public-static-final-string-ad_impression) event whenever your users see an ad impression. The alternative event name can be `CAS_Impression`.
-
-CAS provide [Impression-level revenue data](Ad-Content-Callback#impression-metadata) that you can then use to log Google Analytics `ad_impression` events.

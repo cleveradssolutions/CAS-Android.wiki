@@ -49,6 +49,7 @@ If you would like to work with one of these ad networks, please contact your acc
 ***
 > 🔗 **Done! What’s Next?**  
 >
+> - Get started implementation with [Privacy Regulations](Privacy-Regulations)
 > - Follow additional steps to integrate some ad networks if used:
   >   - [Google AdMob](Additional-Google-AdMob-steps)
   >   - [Meta AudienceNetwork](Additional-Meta-AudienceNetwork-steps)
