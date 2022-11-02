@@ -43,7 +43,7 @@ These ad networks are being tested and may be available to everyone soon.
 If you would like to work with one of these ad networks, please contact your account manager.
 ```gradle
   implementation 'com.cleveradssolutions:chartboost:9.1.0.0'   // Chartboost
-  implementation 'com.cleveradssolutions:fyber:8.2.0.1'        // Fyber (DT Exchange)
+  implementation 'com.cleveradssolutions:fyber:8.2.0.2'        // Fyber (DT Exchange)
 ```
 
 ***
