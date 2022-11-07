@@ -7,9 +7,15 @@
 - [Targeting options](#targeting-options)
 ***
 ## Initialize MediationManager
-A `managerID` is a unique ID number assigned to each of your ad placements when they're created in CAS. The manager ID is added to your app's code and used to identify ad requests.  
+In most cases, a `casId` is the same as your application package name.
+- A [package name](https://developer.android.com/studio/build/application-id) uniquely identifies your app on the device and in the Google Play Store.
+- The package name value is case-sensitiv and is often referred to as an `APPLICATION_ID`.
+- Find your app's package name in your module (app-level) Gradle file, usually `app/build.gradle` (example package name: `com.yourcompany.yourproject`).
+-  If you haven't created an CAS account and registered an app yet, now's a great time to do so at [cleveradssolutions.com](https://cleveradssolutions.com). 
+- In a real app, it is important that you use your actual CAS manager ID.  
 
-If you haven't created an CAS account and registered an app yet, now's a great time to do so at [cleveradssolutions.com](https://cleveradssolutions.com). In a real app, it is important that you use your actual CAS manager ID.  
+> ⚠️ Do not initialize mediated advertising SDKs (CAS does that for you).  
+> Not following this step will result in noticeable integration issues.
 
 ```java
 import com.cleversolutions.ads.*;
@@ -40,9 +46,6 @@ class MainApplication extends Application{
   }
 }
 ```
-
-> ⚠️ Do not initialize mediated advertising SDKs (CAS does that for you).  
-> Not following this step will result in noticeable integration issues.
 
 ## Ads processing
 CAS have functionality to limit the processing of specific `AdType`.  

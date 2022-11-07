@@ -18,12 +18,15 @@ If you just want to experiment or test the SDK, you can skip adding settings res
 
 ## Add CAS settings resources
 CAS uses a mediation configuration caching system to handle unexpected situations. We recommend that you regularly update settings file to improve the stability of the mediation.
-1. Click the **Download CAS settings** button.
-2. A `cas_settings[settings_id].json` file will be downloaded. Please do not change the name of the file.  
-The `[settings_id]` is the internal unique identifier of the resource.  
-3. Drop the file into the `src/res/raw/` folder of your project.  
+1. Click **Download CAS settings** button.
+2. A `cas_settings[settings_id].json` file will be downloaded.
+3. Move your config file into the **module (app-level)** `/src/res/raw/` directory of your app.  
 
-> ❕ There can be several such settings files in one application if you use several CAS Manager IDs.
+### What do you need to know about this config file?
+- The CAS config file contains unique, but non-secret identifiers for your project. 
+- Please do not change the name of the file. Make sure the config file name is not appended with additional characters, like `(2)`.
+- The `[settings_id]` is the internal unique identifier of the resource.  
+- If you have multiple CAS manager IDs in your project, you must associate each CAS ID with a registered app in the CAS console so that each app can have its own `cas_settings[settings_id].json` file.
 
 ***
 > 🔗 **Done! What’s Next?**  
