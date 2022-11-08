@@ -18,8 +18,8 @@ All adapters for supported networks are found in the `com.cleveradssolutions` de
   implementation 'com.cleveradssolutions:adcolony:4.8.0.6'     // AdColony
   implementation 'com.cleveradssolutions:kidoz:8.9.7.2'        // Kidoz
   implementation 'com.cleveradssolutions:vungle:6.12.0.3'      // Vungle
-  implementation 'com.cleveradssolutions:applovin:11.5.3.0'    // AppLovin
-  implementation 'com.cleveradssolutions:inmobi:10.0.9.5'      // InMobi
+  implementation 'com.cleveradssolutions:applovin:11.5.5.0'    // AppLovin
+  implementation 'com.cleveradssolutions:inmobi:10.1.1.0'      // InMobi
 ```
 ## Ad networks available only for children's audience
 The following networks are also certified Google Designed for Families, and cannot monetize applications that are not included children audience.
@@ -30,8 +30,8 @@ The following networks are also certified Google Designed for Families, and cann
 ## Not certified ad SDKs of Google Designed for Families
 ```gradle
   implementation 'com.cleveradssolutions:facebook:6.12.0.0'    // Meta Audience Network
-  implementation 'com.cleveradssolutions:mytarget:5.15.5.0'    // MyTarget
-  implementation 'com.cleveradssolutions:mintegral:16.2.61.0'  // Mintegral
+  implementation 'com.cleveradssolutions:mytarget:5.16.0.0'    // MyTarget
+  implementation 'com.cleveradssolutions:mintegral:16.2.61.1'  // Mintegral
   implementation 'com.cleveradssolutions:pangle:4.8.0.5'       // Pangle
   implementation 'com.cleveradssolutions:tapjoy:12.11.0.1'     // Tapjoy
   implementation 'com.cleveradssolutions:yandex:5.3.2.0'       // Yandex Ads
