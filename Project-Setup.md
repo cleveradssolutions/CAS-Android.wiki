@@ -39,10 +39,10 @@
 
 
 :zap: Prerequisites:
-- Android Studio 3.2 or higher
-- `minSdkVersion` 19 or higher
+- Android Studio 2021 or higher
+- `minSdkVersion` 21 or higher
 - `compileSdkVersion` 31 or higher
-- Gradle 4.2 or higher
+- Gradle 7.1 or higher
 
 1. [Add Maven repositories](#add-maven-repositories)
 2. [Add Ads Solution](#add-ads-solution)
@@ -72,16 +72,16 @@ Such solutions do not require you to add each network adapter separately in depe
 Add one of the following `dependencies` of the standard Clever Ads Solution to your app-level `build.gradle` file.
 - An **Optimal Ads Solutions** contains a number of stable partner networks that are recommended for use in most applications.  
 ```gradle
-implementation 'com.cleveradssolutions:cas:2.9.9'
+implementation 'com.cleveradssolutions:cas:3.0.0'
 ```
 - A **Families Ads Solutions** designed for applications tagged at a children's audience.  
 The solution is fully compatible with apps in the [Google Families Ads Program], read more below.
 ```gradle
-implementation 'com.cleveradssolutions:cas-families:2.9.9' 
+implementation 'com.cleveradssolutions:cas-families:3.0.0' 
 ```
 - A **Base SDK** of CleverAdsSolutions only without dependencies on third party adapters. Using only the base SDK, you can add any adapters separately.
 ```gradle
-implementation 'com.cleveradssolutions:cas-sdk:2.9.9' 
+implementation 'com.cleveradssolutions:cas-sdk:3.0.0' 
 ```
 
 In the following table, you can see all the ad networks supported by Clever Ads Solutions. And a list of partners that are included in the Optimal and Families Ads solutions.  
@@ -102,14 +102,14 @@ In the following table, you can see all the ad networks supported by Clever Ads 
 | [Kidoz] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :heavy_minus_sign: | :ballot_box_with_check: | [Notes][kzNotes] |
 | [SuperAwesome] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :heavy_minus_sign: | :ballot_box_with_check: | [Notes][saNotes] |
 | [Vungle] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | [Notes][vunNotes] |
-| [AppLovin] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | [Notes][alNotes] |
 | [InMobi] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | [Notes][imNotes] |
+| [AppLovin] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :heavy_minus_sign: | [Notes][alNotes] |
 | [Meta AN] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :heavy_minus_sign: | [Notes][metaNotes] |
 | [MyTarget] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :heavy_minus_sign: | [Notes][mtNotes] |
 | [Mintegral] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :heavy_minus_sign: | [Notes][minNotes] |
 | [Pangle] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :heavy_minus_sign: | :heavy_minus_sign: |
 | [Tapjoy] | :heavy_minus_sign: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :heavy_minus_sign: | [Notes][tjNotes] |
-| [Yandex Ads] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :heavy_minus_sign: | :heavy_minus_sign: | [Notes][yaNotes] |
+| [Yandex Ads] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :heavy_minus_sign: | [Notes][yaNotes] |
 | [Chartboost] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :heavy_minus_sign: | :heavy_minus_sign: | [Notes][cbNotes] |
 | [DigitalTurbine] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :heavy_minus_sign: | :heavy_minus_sign: | [Notes][dtNotes] |
 
