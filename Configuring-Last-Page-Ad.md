@@ -12,7 +12,8 @@ manager.setLastPageAdContent(new LastPageAdContent(
     iconURL   // The direct URL of the icon or logo (Small square picture).
 ));
 ```
-> ❕`LastPageAdContent.destinationURL` is not visible in the ad and should always have a non-empty URL.
+> <img alt="Info" src="https://github.com/cleveradssolutions/.github/blob/main/badge/info.svg"><br>
+> `LastPageAdContent.destinationURL` is not visible in the ad and should always have a non-empty URL.
 
 Interstitial ad example:  
 

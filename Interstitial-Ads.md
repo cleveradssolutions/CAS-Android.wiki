@@ -15,9 +15,10 @@ Interstitial ads are full-screen ads that cover the interface of their host app.
 This guide explains how to integrate interstitial ads into an Android app.  
 
 ## Load an ad
-> ⭐ By default, the **auto-load ads mode is used** and a load method does not need to be called.
+> <img alt="Info" src="https://github.com/cleveradssolutions/.github/blob/main/badge/info.svg"><br>
+> By default, the **auto-load ads mode is used** and a load method does not need to be called.
 > Call manual load ad before each show if you use `LoadingManagerMode.Manual` only.
-  
+
 Manual load Interstitial ads.  
 ```java
 manager.loadInterstitial();
@@ -79,10 +80,12 @@ AdCallback callback = new AdCallback() {
 };
 ```
 
-> ⚠️ When an error occurs during ad impression, executed the `onShowFailed()` only.  
-`onClosed()` in this case will not be executed, since the impression is not considered successful.
+> <img alt="Warning" src="https://github.com/cleveradssolutions/.github/blob/main/badge/warning.svg"><br>
+> When an error occurs during ad impression, executed the `onShowFailed()` only.  
+> `onClosed()` in this case will not be executed, since the impression is not considered successful.
 
-> ⭐ Read more about event `onShown` with [Impression level data](Impression-Level-Data).
+> <img alt="Info" src="https://github.com/cleveradssolutions/.github/blob/main/badge/info.svg"><br>
+> Read more about event `onShown` with [Impression level data](Impression-Level-Data).
 
 ## Show the ad
 The `showInterstitial()` method requires `Activity` and `AdCallback` instances as arguments. 
@@ -106,8 +109,8 @@ If you need to wait for a period of time after the start of the app or after sho
 ```java
 CAS.getSettings().restartInterstitialInterval();
 ``` 
-
-> ⭐ We recommend define the interstitial ad impression interval once before mediation manager is initialized to be able to override the value remotely via the web interface.
+> <img alt="Info" src="https://github.com/cleveradssolutions/.github/blob/main/badge/info.svg"><br>
+> We recommend define the interstitial ad impression interval once before mediation manager is initialized to be able to override the value remotely via the web interface.
 
 ## Muted Ad sounds
 Indicates if the application’s audio is muted. Affects initial mute state for all ads.  

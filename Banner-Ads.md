@@ -92,8 +92,8 @@ adSize = AdSize.getAdaptiveBannerInScreen(context);
 // Get adaptive size with width parameter:
 adSize = AdSize.getAdaptiveBanner(context, maxWidthDPI);
 ```
-
-> ⚠ After changing the screen orientation, you should get the new adaptive ad size using the same method. And pass the size to the view. This will destroy the current ad content and load a new one.
+> <img alt="Warning" src="https://github.com/cleveradssolutions/.github/blob/main/badge/warning.svg"><br>
+> After changing the screen orientation, you should get the new adaptive ad size using the same method. And pass the size to the view. This will destroy the current ad content and load a new one.
 
 ## Ad events
 To further customize the behavior of your ad, you can hook onto a number of events in the ad's lifecycle: loading, presenting, clicking, and so on. You can listen for these events through the `AdViewListener` interface.
@@ -123,10 +123,8 @@ bannerView.setAdListener(new AdViewListener() {
     }
 });
 ```
-> ⭐ Read more about event `onAdViewPresented` with [Impression level data](Impression-Level-Data).
-
-> ❕You still have access to other events, such as `setLoadCallback(new LoadAdCallback())` and `setContentCallback(new AdCallback()`, but we encourage you migration to a more understandable interface `AdViewListener`.  
-> Future releases may deprecate these events or remove them from the SDK altogether.
+> <img alt="Info" src="https://github.com/cleveradssolutions/.github/blob/main/badge/info.svg"><br>
+>  Read more about event `onAdViewPresented` with [Impression level data](Impression-Level-Data).
 
 ## Autoload Banner Ad
 A `isAutoloadEnabled()` value that determines whether autoloading of ads in the receiver is enabled.  
@@ -143,12 +141,12 @@ You can use load regardless of the `isAutoloadEnabled()` value for interrupt ad 
 ```java
 bannerView.loadNextAd();
 ```
-> ⚠️ Calling the `loadNextAd()` method if `isAutoloadEnabled()` is active will cause the current ad to be lost and a new ad to start loading.
+> <img alt="Warning" src="https://github.com/cleveradssolutions/.github/blob/main/badge/warning.svg"><br>
+> Calling the `loadNextAd()` method if `isAutoloadEnabled()` is active will cause the current ad to be lost and a new ad to start loading.
 
 ## Banner refresh rate
 An ad unit’s automatic refresh rate determines how often a new ad request is generated for that ad unit.  
 We recommended using refresh rate 30 seconds. However, you can choose any value you want longer than 10 seconds.
-> ❕Ad requests should not be made when the device screen is turned off.  
 
 Change the banner automatic refresh rate using the following method:
 ```java
@@ -156,7 +154,10 @@ bannerView.setRefreshInterval(interval);
 // OR disable auto refresh ads
 bannerView.disableAdRefresh();
 ```
-> ⭐ The `isAutoloadEnabled()` has no effect on refreshing the banner ad.
+
+> <img alt="Info" src="https://github.com/cleveradssolutions/.github/blob/main/badge/info.svg"><br>
+> - Ad requests should not be made when the device screen is turned off.  
+> - The `isAutoloadEnabled()` has no effect on refreshing the banner ad.
 
 ## Check Ad Availability
 You can ask for the ad availability directly by calling the following function:
