@@ -1,5 +1,5 @@
 > :zap: Before you start  
-> Make sure you have correctly [Privacy Regulations](Privacy-Regulations). 
+> Make sure you have correctly [Project setup](Project-Setup). 
 
 - [Initialize MediationManager](#initialize-mediationmanager)
 - [Ads processing](#ads-processing)
@@ -98,8 +98,4 @@ CAS.getTargetingOptions().setLocation(userLocation)
 > - Follow the instructions below to Test the integration:
 >   - [Enabling test ads](Enabling-test-ads)
 >   - [Verify Integration](Verify-Integration)
-> - Follow the instructions below to implement Ad Formats:
->   - [Banner Ads](Banner-Ads)
->   - [Interstitial Ads](Interstitial-Ads)
->   - [Rewarded Ads](Rewarded-Ads)
->   - [App Open Ads](App-Open-Ads)
+> - Learn about [Privacy Regulations](Privacy-Regulations)

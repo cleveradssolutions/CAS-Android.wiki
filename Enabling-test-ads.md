@@ -47,8 +47,4 @@ CAS.getSettings().getTestDeviceIDs().add("12345678901234567890123456789012")
 >
 > - Follow the instructions below to Test the integration:
 >   - [Verify Integration](Verify-Integration)
-> - Follow the instructions below to implement Ad Formats:
->   - [Banner Ads](Banner-Ads)
->   - [Interstitial Ads](Interstitial-Ads)
->   - [Rewarded Ads](Rewarded-Ads)
->   - [App Open Ads](App-Open-Ads)
+> - Learn about [Privacy Regulations](Privacy-Regulations)
