@@ -64,7 +64,7 @@ builder.withConsentFlow(
 CAS consent flow is enabled by default. You can disable the consent flow by building CAS Manager `withConsentFlow()`:
 ```kotlin
 builder.withConsentFlow(
-    ConsentFlow(isEnabled: false)
+    ConsentFlow(isEnabled = false)
 )
 ```
 

@@ -11,7 +11,7 @@
 - [App-ads.txt](https://github.com/cleveradssolutions/App-ads.txt#cleveradssolutions-app-adstxt)
 
 ## Implementation
-- [Initialize CAS](Initialize-CAS)
+- [Initialize Ad Manager](Initialize-CAS)
 - [Privacy Regulations](Privacy-Regulations)  
 - [User Consent Flow](User-Consent-Flow)
 - Ad Units
