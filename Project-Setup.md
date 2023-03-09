@@ -72,16 +72,16 @@ Such solutions do not require you to add each network adapter separately in depe
 Add one of the following `dependencies` of the standard Clever Ads Solution to your app-level `build.gradle` file.
 - An **Optimal Ads Solutions** contains a number of stable partner networks that are recommended for use in most applications.  
 ```gradle
-implementation 'com.cleveradssolutions:cas:3.0.1'
+implementation 'com.cleveradssolutions:cas:3.0.2'
 ```
 - A **Families Ads Solutions** designed for applications tagged at a children's audience.  
 The solution is fully compatible with apps in the [Google Families Ads Program], read more below.
 ```gradle
-implementation 'com.cleveradssolutions:cas-families:3.0.1' 
+implementation 'com.cleveradssolutions:cas-families:3.0.2' 
 ```
 - A **Base SDK** of CleverAdsSolutions only without dependencies on third party adapters. Using only the base SDK, you can add any adapters separately.
 ```gradle
-implementation 'com.cleveradssolutions:cas-sdk:3.0.1' 
+implementation 'com.cleveradssolutions:cas-sdk:3.0.2' 
 ```
 
 In the following table, you can see all the ad networks supported by Clever Ads Solutions. And a list of partners that are included in the Optimal and Families Ads solutions.  
