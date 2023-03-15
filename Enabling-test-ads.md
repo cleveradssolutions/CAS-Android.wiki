@@ -15,7 +15,7 @@ This guide explains how to enable test ads in your ads integration. It's importa
 The quickest way to enable testing is to use test ad mode. The test ad mode are not associated with your CAS account, so there's no risk of your account generating invalid traffic when using these test ad mode.
 
 The easiest way to load test ads is to use:
-```java
+```kotlin
 CAS.buildManager().withTestAdMode(true).Initialize()
 ```
 
@@ -33,8 +33,8 @@ To get test ads on this device, set "12345678901234567890123456789012"
 ```
 3. Copy your alphanumeric test device ID to your clipboard.
 4. Modify your code to set the test device ID through add `TestDeviceIDs` before CAS manager initialize.
-```java
-CAS.getSettings().getTestDeviceIDs().add("12345678901234567890123456789012")
+```kotlin
+CAS.settings.testDeviceIDs = setOf("12345678901234567890123456789012")
 ```
 > <img alt="Info" src="https://github.com/cleveradssolutions/.github/blob/main/badge/info.svg"><br>
 > Be sure to remove the code that sets these test devices before you release your app.
