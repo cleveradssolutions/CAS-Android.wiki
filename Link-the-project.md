@@ -14,7 +14,7 @@ If you just want to experiment or test the SDK, you can skip link your project.
 3. Click the plus(**+**) button and follow the instructions on the form. It may take up to 30 minutes to register the app in the CAS system.
 4. After the registration completed, click the **Action** button in the row of your application
 
-![image](https://user-images.githubusercontent.com/22005013/151503585-130afafa-b02c-47d4-ae72-ee9bce7855ce.png)  
+![dashboardcasapps](https://user-images.githubusercontent.com/22005013/225905839-6b494a90-a400-49d9-a070-ae930e4ff225.jpg)  
 
 ## Add CAS settings resources
 CAS uses a mediation configuration caching system to handle unexpected situations. 
