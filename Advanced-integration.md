@@ -14,26 +14,26 @@ Feel free not to use ready-made (`cas` or `cas-families`) solutions, and choose 
 All adapters for supported networks are found in the `com.cleveradssolutions` dependency group, and do not require additional SDK dependencies to be added.
 ## Certified ad SDKs of Google Designed for Families
 ```gradle
-  implementation 'com.cleveradssolutions:google:21.5.0.0'      // Google Ads | Admob
-  implementation 'com.cleveradssolutions:unity:4.6.0.0'        // Unity Ads
-  implementation 'com.cleveradssolutions:ironsource:7.2.7.1'   // IronSource
-  implementation 'com.cleveradssolutions:adcolony:4.8.0.8'     // AdColony
+  implementation 'com.cleveradssolutions:google:21.5.0.3'      // Google Ads | Admob
+  implementation 'com.cleveradssolutions:unity:4.6.1.0'        // Unity Ads
+  implementation 'com.cleveradssolutions:ironsource:7.3.0.0'   // IronSource
+  implementation 'com.cleveradssolutions:adcolony:4.8.0.9'     // AdColony
   implementation 'com.cleveradssolutions:kidoz:8.9.7.4'        // Kidoz
   implementation 'com.cleveradssolutions:superawesome:8.5.4.0' // SuperAwesome
-  implementation 'com.cleveradssolutions:vungle:6.12.1.1'      // Vungle
-  implementation 'com.cleveradssolutions:applovin:11.8.1.0'    // AppLovin
-  implementation 'com.cleveradssolutions:inmobi:10.1.2.4'      // InMobi
-  implementation 'com.cleveradssolutions:chartboost:9.2.0.0'   // Chartboost
+  implementation 'com.cleveradssolutions:vungle:6.12.1.3'      // Vungle
+  implementation 'com.cleveradssolutions:applovin:11.8.2.0'    // AppLovin
+  implementation 'com.cleveradssolutions:inmobi:10.1.2.5'      // InMobi
+  implementation 'com.cleveradssolutions:chartboost:9.2.1.0'   // Chartboost
 ```
 
 ## Not certified ad SDKs of Google Designed for Families
 ```gradle
-  implementation 'com.cleveradssolutions:facebook:6.12.0.3'    // Meta Audience Network
-  implementation 'com.cleveradssolutions:mytarget:5.16.4.0'    // MyTarget
-  implementation 'com.cleveradssolutions:mintegral:16.3.91.0'  // Mintegral
-  implementation 'com.cleveradssolutions:pangle:5.0.0.9'       // Pangle
-  implementation 'com.cleveradssolutions:tapjoy:12.11.1.1'     // Tapjoy
-  implementation 'com.cleveradssolutions:yandex:25.6.0.0'      // Yandex Ads
+  implementation 'com.cleveradssolutions:facebook:6.13.7.0'    // Meta Audience Network
+  implementation 'com.cleveradssolutions:mytarget:5.16.4.1'    // MyTarget
+  implementation 'com.cleveradssolutions:mintegral:16.4.11.0'  // Mintegral
+  implementation 'com.cleveradssolutions:pangle:5.0.0.10'      // Pangle
+  implementation 'com.cleveradssolutions:tapjoy:12.11.1.2'     // Tapjoy
+  implementation 'com.cleveradssolutions:yandex:25.6.0.1'      // Yandex Ads
   implementation 'com.cleveradssolutions:fyber:8.2.2.0'        // Fyber (DT Exchange)
 ```
 
