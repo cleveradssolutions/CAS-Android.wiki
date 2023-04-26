@@ -1,5 +1,5 @@
 > :zap: Before you start  
-> Make sure you have correctly [setup project settings](Project-Setup).
+> Make sure you have correctly [setup project settings](Home).
 ***
 
 To link your project with the mediation settings, you need to have a registered account and an application in the CAS system.

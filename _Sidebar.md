@@ -1,5 +1,5 @@
 ## Integration
-- [Project Setup](Project-Setup) 
+- [Project Setup](Home) 
 - [Link the project](Link-the-project)
 - [Google Play’s Families Policy](Google-Plays-Families-Policy)
 - Additional mediation steps

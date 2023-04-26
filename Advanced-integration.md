@@ -1,5 +1,5 @@
 > :zap: Before you start  
-> Make sure you have correctly [setup the project](Project-Setup).
+> Make sure you have correctly [setup the project](Home).
 ***
 
 Advanced integration makes it possible to choose any variations of mediation networks.  
