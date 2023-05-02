@@ -22,7 +22,7 @@ All adapters for supported networks are found in the `com.cleveradssolutions` de
   implementation 'com.cleveradssolutions:superawesome:9.0.0.0' // SuperAwesome
   implementation 'com.cleveradssolutions:vungle:6.12.1.3'      // Vungle
   implementation 'com.cleveradssolutions:applovin:11.9.0.0'    // AppLovin
-  implementation 'com.cleveradssolutions:inmobi:10.1.3.0'      // InMobi
+  implementation 'com.cleveradssolutions:inmobi:10.1.3.1'      // InMobi
   implementation 'com.cleveradssolutions:chartboost:9.2.1.0'   // Chartboost
 ```
 
