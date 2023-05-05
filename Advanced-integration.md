@@ -32,9 +32,9 @@ All adapters for supported networks are found in the `com.cleveradssolutions` de
   implementation 'com.cleveradssolutions:mytarget:5.16.4.1'    // MyTarget
   implementation 'com.cleveradssolutions:mintegral:16.4.31.0'  // Mintegral
   implementation 'com.cleveradssolutions:pangle:5.1.0.8'       // Pangle
-  implementation 'com.cleveradssolutions:tapjoy:13.0.1.0'     // Tapjoy
+  implementation 'com.cleveradssolutions:tapjoy:13.0.1.0'      // Tapjoy
   implementation 'com.cleveradssolutions:yandex:25.7.0.0'      // Yandex Ads
-  implementation 'com.cleveradssolutions:fyber:8.2.3.0'        // Fyber (DT Exchange)
+  implementation 'com.cleveradssolutions:fyber:8.2.3.1'        // DT Exchange
 ```
 
 ***
