@@ -19,7 +19,7 @@ All adapters for supported networks are found in the `com.cleveradssolutions` de
   implementation 'com.cleveradssolutions:ironsource:7.3.0.1'   // IronSource
   implementation 'com.cleveradssolutions:adcolony:4.8.0.10'    // AdColony
   implementation 'com.cleveradssolutions:kidoz:8.9.7.4'        // Kidoz
-  implementation 'com.cleveradssolutions:superawesome:9.0.2.0' // SuperAwesome
+  implementation 'com.cleveradssolutions:superawesome:9.1.0.1' // SuperAwesome
   implementation 'com.cleveradssolutions:vungle:6.12.1.3'      // Vungle
   implementation 'com.cleveradssolutions:inmobi:10.1.4.0'      // InMobi
   implementation 'com.cleveradssolutions:chartboost:9.3.0.0'   // Chartboost
@@ -30,8 +30,8 @@ All adapters for supported networks are found in the `com.cleveradssolutions` de
   implementation 'com.cleveradssolutions:facebook:6.14.0.1'    // Meta Audience Network
   implementation 'com.cleveradssolutions:applovin:11.10.1.0'   // AppLovin
   implementation 'com.cleveradssolutions:mytarget:5.16.5.0'    // MyTarget
-  implementation 'com.cleveradssolutions:mintegral:16.4.41.2'  // Mintegral
-  implementation 'com.cleveradssolutions:pangle:5.1.1.0'       // Pangle
+  implementation 'com.cleveradssolutions:mintegral:16.4.61.1'  // Mintegral
+  implementation 'com.cleveradssolutions:pangle:5.2.0.8'       // Pangle
   implementation 'com.cleveradssolutions:tapjoy:13.0.1.0'      // Tapjoy
   implementation 'com.cleveradssolutions:yandex:25.8.0.0'      // Yandex Ads
   implementation 'com.cleveradssolutions:fyber:8.2.3.2'        // DT Exchange
