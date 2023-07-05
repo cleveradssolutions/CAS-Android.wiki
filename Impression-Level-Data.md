@@ -17,9 +17,16 @@ CleverAdsSolutions enables you to access detailed information for each impressio
 Each ad format has a callback to receive an `AdImpression` about the current impression.  
 The code below demonstrates how to handle impression events for Interstitial ad and Banner ad:
 ```java
-manager.showInterstitial(this, new AdCallback() {  
+manager.showInterstitial(this, new AdPaidCallback() {  
     @Override  
-    public void onShown(@NonNull AdStatusHandler impression) {  
+    public void onAdRevenuePaid(@NonNull AdStatusHandler impression) {  
+        // Get ad details using impression parameter
+    }  
+});
+
+manager.showRewarded(this, new AdPaidCallback() {  
+    @Override  
+    public void onAdRevenuePaid(@NonNull AdStatusHandler impression) {  
         // Get ad details using impression parameter
     }  
 });
