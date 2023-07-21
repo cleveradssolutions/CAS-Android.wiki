@@ -85,12 +85,10 @@ To pick the best ad size, adaptive banners use fixed aspect ratios instead of fi
 
 Use the appropriate static methods on the ad size class, such as `AdSize.getAdaptiveBanner(context, maxWidthDPI)` to get an adaptive `AdSize` object.
 ```java
-// Get adaptive size in container view group:
-adSize = AdSize.getAdaptiveBanner(viewGroup);
-// Get adaptive size in full screen width:
-adSize = AdSize.getAdaptiveBannerInScreen(context);
 // Get adaptive size with width parameter:
 adSize = AdSize.getAdaptiveBanner(context, maxWidthDPI);
+// Get adaptive size in full screen width:
+adSize = AdSize.getAdaptiveBannerInScreen(context);
 ```
 > <img alt="Warning" src="https://github.com/cleveradssolutions/.github/blob/main/badge/warning.svg"><br>
 > After changing the screen orientation, you should get the new adaptive ad size using the same method. And pass the size to the view. This will destroy the current ad content and load a new one.
