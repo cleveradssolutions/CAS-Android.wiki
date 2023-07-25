@@ -36,7 +36,9 @@ class MainApplication extends Application{
        // Set your CAS ID
        .withCasId(BuildConfig.APPLICATION_ID)
        .withCompletionListener(config -> {
-          boolean successful = config.getError() == null;
+          String initErrorOrNull = config.getError();
+          String userCountryISO2OrNull = config.getCountryCode();
+          boolean protectionApplied = config.isConsentRequired();
           MediationManager manager = config.getManager();
        })
        // List Ad formats used in app

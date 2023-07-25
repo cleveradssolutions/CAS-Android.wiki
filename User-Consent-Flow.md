@@ -5,6 +5,7 @@
   - [Privacy policy URL](#privacy-policy-url)
   - [Overview flow](#overview-flow)
   - [Disable flow](#disable-flow)
+- [Manual consent flow](#manual-consent-flow)
 - [Custom Consent Logic](#custom-consent-logic)
   - [Consent in GDPR and Other regions](#consent-in-gdpr-and-other-regions)
   - [Multi-State Consumer privacy laws](#multi-state-consumer-privacy-laws)
@@ -58,6 +59,7 @@ builder.withConsentFlow(
 #### Users will not see the Consent dialog if at least one of following is true
 - Users located in regions that are not covered by information protection
 - Users who are subject to COPPA restrictions.
+- Users who have seen the Google User Messaging Platform form.
 - Users for whom consent is defined in the `CAS.settings.setUserConsent()`
 
 ### Disable flow
@@ -67,6 +69,23 @@ builder.withConsentFlow(
     ConsentFlow(isEnabled = false)
 )
 ```
+
+## Manual consent flow
+You can use the `show()` method on the `ConsentFlow` instance to present the dialog.
+```java
+new ConsentFlow()
+    .withDismissListener(new ConsentFlow.OnDismissListener() {
+        @Override
+        public void onConsentFlowDismissed(int status) {
+            if (CAS.settings.userConsent == ConsentStatus.ACCEPTED){
+                // any actions here
+            }
+        }
+    })
+    .withUIContext(activity)
+    .show();
+```
+If you need to perform any actions after the user has made a choice the dialog, place that logic in the `OnDismissListener`.  
 
 ## Meta Audience Network Data Processing Options for Users in California
 The CAS does not support your handling of CCPA opt-out values for Meta Audience Network, you must work directly with the network to  purposes of your obligations for CCPA compliance.  
