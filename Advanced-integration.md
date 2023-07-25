@@ -30,7 +30,7 @@ All adapters for supported networks are found in the `com.cleveradssolutions` de
 ```gradle
   implementation 'com.cleveradssolutions:facebook:6.14.0.2'    // Meta Audience Network
   implementation 'com.cleveradssolutions:mintegral:16.4.61.1'  // Mintegral
-  implementation 'com.cleveradssolutions:applovin:11.10.1.3'   // AppLovin
+  implementation 'com.cleveradssolutions:applovin:11.11.0.0'   // AppLovin
   implementation 'com.cleveradssolutions:mytarget:5.17.0.0'    // MyTarget
   implementation 'com.cleveradssolutions:yandex:25.10.0.0'     // Yandex Ads
   implementation 'com.cleveradssolutions:pangle:5.3.0.4'       // Pangle
