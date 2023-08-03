@@ -14,7 +14,7 @@ Feel free not to use ready-made (`cas` or `cas-families`) solutions, and choose 
 All adapters for supported networks are found in the `com.cleveradssolutions` dependency group, and do not require additional SDK dependencies to be added.
 ## Certified ad SDKs of Google Designed for Families
 ```gradle
-  implementation 'com.cleveradssolutions:google:22.2.0.0'      // Google Ads | Admob
+  implementation 'com.cleveradssolutions:google:22.2.0.1'      // Google Ads | Admob
   implementation 'com.cleveradssolutions:unity:4.8.0.0'        // Unity Ads
   implementation 'com.cleveradssolutions:ironsource:7.3.1.1'   // IronSource
   implementation 'com.cleveradssolutions:adcolony:4.8.0.12'    // AdColony
@@ -28,9 +28,9 @@ All adapters for supported networks are found in the `com.cleveradssolutions` de
 
 ## Not certified ad SDKs of Google Designed for Families
 ```gradle
-  implementation 'com.cleveradssolutions:facebook:6.14.0.2'    // Meta Audience Network
+  implementation 'com.cleveradssolutions:facebook:6.15.0.0'    // Meta Audience Network
   implementation 'com.cleveradssolutions:mintegral:16.4.61.1'  // Mintegral
-  implementation 'com.cleveradssolutions:applovin:11.11.0.0'   // AppLovin
+  implementation 'com.cleveradssolutions:applovin:11.11.1.0'   // AppLovin
   implementation 'com.cleveradssolutions:mytarget:5.17.0.0'    // MyTarget
   implementation 'com.cleveradssolutions:yandex:25.10.0.0'     // Yandex Ads
   implementation 'com.cleveradssolutions:pangle:5.3.0.4'       // Pangle
