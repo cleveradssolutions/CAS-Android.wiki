@@ -14,27 +14,37 @@ Feel free not to use ready-made (`cas` or `cas-families`) solutions, and choose 
 All adapters for supported networks are found in the `com.cleveradssolutions` dependency group, and do not require additional SDK dependencies to be added.
 ## Certified ad SDKs of Google Designed for Families
 ```gradle
-  implementation 'com.cleveradssolutions:google:22.3.0.0'      // Google Ads | Admob
-  implementation 'com.cleveradssolutions:unity:4.8.0.0'        // Unity Ads
-  implementation 'com.cleveradssolutions:ironsource:7.5.0.0'   // IronSource
-  implementation 'com.cleveradssolutions:adcolony:4.8.0.12'    // AdColony
-  implementation 'com.cleveradssolutions:kidoz:8.9.9.0'        // Kidoz
-  implementation 'com.cleveradssolutions:superawesome:9.1.0.2' // SuperAwesome
-  implementation 'com.cleveradssolutions:vungle:6.12.1.7'      // Vungle
-  implementation 'com.cleveradssolutions:inmobi:10.1.4.4'      // InMobi
-  implementation 'com.cleveradssolutions:chartboost:9.4.1.0'   // Chartboost
-  implementation 'com.cleveradssolutions:fyber:8.2.3.4'        // DT Exchange
+  implementation 'com.cleveradssolutions:google:22.3.0.1'      // Google Ads | Admob
+  implementation 'com.cleveradssolutions:unity:4.8.0.1'        // Unity Ads
+  implementation 'com.cleveradssolutions:ironsource:7.5.1.0'   // IronSource
+  implementation 'com.cleveradssolutions:adcolony:4.8.0.13'    // AdColony
+  implementation 'com.cleveradssolutions:kidoz:8.9.9.1'        // Kidoz
+  implementation 'com.cleveradssolutions:superawesome:9.1.0.3' // SuperAwesome
+  implementation 'com.cleveradssolutions:vungle:6.12.1.8'      // Vungle
+  implementation 'com.cleveradssolutions:inmobi:10.5.8.0'      // InMobi
+  implementation 'com.cleveradssolutions:chartboost:9.4.1.1'   // Chartboost
+  implementation 'com.cleveradssolutions:fyber:8.2.4.0'        // DT Exchange
 ```
 
 ## Not certified ad SDKs of Google Designed for Families
 ```gradle
   implementation 'com.cleveradssolutions:facebook:6.16.0.0'    // Meta Audience Network
-  implementation 'com.cleveradssolutions:mintegral:16.4.91.0'  // Mintegral
-  implementation 'com.cleveradssolutions:applovin:11.11.3.0'   // AppLovin
-  implementation 'com.cleveradssolutions:mytarget:5.17.0.1'    // MyTarget
-  implementation 'com.cleveradssolutions:yandex:25.10.0.0'     // Yandex Ads
-  implementation 'com.cleveradssolutions:pangle:5.3.0.5'       // Pangle
+  implementation 'com.cleveradssolutions:mintegral:16.5.21.0'  // Mintegral
+  implementation 'com.cleveradssolutions:applovin:11.11.3.1'   // AppLovin
+  implementation 'com.cleveradssolutions:mytarget:5.17.0.2'    // MyTarget
+  implementation 'com.cleveradssolutions:yandex:26.0.1.0'      // Yandex Ads
+  implementation 'com.cleveradssolutions:pangle:5.4.1.1'       // Pangle
 ```
+
+## Closed beta ad SDKs
+```gradle
+  implementation `com.cleveradssolutions:hyprmx:6.2.0.0`       // HyprMX
+  implementation `com.cleveradssolutions:smaato:22.0.2.0`      // Smaato
+```
+
+> <img alt="Info" src="https://github.com/cleveradssolutions/.github/blob/main/badge/info.svg"><br>
+> Access to the monetization of the beta ad sources is closed.  
+> If you would like to monetize by one of these ad sources, please contact your account manager.
 
 ***
 > 🔗 **Done! What’s Next?**  
