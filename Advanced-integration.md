@@ -39,7 +39,7 @@ All adapters for supported networks are found in the `com.cleveradssolutions` de
 ## Closed beta ad SDKs
 ```gradle
   implementation `com.cleveradssolutions:hyprmx:6.2.0.0`       // HyprMX
-  implementation `com.cleveradssolutions:smaato:22.0.2.0`      // Smaato
+  implementation `com.cleveradssolutions:smaato:22.0.2.1`      // Smaato
 ```
 
 > <img alt="Warning" src="https://github.com/cleveradssolutions/.github/blob/main/badge/warning.svg"><br>
