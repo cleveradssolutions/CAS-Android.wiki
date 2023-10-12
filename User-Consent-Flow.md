@@ -12,7 +12,7 @@
 ***
 In order for CAS and our ad providers to deliver ads that are more relevant to your users, as a mobile app publisher, you need to collect explicit user consent for use of personal data in the regions covered by GDPR, CCPA, LGPD, PIPEDA.
 
-> <img alt="Info" src="https://github.com/cleveradssolutions/.github/blob/main/badge/info.svg"><br>
+> [!NOTE]  
 > Keep in mind that it’s best to contact qualified legal professionals, if you haven’t done so already, to get more information and be well-prepared for compliance.  
 > 
 > Read more about:
@@ -38,8 +38,8 @@ builder.withCompletionListener{ initConfig ->
 ```
 Don't forget to apply the configuration by calling the `builder.initialize()` function.
 
-> <img alt="Danger" src="https://github.com/cleveradssolutions/.github/blob/main/badge/danger.svg"><br>
->  You must wait until the user finishes the consent flow before you initialize third-party SDKs (such as MMPs or analytics SDKs). For this reason, initialize such SDKs from within your initialization-completion callback. If you were to initialize these third-party SDKs before the user completes the consent flow, these third-party SDKs would not be able to access relevant identifiers and you would suffer a material impact on measurement, reporting, and ad revenue.
+> [!IMPORTANT]  
+> You must wait until the user finishes the consent flow before you initialize third-party SDKs (such as MMPs or analytics SDKs). For this reason, initialize such SDKs from within your initialization-completion callback. If you were to initialize these third-party SDKs before the user completes the consent flow, these third-party SDKs would not be able to access relevant identifiers and you would suffer a material impact on measurement, reporting, and ad revenue.
 
 ### Privacy Policy URL
 One requirement of the consent dialog is to provide the user with a link to the Privacy Policy.  
@@ -50,7 +50,7 @@ builder.withConsentFlow(
         .withPrivacyPolicy("https://url_to_privacy_policy")
 )
 ```
-> <img alt="Info" src="https://github.com/cleveradssolutions/.github/blob/main/badge/info.svg"><br>
+> [!NOTE]  
 > If you don't define a link to your application's policy, the user will follow the link to [Clever Ads Solutions policy](https://cleveradssolutions.com/privacy-policy).
 
 ### Overview flow
@@ -95,7 +95,7 @@ To learn how to implement Meta Audience Network’s “Limited Data Use” flag,
 ## Custom Consent Logic
 The following instructions apply if you are using your own or a third-party party consent mechanism. 
 
-> <img alt="Warning" src="https://github.com/cleveradssolutions/.github/blob/main/badge/warning.svg"><br>
+> [!WARNING]  
 > You must set the privacy options before creating the CAS Manager to disable the automatic CAS consent flow and advertising SDKs are initialized respecting the user's consent.
 
 ### Consent in GDPR and Other regions

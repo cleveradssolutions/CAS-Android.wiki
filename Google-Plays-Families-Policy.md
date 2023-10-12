@@ -1,6 +1,6 @@
 
-> <img alt="Info" src="https://github.com/cleveradssolutions/.github/blob/main/badge/info.svg"><br>
->  If your application does not participate in Families Ads program, then you can safely skip this page.   
+> [!NOTE]  
+> If your application does not participate in Families Ads program, then you can safely skip this page.   
 >  
 > Quote from the [Google Families Ads program page](https://support.google.com/googleplay/android-developer/answer/9283445?hl=en).
 

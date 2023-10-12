@@ -68,7 +68,7 @@ String networkSDKVersion = impression.getVersionInfo();
 String casUnitId = impression.getIdentifier();
 ```
 
-> <img alt="Warning" src="https://github.com/cleveradssolutions/.github/blob/main/badge/warning.svg"><br>
+> [!WARNING]  
 > `impression.getCreativeIdentifier()` may return null.
 
 A list of all supported networks can be found in `AdNetwork` class. For example:
@@ -84,7 +84,7 @@ CAS count the number of ad impressions and the total revenue of all formats at t
 int totalImpressions = impression.getImpressionDepth();
 Double totalRevenue = impression.getLifetimeRevenue();
 ```
-> <img alt="Info" src="https://github.com/cleveradssolutions/.github/blob/main/badge/info.svg"><br>
+> [!NOTE]  
 > Progress is saved between sessions until the user clears your app's data.
 
 ## Automatic collect ad revenue

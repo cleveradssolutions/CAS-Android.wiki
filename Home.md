@@ -82,7 +82,7 @@ implementation 'com.cleveradssolutions:cas-sdk:3.3.1'
 
 In the following table, you can see all the ad networks supported by Clever Ads Solutions. And a list of partners that are included in the Optimal and Families Ads solutions.  
 
-> <img alt="Info" src="https://github.com/cleveradssolutions/.github/blob/main/badge/info.svg"><br>
+> [!NOTE]  
 > To receive release updates [![Subscribe](https://img.shields.io/github/watchers/cleveradssolutions/CAS-Android?label=Subscribe&style=social)](https://github.com/cleveradssolutions/CAS-Android/subscription)   
 
 | Network | Banner | Interstitial | Rewarded | Optimal | Families  | Notes |
@@ -105,14 +105,11 @@ In the following table, you can see all the ad networks supported by Clever Ads 
 | [Pangle] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :heavy_minus_sign: | :heavy_minus_sign: |
 | [Yandex Ads] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :heavy_minus_sign: | [Notes][yaNotes] |
 
-> <img alt="Warning" src="https://github.com/cleveradssolutions/.github/blob/main/badge/warning.svg"><br>
+> [!WARNING]  
 > Please note that some ad networks require you to do Additional integration steps: [Google AdMob](Additional-Google-AdMob-steps), [Meta AudienceNetwork](Additional-Meta-AudienceNetwork-steps), [Yandex Mobile Ads](Additional-Yandex-Mobile-Ads-steps). 
-
-> <img alt="Info" src="https://github.com/cleveradssolutions/.github/blob/main/badge/info.svg"><br>
-> Those ad networks that are not included in standard solutions can be added separately, read more about [Advanced integration].  
 
 ***
 > 🔗 **Done! What’s Next?**  
 > 
+> - Those ad networks that are not included in standard solutions can be added separately, read more about [Advanced integration].  
 > - [Link the project](Link-the-project) with CAS service
-> - Read about [Advanced integration](Advanced-integration) to add more ad networks.

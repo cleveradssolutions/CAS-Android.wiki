@@ -90,8 +90,8 @@ adSize = AdSize.getAdaptiveBanner(context, maxWidthDPI);
 // Get adaptive size in full screen width:
 adSize = AdSize.getAdaptiveBannerInScreen(context);
 ```
-> <img alt="Warning" src="https://github.com/cleveradssolutions/.github/blob/main/badge/warning.svg"><br>
-> After changing the screen orientation, you should get the new adaptive ad size using the same method. And pass the size to the view. This will destroy the current ad content and load a new one.
+> [!WARNING]  
+>  After changing the screen orientation, you should get the new adaptive ad size using the same method. And pass the size to the view. This will destroy the current ad content and load a new one.
 
 ## Ad events
 To further customize the behavior of your ad, you can hook onto a number of events in the ad's lifecycle: loading, presenting, clicking, and so on. You can listen for these events through the `AdViewListener` interface.
@@ -121,8 +121,8 @@ bannerView.setAdListener(new AdViewListener() {
     }
 });
 ```
-> <img alt="Info" src="https://github.com/cleveradssolutions/.github/blob/main/badge/info.svg"><br>
->  Read more about event `onAdViewPresented` with [Impression level data](Impression-Level-Data).
+> [!NOTE]  
+> Read more about event `onAdViewPresented` with [Impression level data](Impression-Level-Data).
 
 ## Autoload Banner Ad
 A `isAutoloadEnabled()` value that determines whether autoloading of ads in the receiver is enabled.  
@@ -139,7 +139,7 @@ You can use load regardless of the `isAutoloadEnabled()` value for interrupt ad 
 ```java
 bannerView.loadNextAd();
 ```
-> <img alt="Warning" src="https://github.com/cleveradssolutions/.github/blob/main/badge/warning.svg"><br>
+> [!WARNING]  
 > Calling the `loadNextAd()` method if `isAutoloadEnabled()` is active will cause the current ad to be lost and a new ad to start loading.
 
 ## Banner refresh rate
@@ -153,7 +153,7 @@ bannerView.setRefreshInterval(interval);
 bannerView.disableAdRefresh();
 ```
 
-> <img alt="Info" src="https://github.com/cleveradssolutions/.github/blob/main/badge/info.svg"><br>
+> [!NOTE]  
 > - Ad requests should not be made when the device screen is turned off.  
 > - The `isAutoloadEnabled()` has no effect on refreshing the banner ad.
 

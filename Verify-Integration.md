@@ -17,8 +17,8 @@ Disabled by default. Disabling Debug Mode may improve application performance.
 CAS.getSettings().setDebugMode(true);
 ```
 
-> <img alt="Info" src="https://github.com/cleveradssolutions/.github/blob/main/badge/info.svg"><br>
-> If you have discovered the problem in the work of the SDK, please provide us with a description of the problem along with the full log of your device.
+> [!NOTE]  
+>  If you have discovered the problem in the work of the SDK, please provide us with a description of the problem along with the full log of your device.
 
 ## Don’t forget to implement app-ads.txt
 For both iOS and Android integrations, we encourage our partners to adopt this file and help us combat ad fraud.  

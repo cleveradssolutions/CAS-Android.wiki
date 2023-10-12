@@ -15,7 +15,7 @@ Interstitial ads are full-screen ads that cover the interface of their host app.
 This guide explains how to integrate interstitial ads into an Android app.  
 
 ## Load an ad
-> <img alt="Info" src="https://github.com/cleveradssolutions/.github/blob/main/badge/info.svg"><br>
+> [!NOTE]  
 > By default, the **auto-load ads mode is used** and a load method does not need to be called.
 > Call manual load ad before each show if you use `LoadingManagerMode.Manual` only.
 
@@ -80,11 +80,11 @@ AdCallback callback = new AdCallback() {
 };
 ```
 
-> <img alt="Warning" src="https://github.com/cleveradssolutions/.github/blob/main/badge/warning.svg"><br>
-> When an error occurs during ad impression, executed the `onShowFailed()` only.  
+> [!WARNING]  
+>  When an error occurs during ad impression, executed the `onShowFailed()` only.  
 > `onClosed()` in this case will not be executed, since the impression is not considered successful.
 
-> <img alt="Info" src="https://github.com/cleveradssolutions/.github/blob/main/badge/info.svg"><br>
+> [!NOTE]  
 > Read more about event `onShown` with [Impression level data](Impression-Level-Data).
 
 ## Show the ad
@@ -109,7 +109,7 @@ If you need to wait for a period of time after the start of the app or after sho
 ```java
 CAS.getSettings().restartInterstitialInterval();
 ``` 
-> <img alt="Info" src="https://github.com/cleveradssolutions/.github/blob/main/badge/info.svg"><br>
+> [!NOTE]  
 > We recommend define the interstitial ad impression interval once before mediation manager is initialized to be able to override the value remotely via the web interface.
 
 ## Muted Ad sounds

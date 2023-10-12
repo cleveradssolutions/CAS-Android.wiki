@@ -4,14 +4,14 @@
 
 Advanced integration makes it possible to choose any variations of mediation networks.  
 Feel free not to use ready-made (`cas` or `cas-families`) solutions, and choose which mediated ad networks you want to integrate by copy following `dependencies` to `build.gradle` file.  
-> <img alt="Warning" src="https://github.com/cleveradssolutions/.github/blob/main/badge/warning.svg"><br>
+> [!WARNING]  
 > When you are not using a ready-made solution, you must add a CAS Base (`cas-sdk`) dependency.  
 
 ```gradle
   implementation 'com.cleveradssolutions:cas-sdk:3.3.1'
 ```
 
-> <img alt="Info" src="https://github.com/cleveradssolutions/.github/blob/main/badge/info.svg"><br>
+> [!NOTE]  
 > Adapter versions are updated frequently and you should use the latest versions.  
 > To receive release updates [![Subscribe](https://img.shields.io/github/watchers/cleveradssolutions/CAS-Android?label=Subscribe&style=social)](https://github.com/cleveradssolutions/CAS-Android/subscription) 
 
@@ -32,8 +32,8 @@ Also, these SDKs are certified for use in [Designed for Families](Google-Plays-F
   implementation 'com.cleveradssolutions:fyber:8.2.4.0'        // DT Exchange
 ```
 
-> <img alt="Info" src="https://github.com/cleveradssolutions/.github/blob/main/badge/info.svg"><br>
-> - The Google AdMob requires [Additional implementations](Additional-Google-AdMob-steps).
+> [!NOTE]  
+>  - The Google AdMob requires [Additional implementations](Additional-Google-AdMob-steps).
 
 ## Other ad SDKs 
 The ad SDKs listed below are available for monetization to everyone.
@@ -46,13 +46,13 @@ The ad SDKs listed below are available for monetization to everyone.
   implementation 'com.cleveradssolutions:yandex:26.0.1.1'      // Yandex Ads
 ```
 
-> <img alt="Info" src="https://github.com/cleveradssolutions/.github/blob/main/badge/info.svg"><br>
+> [!NOTE]  
 > - The Meta Audience Network requires [Additional implementations](Additional-Meta-AudienceNetwork-steps).
 > - The Yandex Ads requires [Additional implementations](Additional-Yandex-Mobile-Ads-steps).
 
 ## Closed beta ad SDKs
 
-> <img alt="Warning" src="https://github.com/cleveradssolutions/.github/blob/main/badge/warning.svg"><br>
+> [!WARNING]  
 > Access to the monetization of the beta ad sources is closed.  
 > If you would like to monetize by one of these ad sources, please contact your account manager.
 
@@ -62,7 +62,7 @@ The ad SDKs listed below are available for monetization to everyone.
   implementation `com.cleveradssolutions:smaato:22.0.2.1`      // Smaato
 ```
 
-> <img alt="Info" src="https://github.com/cleveradssolutions/.github/blob/main/badge/info.svg"><br>
+> [!NOTE]  
 > - The HyprMX is focused on the USA and Canada regions only. Your apps must be approved for monetization.
 > - The Smaato is support Banner ads only.
 

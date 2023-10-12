@@ -55,7 +55,8 @@ appOpenAd.loadAd(this, isLandscape, new LoadAdCallback(){
 });
 ```
 
-⚠️ Attempting to load a new ad from the `onAdFailedToLoad()` method is strongly discouraged. If you must load an ad from `onAdFailedToLoad()`, limit ad load retries to avoid continuous failed ad requests in situations such as limited network connectivity.
+> [!NOTE]  
+> Attempting to load a new ad from the `onAdFailedToLoad()` method is strongly discouraged. If you must load an ad from `onAdFailedToLoad()`, limit ad load retries to avoid continuous failed ad requests in situations such as limited network connectivity.
 
 ## Handle fullscreen callback events
 A `setContentCallback()` method passing in a `AdCallback` anonymous class to handle events such as when the ad is presented, fails to present, or when it is dismissed. If a user returns to your app after having left it by clicking on an app open ad, it makes sure they're not presented with another app open ad.
@@ -111,7 +112,7 @@ An example of a cold start is when a user opens your app for the first time. Wit
 
 The preferred way to use app open ads on cold starts is to use a loading screen to load your game or app assets, and to only show the ad from the loading screen. If your app has completed loading and has sent the user to the main content of your app, do not show the ad.  
 
-> <img alt="Info" src="https://github.com/cleveradssolutions/.github/blob/main/badge/info.svg"><br>
+> [!NOTE]  
 > In order to continue loading app assets while the app open ad is being displayed, always load assets in a background thread.
 
 ## Best practices
