@@ -18,7 +18,7 @@ Feel free not to use ready-made (`cas` or `cas-families`) solutions, and choose 
 All adapters for supported networks are found in the `com.cleveradssolutions` dependency group, and do not require additional SDK dependencies to be added.
 ## Certified ad SDKs of Google Designed for Families
 The ad SDKs listed below are available for monetization to everyone.  
-Also, these SDKs are certified for use in Designed for Families apps.
+Also, these SDKs are certified for use in [Designed for Families](Google-Plays-Families-Policy) apps.
 ```gradle
   implementation 'com.cleveradssolutions:google:22.3.0.1'      // Google Ads | Admob
   implementation 'com.cleveradssolutions:unity:4.9.0.0'        // Unity Ads
@@ -32,6 +32,9 @@ Also, these SDKs are certified for use in Designed for Families apps.
   implementation 'com.cleveradssolutions:fyber:8.2.4.0'        // DT Exchange
 ```
 
+> <img alt="Info" src="https://github.com/cleveradssolutions/.github/blob/main/badge/info.svg"><br>
+> - The Google AdMob requires [Additional implementations](Additional-Google-AdMob-steps).
+
 ## Other ad SDKs 
 The ad SDKs listed below are available for monetization to everyone.
 ```gradle
@@ -42,6 +45,10 @@ The ad SDKs listed below are available for monetization to everyone.
   implementation 'com.cleveradssolutions:mytarget:5.17.0.2'    // MyTarget
   implementation 'com.cleveradssolutions:yandex:26.0.1.1'      // Yandex Ads
 ```
+
+> <img alt="Info" src="https://github.com/cleveradssolutions/.github/blob/main/badge/info.svg"><br>
+> - The Meta Audience Network requires [Additional implementations](Additional-Meta-AudienceNetwork-steps).
+> - The Yandex Ads requires [Additional implementations](Additional-Yandex-Mobile-Ads-steps).
 
 ## Closed beta ad SDKs
 
@@ -56,19 +63,16 @@ The ad SDKs listed below are available for monetization to everyone.
 ```
 
 > <img alt="Info" src="https://github.com/cleveradssolutions/.github/blob/main/badge/info.svg"><br>
-> The HyprMX is focused on the USA and Canada regions only and your apps must be approved for monetization.
-
-> <img alt="Info" src="https://github.com/cleveradssolutions/.github/blob/main/badge/info.svg"><br>
-> The Smaato is support Banner ads only.
-
+> - The HyprMX is focused on the USA and Canada regions only. Your apps must be approved for monetization.
+> - The Smaato is support Banner ads only.
 
 ***
 > 🔗 **Done! What’s Next?**  
 >
-> - Get started implementation with [Privacy Regulations](Privacy-Regulations)
 > - Follow additional steps to integrate some ad networks if used:
   >   - [Google AdMob](Additional-Google-AdMob-steps)
   >   - [Meta AudienceNetwork](Additional-Meta-AudienceNetwork-steps)
   >   - [Yandex Mobile Ads](Additional-Yandex-Mobile-Ads-steps)
+> - Get started implementation with [Privacy Regulations](Privacy-Regulations)
 > - Don’t forget to implement [app-ads.txt](https://github.com/cleveradssolutions/App-ads.txt#cleveradssolutions-app-adstxt)
 > - Start your [Cross promotion](Cross-promotion) campaign with Clever Ads Solutions.

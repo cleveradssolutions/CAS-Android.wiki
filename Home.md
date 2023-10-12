@@ -75,7 +75,7 @@ The solution is fully compatible with apps in the [Google Families Ads Program],
 ```gradle
 implementation 'com.cleveradssolutions:cas-families:3.3.1' 
 ```
-- A **Base SDK** of CleverAdsSolutions only without dependencies on third party adapters. Using only the base SDK, you can add any adapters separately.
+- A **Base SDK** of CleverAdsSolutions only without dependencies on third party adapters. Using only the base SDK, you can add any adapters separately, read more about [Advanced integration].
 ```gradle
 implementation 'com.cleveradssolutions:cas-sdk:3.3.1' 
 ```
