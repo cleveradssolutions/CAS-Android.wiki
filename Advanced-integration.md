@@ -8,7 +8,7 @@ Feel free not to use ready-made (`cas` or `cas-families`) solutions, and choose 
 > When you are not using a ready-made solution, you must add a CAS Base (`cas-sdk`) dependency.  
 
 ```gradle
-  implementation 'com.cleveradssolutions:cas-sdk:3.3.1'
+  implementation 'com.cleveradssolutions:cas-sdk:3.3.2'
 ```
 
 > [!NOTE]  
@@ -20,16 +20,16 @@ All adapters for supported networks are found in the `com.cleveradssolutions` de
 The ad SDKs listed below are available for monetization to everyone.  
 Also, these SDKs are certified for use in [Designed for Families](Google-Plays-Families-Policy) apps.
 ```gradle
-  implementation 'com.cleveradssolutions:google:22.3.0.1'      // Google Ads | Admob
-  implementation 'com.cleveradssolutions:unity:4.9.0.0'        // Unity Ads
-  implementation 'com.cleveradssolutions:ironsource:7.5.1.1'   // IronSource
+  implementation 'com.cleveradssolutions:google:22.4.0.0'      // Google Ads | Admob
+  implementation 'com.cleveradssolutions:unity:4.9.1.0'        // Unity Ads
+  implementation 'com.cleveradssolutions:ironsource:7.5.1.2'   // IronSource
   implementation 'com.cleveradssolutions:adcolony:4.8.0.13'    // AdColony
   implementation 'com.cleveradssolutions:kidoz:8.9.9.1'        // Kidoz
   implementation 'com.cleveradssolutions:superawesome:9.1.0.3' // SuperAwesome
-  implementation 'com.cleveradssolutions:vungle:6.12.1.8'      // Vungle
+  implementation 'com.cleveradssolutions:vungle:6.12.1.9'      // Vungle
   implementation 'com.cleveradssolutions:inmobi:10.5.8.0'      // InMobi
-  implementation 'com.cleveradssolutions:chartboost:9.4.1.2'   // Chartboost
-  implementation 'com.cleveradssolutions:fyber:8.2.4.0'        // DT Exchange
+  implementation 'com.cleveradssolutions:chartboost:9.5.0.0'   // Chartboost
+  implementation 'com.cleveradssolutions:fyber:8.2.4.1'        // DT Exchange
 ```
 
 > [!NOTE]  
@@ -38,10 +38,10 @@ Also, these SDKs are certified for use in [Designed for Families](Google-Plays-F
 ## Other ad SDKs 
 The ad SDKs listed below are available for monetization to everyone.
 ```gradle
-  implementation 'com.cleveradssolutions:mintegral:16.5.21.0'  // Mintegral
+  implementation 'com.cleveradssolutions:mintegral:16.5.31.0'  // Mintegral
   implementation 'com.cleveradssolutions:applovin:11.11.3.1'   // AppLovin
   implementation 'com.cleveradssolutions:facebook:6.16.0.0'    // Meta Audience Network
-  implementation 'com.cleveradssolutions:pangle:5.5.0.4'       // Pangle
+  implementation 'com.cleveradssolutions:pangle:5.5.0.5'       // Pangle
   implementation 'com.cleveradssolutions:mytarget:5.17.0.2'    // MyTarget
   implementation 'com.cleveradssolutions:yandex:26.0.1.1'      // Yandex Ads
 ```
