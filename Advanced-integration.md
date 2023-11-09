@@ -20,35 +20,38 @@ All adapters for supported networks are found in the `com.cleveradssolutions` de
 The ad SDKs listed below are available for monetization to everyone.  
 Also, these SDKs are certified for use in [Designed for Families](Google-Plays-Families-Policy) apps.
 ```gradle
-  implementation 'com.cleveradssolutions:google:22.4.0.0'      // Google Ads | Admob
-  implementation 'com.cleveradssolutions:unity:4.9.1.0'        // Unity Ads
-  implementation 'com.cleveradssolutions:ironsource:7.5.1.2'   // IronSource
-  implementation 'com.cleveradssolutions:adcolony:4.8.0.13'    // AdColony
-  implementation 'com.cleveradssolutions:kidoz:8.9.9.1'        // Kidoz
-  implementation 'com.cleveradssolutions:superawesome:9.1.0.3' // SuperAwesome
-  implementation 'com.cleveradssolutions:vungle:6.12.1.9'      // Vungle
-  implementation 'com.cleveradssolutions:inmobi:10.5.8.0'      // InMobi
-  implementation 'com.cleveradssolutions:chartboost:9.5.0.0'   // Chartboost
-  implementation 'com.cleveradssolutions:fyber:8.2.4.1'        // DT Exchange
+  implementation 'com.cleveradssolutions:google:22.4.0.1'      // Google Ads | Admob
+  implementation 'com.cleveradssolutions:unity:4.9.2.0'        // Unity Ads
+  implementation 'com.cleveradssolutions:ironsource:7.5.2.0'   // IronSource
+  implementation 'com.cleveradssolutions:kidoz:8.9.9.2'        // Kidoz
+  implementation 'com.cleveradssolutions:superawesome:9.2.3.0' // SuperAwesome
+  implementation 'com.cleveradssolutions:vungle:7.0.0.0'       // LiftoffMonetize
+  implementation 'com.cleveradssolutions:inmobi:10.5.9.1'      // InMobi
+  implementation 'com.cleveradssolutions:chartboost:9.5.0.1'   // Chartboost
+  implementation 'com.cleveradssolutions:fyber:8.2.4.2'        // DT Exchange
+  implementation 'com.cleveradssolutions:adcolony:4.8.0.14'    // AdColony
 ```
 
 > [!NOTE]  
 >  - The Google AdMob requires [Additional implementations](Additional-Google-AdMob-steps).
+> - The AdColony will sunset and migrate to DTExchange on January 3, 2024. 
 
 ## Other ad SDKs 
 The ad SDKs listed below are available for monetization to everyone.
 ```gradle
-  implementation 'com.cleveradssolutions:mintegral:16.5.31.0'  // Mintegral
-  implementation 'com.cleveradssolutions:applovin:11.11.3.1'   // AppLovin
-  implementation 'com.cleveradssolutions:facebook:6.16.0.0'    // Meta Audience Network
-  implementation 'com.cleveradssolutions:pangle:5.5.0.5'       // Pangle
-  implementation 'com.cleveradssolutions:mytarget:5.17.0.2'    // MyTarget
-  implementation 'com.cleveradssolutions:yandex:26.0.1.1'      // Yandex Ads
+  implementation 'com.cleveradssolutions:mintegral:16.5.41.0'  // Mintegral
+  implementation 'com.cleveradssolutions:applovin:11.11.3.2'   // AppLovin
+  implementation 'com.cleveradssolutions:facebook:6.16.0.1'    // Meta Audience Network
+  implementation 'com.cleveradssolutions:pangle:5.5.0.8'       // Pangle
+  implementation 'com.cleveradssolutions:bigo:4.1.2.2'         // Bigo
+  implementation 'com.cleveradssolutions:mytarget:5.19.0.0'    // MyTarget
+  implementation 'com.cleveradssolutions:yandex:26.1.0.0'      // Yandex Ads
 ```
 
 > [!NOTE]  
 > - The Meta Audience Network requires [Additional implementations](Additional-Meta-AudienceNetwork-steps).
-> - The Yandex Ads requires [Additional implementations](Additional-Yandex-Mobile-Ads-steps).
+> - The Yandex Ads requires [Additional implementations](Additional-Yandex-Mobile-Ads-steps), also do NOT provide monetization in COPPA protected regions.
+> - The MyTarget is focused only on the CIS region.
 
 ## Closed beta ad SDKs
 
@@ -57,9 +60,8 @@ The ad SDKs listed below are available for monetization to everyone.
 > If you would like to monetize by one of these ad sources, please contact your account manager.
 
 ```gradle
-  implementation `com.cleveradssolutions:bigo:4.1.2.1`         // Bigo
-  implementation `com.cleveradssolutions:hyprmx:6.2.0.0`       // HyprMX
-  implementation `com.cleveradssolutions:smaato:22.0.2.1`      // Smaato
+  implementation 'com.cleveradssolutions:hyprmx:6.2.0.0'       // HyprMX
+  implementation 'com.cleveradssolutions:smaato:22.0.2.1'      // Smaato
 ```
 
 > [!NOTE]  

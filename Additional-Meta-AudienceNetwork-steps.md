@@ -1,4 +1,4 @@
-## Audience Network data Processing Options
+## Data Processing Options for US Users
 For information about how to implement Facebook’s Limited Data Use flag in California, visit [Facebook’s developer documentation](https://developers.facebook.com/docs/marketing-apis/data-processing-options).  
 
 If you do not want to enable Limited Data Use (LDU) mode, pass an empty string array:
