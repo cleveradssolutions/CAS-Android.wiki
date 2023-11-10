@@ -8,7 +8,7 @@ Feel free not to use ready-made (`cas` or `cas-families`) solutions, and choose 
 > When you are not using a ready-made solution, you must add a CAS Base (`cas-sdk`) dependency.  
 
 ```gradle
-  implementation 'com.cleveradssolutions:cas-sdk:3.3.2'
+  implementation 'com.cleveradssolutions:cas-sdk:3.4.1'
 ```
 
 > [!NOTE]  
