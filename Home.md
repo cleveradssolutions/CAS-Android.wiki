@@ -15,13 +15,13 @@
 [kzNotes]: https://github.com/Kidoz-SDK/KIDOZ_Android_SDK_Example-Android-Studio/blob/master/CHANGELOG.md
 [SuperAwesome]: https://www.superawesome.com
 [saNotes]: https://github.com/SuperAwesomeLTD/sa-mobile-sdk-android/blob/master/CHANGELOG.md
-[Vungle]: https://vungle.com
+[LiftoffMonetize]: https://liftoff.io
 [vunNotes]: https://github.com/Vungle/Android-SDK/blob/master/CHANGELOG.md
 [AppLovin]: https://www.applovin.com
 [alNotes]: https://github.com/AppLovin/AppLovin-MAX-SDK-Android/releases
 [InMobi]: https://www.inmobi.com
 [imNotes]: https://github.com/InMobi/sdk-sample-code-android/blob/master/sdk/ChangeLog.md
-[Meta AN]: https://www.facebook.com/business/marketing/audience-network
+[AudienceNetwork]: https://www.facebook.com/business/marketing/audience-network
 [metaNotes]: https://developers.facebook.com/docs/audience-network/changelog-android
 [MyTarget]: https://target.my.com
 [mtNotes]: https://target.my.com/help/partners/androidhistory/en
@@ -32,7 +32,7 @@
 [yaNotes]: https://github.com/yandexmobile/yandex-ads-sdk-android/blob/master/SDK/mobileads/CHANGELOG.md
 [Chartboost]: https://www.chartboost.com
 [cbNotes]: https://answers.chartboost.com/en-us/child_article/android-amazon
-[DigitalTurbine]: https://www.digitalturbine.com
+[DTExchange]: https://www.digitalturbine.com
 [dtNotes]: https://developer.digitalturbine.com/hc/en-us/articles/360010834177-Marketplace-Android-Changelog
 [Bigo]: https://www.adsbigo.com
 [bigoNotes]: https://www.bigossp.com/guide/sdk/android/version
@@ -86,26 +86,25 @@ In the following table, you can see all the ad networks supported by Clever Ads 
 > [!NOTE]  
 > To receive release updates [![Subscribe](https://img.shields.io/github/watchers/cleveradssolutions/CAS-Android?label=Subscribe&style=social)](https://github.com/cleveradssolutions/CAS-Android/subscription)   
 
-| Network | Banner | Interstitial | Rewarded | Optimal | Families  | Notes |
-|:-------:|:------:|:------------:|:--------:|:-------:|:---------:|:-----:|
-| [CAS Base] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | [Notes][casNotes] |
-| [Google Ads] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | [Notes][amNotes] |
-| [Unity Ads] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | [Notes][unNotes] |
-| [IronSource] | :heavy_minus_sign: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | [Notes][isNotes] |
-| [Kidoz] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :heavy_minus_sign: | :ballot_box_with_check: | [Notes][kzNotes] |
-| [SuperAwesome] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :heavy_minus_sign: | :ballot_box_with_check: | [Notes][saNotes] |
-| [Vungle] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | [Notes][vunNotes] |
-| [InMobi] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | [Notes][imNotes] |
-| [Chartboost] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | [Notes][cbNotes] |
-| [DigitalTurbine] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | [Notes][dtNotes] |
-| [AppLovin] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :heavy_minus_sign: | [Notes][alNotes] |
-| [Mintegral] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :heavy_minus_sign: | [Notes][minNotes] |
-| [Pangle] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :heavy_minus_sign: | :heavy_minus_sign: |
-| [Yandex Ads] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :heavy_minus_sign: | [Notes][yaNotes] |
-| [Meta AN] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :heavy_minus_sign: | :heavy_minus_sign: | [Notes][metaNotes] |
-| [MyTarget] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :heavy_minus_sign: | :heavy_minus_sign: | [Notes][mtNotes] |
-| [Bigo] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :heavy_minus_sign: | :heavy_minus_sign: | [Notes][bigoNotes] |
-| [AdColony] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :heavy_minus_sign: | :heavy_minus_sign: | [Notes][acNotes] |
+| Network | Optimal | Families | Notes |
+|:-------:|:-------:|:---------:|:-----:|
+| [Google Ads] | :ballot_box_with_check: | :ballot_box_with_check: | [Notes][amNotes] |
+| [Unity Ads] | :ballot_box_with_check: | :ballot_box_with_check: | [Notes][unNotes] |
+| [IronSource] | :ballot_box_with_check: | :ballot_box_with_check: | [Notes][isNotes] |
+| [LiftoffMonetize] | :ballot_box_with_check: | :ballot_box_with_check: | [Notes][vunNotes] |
+| [InMobi] | :ballot_box_with_check: | :ballot_box_with_check: | [Notes][imNotes] |
+| [Yandex Ads] | :ballot_box_with_check: | :heavy_minus_sign: | [Notes][yaNotes] |
+| [Mintegral] | :ballot_box_with_check: | :heavy_minus_sign: | [Notes][minNotes] |
+| [Pangle] | :ballot_box_with_check: | :heavy_minus_sign: | :heavy_minus_sign: |
+| [Chartboost] | :ballot_box_with_check: | :ballot_box_with_check: | [Notes][cbNotes] |
+| [DTExchange] | :ballot_box_with_check: | :ballot_box_with_check: | [Notes][dtNotes] |
+| [AppLovin] | :ballot_box_with_check: | :heavy_minus_sign: | [Notes][alNotes] |
+| [AudienceNetwork] | :heavy_minus_sign: | :heavy_minus_sign: | [Notes][metaNotes] |
+| [Kidoz] | :heavy_minus_sign: | :ballot_box_with_check: | [Notes][kzNotes] |
+| [SuperAwesome] | :heavy_minus_sign: | :ballot_box_with_check: | [Notes][saNotes] |
+| [MyTarget] | :heavy_minus_sign: | :heavy_minus_sign: | [Notes][mtNotes] |
+| [Bigo] | :heavy_minus_sign: | :heavy_minus_sign: | [Notes][bigoNotes] |
+| [AdColony] | :heavy_minus_sign: | :heavy_minus_sign: | [Notes][acNotes] |
 
 > [!WARNING]  
 > Please note that some ad networks require you to do Additional integration steps: [Google AdMob](Additional-Google-AdMob-steps), [Meta AudienceNetwork](Additional-Meta-AudienceNetwork-steps), [Yandex Mobile Ads](Additional-Yandex-Mobile-Ads-steps). 
