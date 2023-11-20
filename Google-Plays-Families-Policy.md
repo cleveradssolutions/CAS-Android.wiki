@@ -22,7 +22,6 @@ To do this, just add the following line to your app `AndroidManifest.xml` file i
 
 ## Publishing Status Rejected
 ### Families APIs and SDKs issue
-Issue description from Google Play:
 > We have detected that your app includes ads SDKs that have not self-certified their compliance with Families policies or SDKs that are not approved for use in child-directed services.
 
 This may be related to the inclusion of adapters for uncertified ad networks in your build. You are permitted to use only those ad network adapters that are part of the Families Ads Solution.
