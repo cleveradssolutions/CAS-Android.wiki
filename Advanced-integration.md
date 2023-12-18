@@ -59,7 +59,6 @@ The ad SDKs listed below are available for monetization to everyone.
 > If you would like to monetize by one of these ad sources, please contact your account manager.
 
 ```gradle
-  implementation("com.cleveradssolutions:bidmachine:2.4.0.0")   // BidMachine
   implementation("com.cleveradssolutions:hyprmx:6.2.0.0")       // HyprMX
   implementation("com.cleveradssolutions:smaato:22.0.2.1")      // Smaato
 ```
