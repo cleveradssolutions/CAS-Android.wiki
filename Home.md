@@ -56,7 +56,6 @@ dependencyResolutionManagement {
      maven { url = "https://aa-sdk.s3-eu-west-1.amazonaws.com/android_repo" } // SuperAwesome
      maven { url = "https://dl-maven-android.mintegral.com/repository/mbridge_android_sdk_oversea" } // Mintegral
      maven { url = "https://artifact.bytedance.com/repository/pangle" } // Pangle
-     maven { url = "https://sdk.tapjoy.com/" } // TapJoy
      maven { url = "https://cboost.jfrog.io/artifactory/chartboost-ads/" } // Chartboost
      maven { url = "https://s3.amazonaws.com/smaato-sdk-releases/" } // Smaato
      maven { url = "https://artifactory.bidmachine.io/bidmachine" } // BidMachine
