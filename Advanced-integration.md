@@ -8,7 +8,7 @@ Feel free not to use ready-made (`cas` or `cas-families`) solutions, and choose 
 > When you are not using a ready-made solution, you must add a CAS Base (`cas-sdk`) dependency.  
 
 ```gradle
-  implementation 'com.cleveradssolutions:cas-sdk:3.5.0'
+  implementation 'com.cleveradssolutions:cas-sdk:3.5.1'
 ```
 
 > [!NOTE]  
@@ -20,15 +20,15 @@ All adapters for supported networks are found in the `com.cleveradssolutions` de
 The ad SDKs listed below are available for monetization to everyone.  
 Also, these SDKs are certified for use in [Designed for Families](Google-Plays-Families-Policy) apps.
 ```gradle
-  implementation("com.cleveradssolutions:ironsource:7.6.0.0")   // IronSource
-  implementation("com.cleveradssolutions:google:22.5.0.0")      // Google Ads | Admob
+  implementation("com.cleveradssolutions:ironsource:7.6.1.0")   // IronSource
+  implementation("com.cleveradssolutions:google:22.6.0.0")      // Google Ads | Admob
   implementation("com.cleveradssolutions:unity:4.9.2.2")        // Unity Ads
-  implementation("com.cleveradssolutions:kidoz:9.0.0.1")        // Kidoz
-  implementation("com.cleveradssolutions:superawesome:9.2.3.0") // SuperAwesome
+  implementation("com.cleveradssolutions:kidoz:9.0.1.0")        // Kidoz
+  implementation("com.cleveradssolutions:superawesome:9.3.0.0") // SuperAwesome
   implementation("com.cleveradssolutions:vungle:7.1.0.0")       // LiftoffMonetize
   implementation("com.cleveradssolutions:inmobi:10.6.2.1")      // InMobi
-  implementation("com.cleveradssolutions:chartboost:9.5.0.2")   // Chartboost
-  implementation("com.cleveradssolutions:fyber:8.2.4.3")        // DT Exchange
+  implementation("com.cleveradssolutions:chartboost:9.6.0.0")   // Chartboost
+  implementation("com.cleveradssolutions:fyber:8.2.5.0")        // DT Exchange
 ```
 
 > [!NOTE]  
@@ -38,13 +38,13 @@ Also, these SDKs are certified for use in [Designed for Families](Google-Plays-F
 ## Other ad SDKs 
 The ad SDKs listed below are available for monetization to everyone.
 ```gradle
-  implementation("com.cleveradssolutions:mintegral:16.5.71.0")  // Mintegral
+  implementation("com.cleveradssolutions:mintegral:16.5.91.0")  // Mintegral
   implementation("com.cleveradssolutions:applovin:12.1.0.0")    // AppLovin
   implementation("com.cleveradssolutions:facebook:6.16.0.1")    // Meta Audience Network
-  implementation("com.cleveradssolutions:pangle:5.6.0.2")       // Pangle
-  implementation("com.cleveradssolutions:bigo:4.2.0.0")         // Bigo
-  implementation("com.cleveradssolutions:mytarget:5.19.0.1")    // MyTarget
-  implementation("com.cleveradssolutions:yandex:26.1.0.1")      // Yandex Ads
+  implementation("com.cleveradssolutions:pangle:5.6.0.4")       // Pangle
+  implementation("com.cleveradssolutions:bigo:4.3.2.0")         // Bigo
+  implementation("com.cleveradssolutions:mytarget:5.20.0.0")    // MyTarget
+  implementation("com.cleveradssolutions:yandex:26.3.0.0")      // Yandex Ads
 ```
 
 > [!NOTE]  
