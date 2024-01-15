@@ -35,3 +35,14 @@ CAS.getSettings().setLoadingMode(LoadingManagerMode.Optimal);
 <b id="actual-f-2">^2</b>: Potential increase in revenue by increasing the frequency of ad requests. At the same time, it greatly affects the performance of the application.  
 
 <b id="manual-f-3">^3</b>: Manual control loading mediation ads requires manual preparation of advertising content for display. Use ad loading methods before trying to show: `MediationManager.loadInterstitial(), MediationManager.loadRewardedVideo(), CASBannerView.loadNextAd()`.  
+
+## Trial ad-free interval
+
+Set the time interval during which users can enjoy an ad-free experience while retaining access
+to Rewarded Ads and App Open Ads formats. This interval is defined from the moment of the initial
+app installation, in seconds. Within this interval, users enjoy privileged access to the
+application's features without intrusive advertisements.
+
+```java
+CAS.getSettings().setTrialAdFreeInterval(604800); // Set 7 days (604800 seconds) trial ad-free interval
+```
