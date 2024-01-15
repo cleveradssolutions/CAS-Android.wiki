@@ -75,28 +75,10 @@ To programmatically retrieve the SDK version number at runtime, CAS provides the
 String sdkVersion = CAS.getSDKVersion();
 ```
 
-## Targeting options
-You can now easily tailor the way you serve your ads to fit a specific audience!  
-You’ll need to inform our servers of the users’ details so the SDK will know to serve ads according to the segment the user belongs to.
-
-Set user age. Limitation: 1-99 and 0 is 'unknown'
-```java
-CAS.getTargetingOptions().setAge(12)
-```
-Set user gender.
-```java
-CAS.getTargetingOptions().setGender(TargetingOptions.GENDER_MALE)
-```
-Set the user's current location. Location data is not used to CAS; however, it may be used by third party ad networks.
-```java
-CAS.getTargetingOptions().setLocation(userLocation)
-```
-> [!WARNING]  
->  Do not use Location just for advertising. Your app should have a valid use case for it as well.
-
 ***
 >  🔗 **Done! What’s Next?**  
 >
+> - Explore and configure [Targeting options](Targeting-options)
 > - Follow the instructions below to Test the integration:
 >   - [Enabling test ads](Enabling-test-ads)
 >   - [Verify Integration](Verify-Integration)
