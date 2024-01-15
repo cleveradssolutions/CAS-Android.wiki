@@ -38,19 +38,19 @@ manager.enableAppReturnAds(new AdCallback() {
     public void onClosed() {  
         // Called when ad is dismissed
     }  
-})
+});
 ```
 
 ### Disable the ad
 When you no longer want to show ads to users after they return to the app, call the following method.
 ```java
-manager.disableAppReturnAds()
+manager.disableAppReturnAds();
 ```
 
 ### Skip next return
 You can call this method when you intentionally redirect the user to another application (for example Google Play) and do not want them to see ads when they return to your application.
 ```java
-manager.skipNextAppReturnAds()
+manager.skipNextAppReturnAds();
 ```
 
 ***

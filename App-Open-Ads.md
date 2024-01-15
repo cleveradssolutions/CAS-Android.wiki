@@ -29,11 +29,11 @@ Cons:
 You can use one of the following static methods to create App Open Ads:
 - A `managerId` is a unique ID number assigned to each of your ad placements when they're created in CAS. If you haven't created an CAS account and registered an app yet, now's a great time to do so at [cleveradssolutions.com](https://cleveradssolutions.com). In a real app, it is important that you use your actual CAS manager ID.
 ```java
-appOpenAd = CASAppOpen.create(managerId)
+appOpenAd = CASAppOpen.create(managerId);
 ```
 - A `manager` is an initialized [MediationManager](Initialize-CAS) instance.
 ```java
-appOpenAd = CASAppOpen.create(manager)
+appOpenAd = CASAppOpen.create(manager);
 ```  
 
 ## Load the ad
