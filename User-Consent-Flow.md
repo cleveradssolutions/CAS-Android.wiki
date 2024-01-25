@@ -10,6 +10,13 @@
   - [Consent in GDPR and Other regions](#consent-in-gdpr-and-other-regions)
   - [Multi-State Consumer privacy laws](#multi-state-consumer-privacy-laws)
 ***
+
+> [!NOTE]  
+> If you implement a CMP that is compliant with IAB TCF v2 ([Transparency & Consent Framework](https://iabeurope.eu/tcf-2-0/)) for your user consent flow, the CAS SDK supports sending the TCF v2 consent to networks. In this case, the CAS Consent Flow will not be shown to the user.
+
+> [!WARNING]  
+> If you integrate your own CMP flow, make sure the flow completes before you initialize the CAS SDK.
+
 In order for CAS and our ad providers to deliver ads that are more relevant to your users, as a mobile app publisher, you need to collect explicit user consent for use of personal data in the regions covered by GDPR, CCPA, LGPD, PIPEDA.
 
 > [!NOTE]  
@@ -56,6 +63,9 @@ builder.withConsentFlow(
 ### Overview flow
 <img src="https://user-images.githubusercontent.com/22005013/218118535-3df0c988-93ab-435a-83e0-5f737f627a0b.jpg"  width="300" height="330">
 
+> [!NOTE]  
+>  Above are screenshots of the built-in CAS Consent Flow; Google User Messaging Platform dialog looks different. 
+
 #### Users will not see the Consent dialog if at least one of following is true
 - Users located in regions that are not covered by information protection
 - Users who are subject to COPPA restrictions.
@@ -71,7 +81,7 @@ builder.withConsentFlow(
 ```
 
 ## Manual consent flow
-You can use the `show()` method on the `ConsentFlow` instance to present the dialog.
+To display the consent dialog at any time separately from the initialization of advertising using the following method.
 ```java
 new ConsentFlow()
     .withDismissListener(new ConsentFlow.OnDismissListener() {
@@ -94,6 +104,9 @@ To learn how to implement Meta Audience Network’s “Limited Data Use” flag,
 
 ## Custom Consent Logic
 The following instructions apply if you are using your own or a third-party party consent mechanism. 
+
+> [!IMPORTANT]  
+> If you access Google demand through CAS, it’s critical that you review the [Google CMP requirements](https://support.google.com/adsense/answer/13554116) before you start the integration process.
 
 > [!WARNING]  
 > You must set the privacy options before creating the CAS Manager to disable the automatic CAS consent flow and advertising SDKs are initialized respecting the user's consent.
@@ -127,8 +140,4 @@ You do not need to set this flag for users who are outside California. If you do
 ***
 >  🔗 **Done! What’s Next?**  
 >
-> - Follow the instructions below to implement Ad Formats:
->   - [Banner Ads](Banner-Ads)
->   - [Interstitial Ads](Interstitial-Ads)
->   - [Rewarded Ads](Rewarded-Ads)
->   - [App Open Ads](App-Open-Ads)
+> - Improve ads targeting with [Targeting options](Targeting-options)
