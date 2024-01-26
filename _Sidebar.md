@@ -1,14 +1,16 @@
 ## Integration
 - [Project Setup](Home) 
 - [Link the project](Link-the-project)
-- [Google Play’s Families Policy](Google-Plays-Families-Policy)
+- [Advanced integration](Advanced-integration)
+- [Cross Promotion](Cross-promotion) 
 - Additional mediation steps
   - [Google AdMob](Additional-Google-AdMob-steps)
   - [Meta AudienceNetwork](Additional-Meta-AudienceNetwork-steps)
   - [Yandex Mobile Ads](Additional-Yandex-Mobile-Ads-steps)
-- [Advanced integration](Advanced-integration)
-- [Cross Promotion](Cross-promotion) 
-- [App-ads.txt](https://github.com/cleveradssolutions/App-ads.txt#cleveradssolutions-app-adstxt)
+- [Google Play’s Families Policy](Google-Plays-Families-Policy)
+- [Enabling test ads](Enabling-test-ads)
+- [Verify Integration](Verify-Integration)
+- [App-ads.txt](https://github.com/cleveradssolutions/App-ads.txt#cleveradssolutions-app-adstxt)🔗
 
 ## Implementation
 - [Initialize Ad Manager](Initialize-CAS)
@@ -24,7 +26,3 @@
 - [Impression Level Data](Impression-Level-Data)
 - [Global Settings](Global-Settings)
 - [Configuring Last Page Ad](Configuring-Last-Page-Ad)
-  
-## Test Your Integration
-- [Enabling test ads](Enabling-test-ads)
-- [Verify Integration](Verify-Integration)
