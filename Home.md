@@ -50,14 +50,51 @@ Add the following `repositories` block to the `settings.gradle` file so that Gra
 ```gradle
 dependencyResolutionManagement {
   repositories {
-     google()
-     mavenCentral()
-     maven { url = "https://android-sdk.is.com/" } // IronSource
-     maven { url = "https://aa-sdk.s3-eu-west-1.amazonaws.com/android_repo" } // SuperAwesome
-     maven { url = "https://dl-maven-android.mintegral.com/repository/mbridge_android_sdk_oversea" } // Mintegral
-     maven { url = "https://artifact.bytedance.com/repository/pangle" } // Pangle
-     maven { url = "https://cboost.jfrog.io/artifactory/chartboost-ads/" } // Chartboost
-     maven { url = "https://s3.amazonaws.com/smaato-sdk-releases/" } // Smaato
+    google()  
+    mavenCentral()  
+    maven {  
+        name = "IronSourceAdsRepo"  
+        url = "https://android-sdk.is.com/"  
+        content { it.includeGroup("com.ironsource.sdk") }  
+    }  
+    maven {  
+        name = "MintegralAdsRepo"  
+        url = "https://dl-maven-android.mintegral.com/repository/mbridge_android_sdk_oversea"  
+        content { it.includeGroup("com.mbridge.msdk.oversea") }  
+    }  
+    maven {  
+        name = "PangleAdsRepo"  
+        url = "https://artifact.bytedance.com/repository/pangle"  
+        content { it.includeGroup("com.pangle.global") }  
+    }  
+    maven {  
+        name = "SuperAwesomeAdsRepo"  
+        url = "https://aa-sdk.s3-eu-west-1.amazonaws.com/android_repo"  
+        content { it.includeGroup("tv.superawesome.sdk.publisher") }  
+    }  
+    maven {  
+        name = "ChartboostAdsRepo"  
+        url = "https://cboost.jfrog.io/artifactory/chartboost-ads/"  
+        content { it.includeGroup("com.chartboost") }  
+    }  
+    maven {  
+        name = "SmaatoAdsRepo"  
+        url = "https://s3.amazonaws.com/smaato-sdk-releases/"  
+        content { it.includeGroup("com.smaato.android.sdk") }  
+    }  
+    maven {  
+        name = "HyprMXAdsRepo"  
+        url = "https://hyprmx.jfrog.io/artifactory/hyprmx"  
+        content { it.includeGroup("com.hyprmx.android") }  
+    }  
+    maven {  
+        name = "MadexAdsRepo"  
+        url = "https://sdkpkg.sspnet.tech"  
+        content {  
+            it.includeGroup("sspnet.tech")  
+            it.includeGroup("sspnet.tech.adapters")  
+        }  
+    }
   }
 }
 ```
@@ -68,16 +105,16 @@ Such solutions do not require you to add each network adapter separately in depe
 Add one of the following `dependencies` of the standard Clever Ads Solution to your app-level `build.gradle` file.
 - An **Optimal Ads Solutions** contains a number of stable partner networks that are recommended for use in most applications.  
 ```gradle
-implementation("com.cleveradssolutions:cas:3.5.4")
+implementation("com.cleveradssolutions:cas:3.5.5")
 ```
 - A **Families Ads Solutions** designed for applications tagged at a children's audience.  
 The solution is fully compatible with apps in the [Google Families Ads Program], read more below.
 ```gradle
-implementation("com.cleveradssolutions:cas-families:3.5.4")
+implementation("com.cleveradssolutions:cas-families:3.5.5")
 ```
 - A **Base SDK** of CleverAdsSolutions only without dependencies on third party adapters. Using only the base SDK, you can add any adapters separately, read more about [Advanced integration].
 ```gradle
-implementation("com.cleveradssolutions:cas-sdk:3.5.4")
+implementation("com.cleveradssolutions:cas-sdk:3.5.5")
 ```
 
 In the following table, you can see all the ad networks supported by Clever Ads Solutions. And a list of partners that are included in the Optimal and Families Ads solutions.  

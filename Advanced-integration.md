@@ -8,7 +8,7 @@ Feel free not to use ready-made (`cas` or `cas-families`) solutions, and choose 
 > When you are not using a ready-made solution, you must add a CAS Base (`cas-sdk`) dependency.  
 
 ```gradle
-  implementation 'com.cleveradssolutions:cas-sdk:3.5.4'
+  implementation 'com.cleveradssolutions:cas-sdk:3.5.5'
 ```
 
 > [!NOTE]  
@@ -20,7 +20,7 @@ All adapters for supported networks are found in the `com.cleveradssolutions` de
 The ad SDKs listed below are available for monetization to everyone.  
 Also, these SDKs are certified for use in [Designed for Families](Google-Plays-Families-Policy) apps.
 ```gradle
-  implementation("com.cleveradssolutions:ironsource:7.8.0.0")   // IronSource
+  implementation("com.cleveradssolutions:ironsource:7.8.0.1")   // IronSource
   implementation("com.cleveradssolutions:google:22.6.0.1")      // Google Ads | Admob
   implementation("com.cleveradssolutions:unity:4.9.2.2")        // Unity Ads
   implementation("com.cleveradssolutions:kidoz:9.0.2.0")        // Kidoz
@@ -38,7 +38,7 @@ Also, these SDKs are certified for use in [Designed for Families](Google-Plays-F
 ## Other ad SDKs 
 The ad SDKs listed below are available for monetization to everyone.
 ```gradle
-  implementation("com.cleveradssolutions:mintegral:16.6.31.0")  // Mintegral
+  implementation("com.cleveradssolutions:mintegral:16.6.41.0")  // Mintegral
   implementation("com.cleveradssolutions:applovin:12.2.0.0")    // AppLovin
   implementation("com.cleveradssolutions:facebook:6.16.0.1")    // Meta Audience Network
   implementation("com.cleveradssolutions:pangle:5.7.0.3")       // Pangle
@@ -50,7 +50,7 @@ The ad SDKs listed below are available for monetization to everyone.
 > [!NOTE]  
 > - The Meta Audience Network requires [Additional implementations](Additional-Meta-AudienceNetwork-steps).
 > - The Yandex Ads requires [Additional implementations](Additional-Yandex-Mobile-Ads-steps), also do NOT provide monetization in COPPA protected regions.
-> - The MyTarget is focused only on the CIS region.
+> - The MyTarget is focused on the CIS region only.
 
 ## Closed beta ad SDKs
 
@@ -59,11 +59,13 @@ The ad SDKs listed below are available for monetization to everyone.
 > If you would like to monetize by one of these ad sources, please contact your account manager.
 
 ```gradle
+  implementation("com.cleveradssolutions:madex:1.1.0.0")        // Madex
   implementation("com.cleveradssolutions:hyprmx:6.2.3.0")       // HyprMX
   implementation("com.cleveradssolutions:smaato:22.0.2.1")      // Smaato
 ```
 
 > [!NOTE]  
+> - The Madex is focused on the CIS region only.
 > - The HyprMX is focused on the USA and Canada regions only. Your apps must be approved for monetization.
 > - The Smaato is support Banner ads only.
 
