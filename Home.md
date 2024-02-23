@@ -37,14 +37,11 @@
 [BidMachine]: https://bidmachine.io
 [bmNotes]: https://docs.bidmachine.io/docs/android-changelog
 
-:zap: Prerequisites:
-- `minSdkVersion` 21 or higher
-- `compileSdkVersion` 34 or higher
-- Gradle 7.1 or higher
-
-1. [Add Maven repositories](#add-maven-repositories)
-2. [Add Ads Solution](#add-ads-solution)
-***
+| Prerequisites       |      |
+| ------------------- | ---- |
+| Minimum SDK version | 21+  |
+| Compile SDK version | 33+  |
+| Gradle              | 7.1+ |
 ## Add Maven repositories
 Add the following `repositories` block to the `settings.gradle` file so that Gradle can download the artifacts of ad networks:
 ```gradle
