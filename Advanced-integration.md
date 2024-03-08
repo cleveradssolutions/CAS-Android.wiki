@@ -7,8 +7,8 @@ Feel free not to use ready-made (`cas` or `cas-families`) solutions, and choose 
 > [!WARNING]  
 > When you are not using a ready-made solution, you must add a CAS Base (`cas-sdk`) dependency.  
 
-```gradle
-  implementation 'com.cleveradssolutions:cas-sdk:3.5.6'
+```groovy
+  implementation("com.cleveradssolutions:cas-sdk:3.5.6")
 ```
 
 > [!NOTE]  
@@ -19,7 +19,7 @@ All adapters for supported networks are found in the `com.cleveradssolutions` de
 ## Certified ad SDKs of Google Designed for Families
 The ad SDKs listed below are available for monetization to everyone.  
 Also, these SDKs are certified for use in [Designed for Families](Google-Plays-Families-Policy) apps.
-```gradle
+```groovy
   implementation("com.cleveradssolutions:ironsource:7.8.1.0")   // IronSource
   implementation("com.cleveradssolutions:google:22.6.0.2")      // Google Ads | Admob
   implementation("com.cleveradssolutions:unity:4.9.3.0")        // Unity Ads
@@ -37,7 +37,7 @@ Also, these SDKs are certified for use in [Designed for Families](Google-Plays-F
 
 ## Other ad SDKs 
 The ad SDKs listed below are available for monetization to everyone.
-```gradle
+```groovy
   implementation("com.cleveradssolutions:mintegral:16.6.41.0")  // Mintegral
   implementation("com.cleveradssolutions:applovin:12.2.0.0")    // AppLovin
   implementation("com.cleveradssolutions:facebook:6.16.0.1")    // Meta Audience Network
@@ -58,14 +58,14 @@ The ad SDKs listed below are available for monetization to everyone.
 > Access to the monetization of the beta ad sources is closed.  
 > If you would like to monetize by one of these ad sources, please contact your account manager.
 
-```gradle
+```groovy
   implementation("com.cleveradssolutions:madex:1.2.0.0")        // Madex
   implementation("com.cleveradssolutions:hyprmx:6.2.3.0")       // HyprMX
   implementation("com.cleveradssolutions:smaato:22.0.2.1")      // Smaato
 ```
 
 > [!NOTE]  
-> - The Madex is focused on the CIS region only.
+> - The Madex is focused on the CIS region only. Permission to access geolocation is already enabled in the SDK. Read more about [Geolocation data collection](https://madex.gitbook.io/madex-documentation/android-sdk/installing-and-configuring-the-sdk#geolocation-data-collection)
 > - The HyprMX is focused on the USA and Canada regions only. Your apps must be approved for monetization.
 > - The Smaato is support Banner ads only.
 

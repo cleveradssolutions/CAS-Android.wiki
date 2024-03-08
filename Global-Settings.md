@@ -4,6 +4,16 @@
 
 The `AdSettings` class provides global settings for the CAS SDK.
 
+## Debug log mode
+The enabled Debug Mode will display a lot of useful information for debugging about the states of the SDK with log tag `CAS`.    
+Disabled by default. Disabling Debug Mode may improve application performance. 
+```java
+CAS.settings.setDebugMode(true);
+```
+
+> [!NOTE]  
+>  If you have discovered the problem in the work of the SDK, please provide us with a description of the problem along with the full log of your device.
+
 ## Trial ad-free interval
 
 Set the time interval during which users can enjoy an ad-free experience while retaining access
@@ -13,7 +23,7 @@ application's features without intrusive advertisements.
 
 ```java
 int secondsIn7Days = 604800;
-CAS.getSettings().setTrialAdFreeInterval(secondsIn7Days);
+CAS.settings.setTrialAdFreeInterval(secondsIn7Days);
 ```
 
 ## Waterfall Loading Mode
@@ -39,7 +49,7 @@ However, you can choose to disable auto-request when you set `Manual` loading mo
 |       Manual      | Manual<sup>[*3](#manual-f-3)</sup> |          Very low         |      Low     | Depends on the frequency |
 
 ```java
-CAS.getSettings().setLoadingMode(LoadingManagerMode.Optimal);
+CAS.settings.setLoadingMode(LoadingManagerMode.Optimal);
 ```
 
 <b id="load-f-1">^1</b>: Auto control load mediation ads starts immediately after initialization and will prepare displays automatically.  

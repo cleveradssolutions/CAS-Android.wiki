@@ -7,13 +7,11 @@
   - [Google AdMob](Additional-Google-AdMob-steps)
   - [Meta AudienceNetwork](Additional-Meta-AudienceNetwork-steps)
   - [Yandex Mobile Ads](Additional-Yandex-Mobile-Ads-steps)
-- [Google Play’s Families Policy](Google-Plays-Families-Policy)
-- [Enabling test ads](Enabling-test-ads)
-- [Verify Integration](Verify-Integration)
 - [App-ads.txt](https://github.com/cleveradssolutions/App-ads.txt#cleveradssolutions-app-adstxt)🔗
 
 ## Implementation
 - [Initialize Ad Manager](Initialize-CAS)
+- [Test ads](Enabling-test-ads)
 - [Privacy Regulations](Privacy-Regulations)  
 - [User Consent Flow](User-Consent-Flow)
 - [Targeting Options](Targeting-options)

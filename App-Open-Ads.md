@@ -130,7 +130,6 @@ App open ads help you monetize your app's loading screen, when the app first lau
 >  
 > - Test Your Integration
 >   - [Enabling test ads](Enabling-test-ads)
->   - [Verify Integration](Verify-Integration)
 > - Try another ad format:
 >   - [Banner Ads](Banner-Ads)
 >   - [Interstitial Ads](Interstitial-Ads)

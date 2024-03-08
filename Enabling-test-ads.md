@@ -5,11 +5,17 @@
 This guide explains how to enable test ads in your ads integration. It's important to enable test ads during development so that you can click on them without charging CAS advertisers.
 
 > [!IMPORTANT]  
-> We strongly suggest that you enable test ads mode when you validate the integration. If you test with live traffic, some networks might flag this as fraudulent activity. 
+> We strongly suggest that you enable test ads mode when you validate the integration.  If you click on too many ads without being in test mode, you risk your account being flagged for invalid activity.
 
-## There are two ways to get test ads:
-- [Enable test ad mode](#enable-test-ad-mode).
-- Disable test ad mode and [enable test devices](#enable-test-devices).
+There are two ways to get test ads:
+- [Enable test ad mode](#enable-test-ad-mode) for all devices.
+- [Set device ids to test ad](#enable-test-devices).
+
+Ads with Test Ads mode are safe to click. Requests, impressions, and clicks on test ads will not show up in your account's reports.  
+Test full-screen ads displays details of CAS integration and tips for solving errors. Go to the Mediation Adapters section to make sure that the advertising networks you want are integrated correctly.
+
+<img height="500" alt="image" src="https://github.com/cleveradssolutions/CAS-Unity/assets/22005013/47b5b555-92d3-4977-b802-37ac39df1d84">
+<img height="500" alt="image" src="https://github.com/cleveradssolutions/CAS-Unity/assets/22005013/16362c7c-9fe9-4217-82db-b669b99c6818">
 
 ## Enable test ad mode
 The quickest way to enable testing is to use test ad mode. The test ad mode are not associated with your CAS account, so there's no risk of your account generating invalid traffic when using these test ad mode.
@@ -45,6 +51,4 @@ CAS.settings.testDeviceIDs = setOf("12345678901234567890123456789012")
 ***
 >  🔗 **Done! What’s Next?**  
 >
-> - Follow the instructions below to Test the integration:
->   - [Verify Integration](Verify-Integration)
 > - Learn about [Privacy Regulations](Privacy-Regulations)
