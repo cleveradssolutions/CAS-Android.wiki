@@ -59,7 +59,7 @@ The ad SDKs listed below are available for monetization to everyone.
 > If you would like to monetize by one of these ad sources, please contact your account manager.
 
 ```groovy
-  implementation("com.cleveradssolutions:madex:1.2.0.0")        // Madex
+  implementation("com.cleveradssolutions:madex:1.2.2.0")        // Madex
   implementation("com.cleveradssolutions:hyprmx:6.2.3.0")       // HyprMX
   implementation("com.cleveradssolutions:smaato:22.0.2.1")      // Smaato
 ```
