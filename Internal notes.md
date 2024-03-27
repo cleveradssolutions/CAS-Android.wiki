@@ -113,17 +113,18 @@
 - Added `ConsentFlowAdObject` component.
 - Added option to disable `ConsentFlow` via `ManagerAdObject` component.  
 - Added `ConsentFlowAdObject` optional field for `ManagerAdObject` to configure `ConsentFlow` on Ads initialization.  
-- Added `ConsentFlowStatus` enum and new event for `ConsentFlow.WithCompletionListener(Action<ConsentFlowStatus>)`.  
+- Added `ConsentFlow.Status` enum and new event for `ConsentFlow.WithCompletionListener(Action<ConsentFlow.Status>)`.  
 - Added `ConsentFlow.DebugGeography` enum and `ConsentFlow.WithDebugGeography()` method to sets debug geography for testing purposes.  
 - Added `ShowIfRequired()` method for `ConsentFlow` instance to show the consent form only if it is required and the user has not responded previously.  
 - Added `Show()` method for `ConsentFlow` instance with the same functionality as the `CAS.MobileAds.ShowConsentFlow(ConsentFlow)` but easier to use.  
 - Made `CAS.MobileAds.ShowConsentFlow()` obsolete in favor of new `ShowIfRequired()` or `Show()` methods for `ConsentFlow` instance.  
+- Made `OnAdOpening` events obsolete. Use `OnAdImpression` event to collect `AdMetaData` about the ad impression or `OnAdShown` event if `AdMetaData` is not used.
 - [iOS] Added required `AdSupport` and `AppTrackingTransparency` frameworks if `UserTrackingUsageDescription` defined in settings window.
 - [Editor] Implemented `ConsentFlow` completion events to testing in editor.
 
 ## Internal changes
-- [Android] Добавлен мощный механизм отладки релейных сборок. 
-  - Активация отладочный логов. 
+- [Android] Добавлен мощный механизм отладки релизных сборок. 
+  - Активация отладочных логов. 
   - Выбор только необходимых рекламных сетей для отладки. 
   - Открытие TestSuit для CAS или IS медиаций.
 - Bidding может получить приоритет для первой загрузкой рекламы, отключив вызов Waterfall. Приоритет определяется для всех Bidding сетей, если хотя бы один AdUnit имеет lvl1 приоритет. Другой способ передачи приоритета Bidding сетям это определение форматов рекламы в новом поле конфигурации `primeBidding` (1с).
