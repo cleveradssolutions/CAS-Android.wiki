@@ -51,41 +51,41 @@
 
 ## iOS Adapters
 - `pod 'CleverAdsSolutions-SDK/GoogleAds', '3.6.0'`
-  - Certified with GoogleAds - [11.2.0](https://developers.google.com/admob/ios/rel-notes?hl=en)
+  - Certified with GoogleAds - [11.2.0](https://developers.google.com/admob/ios/rel-notes?hl=en)
 - `pod 'CleverAdsSolutions-SDK/IronSource', '3.6.0'`
-  - Certified with IronSource - [7.9.1.0](https://developers.ironsrc.com/ironsource-mobile/ios/sdk-change-log/)
-  - Improve Banner lifecycle with multiple ad sizes usage.
-  - Fixed an issue with ad content position in adaptive banner size. 
-  - (Internal) Изменение размера баннера приоритетнее и текущий размер правильно обновляется при новой загрузке. 
+  - Certified with IronSource - [7.9.1.0](https://developers.ironsrc.com/ironsource-mobile/ios/sdk-change-log/)
+  - Improve Banner lifecycle with multiple ad sizes usage.
+  - Fixed an issue with ad content position in adaptive banner size. 
+  - (Internal) Изменение размера баннера приоритетнее и текущий размер правильно обновляется при новой загрузке. 
 - `pod 'CleverAdsSolutions-SDK/AppLovin', '3.6.0'`
-  - Certified with AppLovin - [12.3.1](https://github.com/AppLovin/AppLovin-MAX-SDK-iOS/releases)
+  - Certified with AppLovin - [12.3.1](https://github.com/AppLovin/AppLovin-MAX-SDK-iOS/releases)
 - `pod 'CleverAdsSolutions-SDK/UnityAds', '3.6.0'`
-  - Certified with UnityAds - [4.10.0](https://docs.unity.com/ads/en-us/manual/Changelog)
+  - Certified with UnityAds - [4.10.0](https://docs.unity.com/ads/en-us/manual/Changelog)
 - `pod 'CleverAdsSolutions-SDK/Chartboost', '3.6.0'`
-  - Certified with Chartboost - [9.7.0](https://docs.chartboost.com/en/monetization/integrate/ios/changelog/)
+  - Certified with Chartboost - [9.7.0](https://docs.chartboost.com/en/monetization/integrate/ios/changelog/)
 - `pod 'CleverAdsSolutions-SDK/LiftoffMonetize', '3.6.0'`
-  - Certified with LiftoffMonetize - [7.3.0](https://support.vungle.com/hc/en-us/articles/15718672681883)
+  - Certified with LiftoffMonetize - [7.3.0](https://support.vungle.com/hc/en-us/articles/15718672681883)
 - `pod 'CleverAdsSolutions-SDK/AudienceNetwork', '3.6.0'`
-  - Certified with AudienceNetwork - [6.15.0](https://developers.facebook.com/docs/audience-network/setting-up/platform-setup/ios/changelog?locale=en_US)
+  - Certified with AudienceNetwork - [6.15.0](https://developers.facebook.com/docs/audience-network/setting-up/platform-setup/ios/changelog?locale=en_US)
 - `pod 'CleverAdsSolutions-SDK/InMobi', '3.6.0'`
-  - Certified with InMobi - [10.7.1](https://support.inmobi.com/monetize/sdk-documentation/ios-guidelines/changelogs)
+  - Certified with InMobi - [10.7.1](https://support.inmobi.com/monetize/sdk-documentation/ios-guidelines/changelogs)
 - `pod 'CleverAdsSolutions-SDK/Mintegral', '3.6.0'`
-  - Certified with Mintegral - [7.5.9](http://cdn-adn.rayjump.com/cdn-adn/v2/markdown_v2/index.html?file=sdk-m_sdk-ios&lang=en)
+  - Certified with Mintegral - [7.5.9](http://cdn-adn.rayjump.com/cdn-adn/v2/markdown_v2/index.html?file=sdk-m_sdk-ios&lang=en)
 - `pod 'CleverAdsSolutions-SDK/MyTarget', '3.6.0'`
-  - Certified with MyTarget - [5.21.1](https://target.my.com/help/partners/mob/ioshistory/en)
+  - Certified with MyTarget - [5.21.1](https://target.my.com/help/partners/mob/ioshistory/en)
 - `pod 'CleverAdsSolutions-SDK/YandexAds', '3.6.0'`
-  - Certified with YandexAds - [6.4.1](https://github.com/yandexmobile/yandex-ads-sdk-ios/blob/master/changelog/mobileads/CHANGELOG.md)
+  - Certified with YandexAds - [6.4.1](https://github.com/yandexmobile/yandex-ads-sdk-ios/blob/master/changelog/mobileads/CHANGELOG.md)
 - `pod 'CleverAdsSolutions-SDK/SuperAwesome', '3.6.0'`
-  - Certified with SuperAwesome - [9.3.3](https://www.kidswebservices.com/docs/awesomeads/sdks/publisher/docs/ios/releases)
+  - Certified with SuperAwesome - [9.3.3](https://www.kidswebservices.com/docs/awesomeads/sdks/publisher/docs/ios/releases)
 - `pod 'CleverAdsSolutions-SDK/Kidoz', '3.6.0'`
-  - Certified with Kidoz - [9.1.0](https://github.com/Kidoz-SDK/kidoz-mobile-sdk/tree/main/Kidoz%20Direct/iOS)
+  - Certified with Kidoz - [9.1.0](https://github.com/Kidoz-SDK/kidoz-mobile-sdk/tree/main/Kidoz%20Direct/iOS)
 - `pod 'CleverAdsSolutions-SDK/Pangle', '3.6.0'`
-  - Certified with Pangle - 5.8.0.8
+  - Certified with Pangle - 5.8.0.8
 - `pod 'CleverAdsSolutions-SDK/DTExchange', '3.6.0'`
-  - Certified with DTExchange - [8.2.7](https://developer.digitalturbine.com/hc/en-us/articles/360010922578-DT-Exchange-iOS-Changelog)
+  - Certified with DTExchange - [8.2.7](https://developer.digitalturbine.com/hc/en-us/articles/360010922578-DT-Exchange-iOS-Changelog)
 - `pod 'CleverAdsSolutions-SDK/HyprMX', '3.6.0'`
-  - Certified with HyprMX - [6.3.0.1](https://documentation.hyprmx.com/ios-hyprmx-sdk/downloads-change-log/change-log/ios-sdk-change-log)
-  - (Internal) Добавлена поддержка CAS Waterfall, без использования IS mediation.
+  - Certified with HyprMX - [6.3.0.1](https://documentation.hyprmx.com/ios-hyprmx-sdk/downloads-change-log/change-log/ios-sdk-change-log)
+  - (Internal) Добавлена поддержка CAS Waterfall, без использования IS mediation.
 
 # 3.7.0 RC1
 - Added `ConsentFlow.showIfRequired()` method to show the consent form only if it is required and the user has not responded previously.
