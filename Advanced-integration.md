@@ -8,7 +8,7 @@ Feel free not to use ready-made (`cas` or `cas-families`) solutions, and choose 
 > When you are not using a ready-made solution, you must add a CAS Base (`cas-sdk`) dependency.  
 
 ```groovy
-  implementation("com.cleveradssolutions:cas-sdk:3.5.6")
+  implementation("com.cleveradssolutions:cas-sdk:3.6.0")
 ```
 
 > [!NOTE]  
@@ -20,14 +20,14 @@ All adapters for supported networks are found in the `com.cleveradssolutions` de
 The ad SDKs listed below are available for monetization to everyone.  
 Also, these SDKs are certified for use in [Designed for Families](Google-Plays-Families-Policy) apps.
 ```groovy
-  implementation("com.cleveradssolutions:ironsource:7.8.1.0")   // IronSource
-  implementation("com.cleveradssolutions:google:22.6.0.2")      // Google Ads | Admob
-  implementation("com.cleveradssolutions:unity:4.9.3.0")        // Unity Ads
-  implementation("com.cleveradssolutions:kidoz:9.1.0.0")        // Kidoz
+  implementation("com.cleveradssolutions:ironsource:7.9.0.0")   // IronSource
+  implementation("com.cleveradssolutions:google:23.0.0.0")      // Google Ads | Admob
+  implementation("com.cleveradssolutions:unity:4.10.0.0")       // Unity Ads
+  implementation("com.cleveradssolutions:kidoz:9.1.1.0")        // Kidoz
   implementation("com.cleveradssolutions:superawesome:9.3.2.0") // SuperAwesome
-  implementation("com.cleveradssolutions:vungle:7.1.0.0")       // LiftoffMonetize
-  implementation("com.cleveradssolutions:inmobi:10.6.6.0")      // InMobi
-  implementation("com.cleveradssolutions:chartboost:9.6.1.0")   // Chartboost
+  implementation("com.cleveradssolutions:vungle:7.3.0.0")       // LiftoffMonetize
+  implementation("com.cleveradssolutions:inmobi:10.6.7.0")      // InMobi
+  implementation("com.cleveradssolutions:chartboost:9.7.0.0")   // Chartboost
   implementation("com.cleveradssolutions:fyber:8.2.6.0")        // DT Exchange
 ```
 
@@ -38,13 +38,13 @@ Also, these SDKs are certified for use in [Designed for Families](Google-Plays-F
 ## Other ad SDKs 
 The ad SDKs listed below are available for monetization to everyone.
 ```groovy
-  implementation("com.cleveradssolutions:mintegral:16.6.41.0")  // Mintegral
-  implementation("com.cleveradssolutions:applovin:12.2.0.0")    // AppLovin
-  implementation("com.cleveradssolutions:facebook:6.16.0.1")    // Meta Audience Network
-  implementation("com.cleveradssolutions:pangle:5.7.0.6")       // Pangle
-  implementation("com.cleveradssolutions:bigo:4.5.1.1")         // Bigo
-  implementation("com.cleveradssolutions:mytarget:5.20.0.1")    // MyTarget
-  implementation("com.cleveradssolutions:yandex:26.4.0.0")      // Yandex Ads
+  implementation("com.cleveradssolutions:mintegral:16.6.61.0")  // Mintegral
+  implementation("com.cleveradssolutions:applovin:12.3.1.0")    // AppLovin
+  implementation("com.cleveradssolutions:facebook:6.17.0.0")    // Meta Audience Network
+  implementation("com.cleveradssolutions:pangle:5.8.1.0")       // Pangle
+  implementation("com.cleveradssolutions:bigo:4.6.1.0")         // Bigo
+  implementation("com.cleveradssolutions:mytarget:5.20.1.0")    // MyTarget
+  implementation("com.cleveradssolutions:yandex:26.4.1.0")      // Yandex Ads
 ```
 
 > [!NOTE]  
@@ -60,7 +60,7 @@ The ad SDKs listed below are available for monetization to everyone.
 
 ```groovy
   implementation("com.cleveradssolutions:madex:1.2.2.0")        // Madex
-  implementation("com.cleveradssolutions:hyprmx:6.2.3.0")       // HyprMX
+  implementation("com.cleveradssolutions:hyprmx:6.2.3.1")       // HyprMX
   implementation("com.cleveradssolutions:smaato:22.0.2.1")      // Smaato
 ```
 
