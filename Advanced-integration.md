@@ -60,7 +60,7 @@ The ad SDKs listed below are available for monetization to everyone.
 
 ```groovy
   implementation("com.cleveradssolutions:startio:4.11.5.0")     // StartIO
-  implementation("com.cleveradssolutions:madex:1.3.3.0")        // Madex
+  implementation("com.cleveradssolutions:madex:1.3.4.0")        // Madex
   implementation("com.cleveradssolutions:hyprmx:6.2.3.1")       // HyprMX
   implementation("com.cleveradssolutions:smaato:22.0.2.1")      // Smaato
 ```
