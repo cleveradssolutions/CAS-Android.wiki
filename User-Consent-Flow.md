@@ -2,9 +2,8 @@
 > Make sure you have correctly [Privacy Regulations](Privacy-Regulations). 
 
 - [Automatic consent flow](#automatic-consent-flow)
-  - [Privacy policy URL](#privacy-policy-url)
   - [Overview flow](#overview-flow)
-  - [Disable flow](#disable-flow)
+  - [Disable auto flow](#disable-auto-flow)
 - [Manual consent flow](#manual-consent-flow)
 - [Custom Consent Logic](#custom-consent-logic)
   - [Consent in GDPR and Other regions](#consent-in-gdpr-and-other-regions)
@@ -48,23 +47,8 @@ Don't forget to apply the configuration by calling the `builder.initialize()` fu
 > [!IMPORTANT]  
 > You must wait until the user finishes the consent flow before you initialize third-party SDKs (such as MMPs or analytics SDKs). For this reason, initialize such SDKs from within your initialization-completion callback. If you were to initialize these third-party SDKs before the user completes the consent flow, these third-party SDKs would not be able to access relevant identifiers and you would suffer a material impact on measurement, reporting, and ad revenue.
 
-### Privacy Policy URL
-One requirement of the consent dialog is to provide the user with a link to the Privacy Policy.  
-To add a link to the Privacy policy, create CAS Manager `withConsentFlow()`:
-```kotlin
-builder.withConsentFlow(
-    ConsentFlow()
-        .withPrivacyPolicy("https://url_to_privacy_policy")
-)
-```
-> [!NOTE]  
-> If you don't define a link to your application's policy, the user will follow the link to [Clever Ads Solutions policy](https://cleveradssolutions.com/privacy-policy).
-
 ### Overview flow
-<img src="https://user-images.githubusercontent.com/22005013/218118535-3df0c988-93ab-435a-83e0-5f737f627a0b.jpg"  width="300" height="330">
-
-> [!NOTE]  
->  Above are screenshots of the built-in CAS Consent Flow; Google User Messaging Platform dialog looks different. 
+<img height="400" alt="image" src="https://github.com/cleveradssolutions/CAS-Unity/assets/22005013/0f9b1c62-b329-44a2-b94d-b1d4960f8891">
 
 #### Users will not see the Consent dialog if at least one of following is true
 - Users located in regions that are not covered by information protection
@@ -72,7 +56,7 @@ builder.withConsentFlow(
 - Users who have seen the Google User Messaging Platform form.
 - Users for whom consent is defined in the `CAS.settings.setUserConsent()`
 
-### Disable flow
+### Disable auto flow
 CAS consent flow is enabled by default. You can disable the consent flow by building CAS Manager `withConsentFlow()`:
 ```kotlin
 builder.withConsentFlow(
