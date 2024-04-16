@@ -1,7 +1,7 @@
 > :zap: Before you start  
 > Make sure you have correctly [Initialize CAS](Initialize-CAS). 
 
-- [Create the App Open Ad](#create-the-app-open-ad)
+- [Create an instance](#create-an-instance)
 - [Load an ad](#load-an-ad)
 - [Handle fullscreen callback events](#handle-fullscreen-callback-events)
 - [Check the ad availability](#check-the-ad-availability)
@@ -16,7 +16,6 @@ This guide is intended for publishers integrating app open ads using the CAS And
 App open ads are a special ad format intended for publishers wishing to monetize their app load screens. App open ads can be closed at any time, and are designed to be shown when your users bring your app to the foreground.  
 
 App open ads automatically show a small branding area so users know they're in your app.  
-More details are described in the [Google Mobile Ads manual](https://developers.google.com/admob/android/app-open-ads).
 
 Pros compared to Interstitial ads:
 - Much faster ad loading.
@@ -25,7 +24,7 @@ Pros compared to Interstitial ads:
 Cons:
 - Only Google Ads (Admob) is supported.
 
-## Create the App Open Ad
+## Create an instance
 You can use one of the following static methods to create App Open Ads:
 - A `managerId` is a unique ID number assigned to each of your ad placements when they're created in CAS. If you haven't created an CAS account and registered an app yet, now's a great time to do so at [cleveradssolutions.com](https://cleveradssolutions.com). In a real app, it is important that you use your actual CAS manager ID.
 ```java
@@ -36,21 +35,20 @@ appOpenAd = CASAppOpen.create(managerId);
 appOpenAd = CASAppOpen.create(manager);
 ```  
 
-## Load the ad
+## Load an ad
 To load an App Open ad, call the CASAppOpen object's loadAd() method. This method accepts parameter:
 - `Context context` The context.
-- `boolean landscape` The orientation that the ad will be presented in.
 - `LoadAdCallback callback` An object that handles events for loading an app open ad.
 ```java
-appOpenAd.loadAd(this, isLandscape, new LoadAdCallback(){
-   @Override
-   public void onAdFailedToLoad(AdError  error) {
-       // Called when an app open ad has failed to load.
-   }
-
+appOpenAd.loadAd(context, new LoadAdCallback(){
    @Override
    public void onAdLoaded() {
        // Called when an app open ad has loaded.
+   }
+   
+   @Override
+   public void onAdFailedToLoad(AdError  error) {
+       // Called when an app open ad has failed to load.
    }
 });
 ```
@@ -59,7 +57,7 @@ appOpenAd.loadAd(this, isLandscape, new LoadAdCallback(){
 > Attempting to load a new ad from the `onAdFailedToLoad()` method is strongly discouraged. If you must load an ad from `onAdFailedToLoad()`, limit ad load retries to avoid continuous failed ad requests in situations such as limited network connectivity.
 
 ## Handle fullscreen callback events
-A `setContentCallback()` method passing in a `AdCallback` anonymous class to handle events such as when the ad is presented, fails to present, or when it is dismissed. If a user returns to your app after having left it by clicking on an app open ad, it makes sure they're not presented with another app open ad.
+A `setContentCallback()` method passing in a `AdCallback` anonymous class to handle events such as when the ad is presented, fails to present, or when it is dismissed. 
 
 ```java
 appOpenAd.setContentCallback(new AdCallback() {  
@@ -90,6 +88,10 @@ appOpenAd.setContentCallback(new AdCallback() {
 });
 ```
 
+> [!NOTE]  
+> - When an error occurs during ad impression, executed the `onShowFailed` only.  In this case the `onClosed` will not be executed, since the impression is not considered successful.
+> - If a user returns to your app after having left it by clicking on an app open ad (`onClicked`), it makes sure they're not presented with another app open ad.
+
 ## Check the ad availability
 You can ask for the ad availability directly by calling the following function:
 ```java
@@ -102,7 +104,8 @@ In order to show the ad, you'll need an `Activity` context.
 appOpenAd.show(activity);
 ```
 
-⚠️ Once you’ve successfully call `show()`, you will have shown your user an App Open Ad.  
+> [!NOTE]  
+> Once you’ve successfully call `show()`, you will have shown your user an App Open Ad.  
 In the case you want to serve another App Open Ad, you must repeat `loadAd()` to request an additional ad.
 
 ## Cold starts and loading screens
@@ -119,11 +122,11 @@ The preferred way to use app open ads on cold starts is to use a loading screen 
 App open ads help you monetize your app's loading screen, when the app first launches and during app switches, but it's important to keep best practices in mind so that your users enjoy using your app. It's best to:
 - Show your first app open ad after your users have used your app a few times.
 - Show app open ads during times when your users would otherwise be waiting for your app to load.
-- If you have a loading screen under the app open ad, and your loading screen completes loading before the ad is dismissed, you may want to dismiss your loading screen in the `onClosed()` method.
+- If you have a loading screen under the app open ad, and your loading screen completes loading before the ad is dismissed, you may want to dismiss your loading screen in the `onClosed()` and `onShowFailed()` methods.
 
 ## Sample use case
-- [Kotlin sample app](https://github.com/cleveradssolutions/CAS-Android/blob/master/kotlin/app/src/main/java/com/cleversolutions/ads/android/sampleapp/SampleAppOpenAd.kt#L30)
-- [Java sample app](https://github.com/cleveradssolutions/CAS-Android/blob/master/java/app/src/main/java/com/cleversolutions/ads/android/sampleapp/SampleAppOpenAd.java#L44)
+- [Kotlin sample app](https://github.com/cleveradssolutions/CAS-Android/blob/master/kotlinSample/src/main/java/com/cleveradssolutions/sampleapp/SampleAppOpenAdActivity.kt#L34)
+- [Java sample app](https://github.com/cleveradssolutions/CAS-Android/blob/master/javaSample/src/main/java/com/cleveradssolutions/sampleapp/SampleAppOpenAdActivity.java#L44)
 
 ***
 >  🔗 **Done! What’s Next?**  
