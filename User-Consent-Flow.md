@@ -1,10 +1,11 @@
 > :zap: Before you start  
 > Make sure you have correctly [Privacy Regulations](Privacy-Regulations). 
 
+- [Overview flow](#overview-flow)
 - [Automatic consent flow](#automatic-consent-flow)
-  - [Overview flow](#overview-flow)
-  - [Disable auto flow](#disable-auto-flow)
 - [Manual consent flow](#manual-consent-flow)
+- [Privacy options button](#privacy-options-button)
+- [Debug geography](#debug-geography)
 - [Custom Consent Logic](#custom-consent-logic)
   - [Consent in GDPR and Other regions](#consent-in-gdpr-and-other-regions)
   - [Multi-State Consumer privacy laws](#multi-state-consumer-privacy-laws)
@@ -27,36 +28,26 @@ In order for CAS and our ad providers to deliver ads that are more relevant to y
 > - LGPD - [General Personal Data Protection Act](https://lgpd-brazil.info)
 > - PIPEDA - [The _Personal Information Protection and Electronic Documents Act](https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/)
 
-## Automatic consent flow
-The automatic ask for consent from the user introduced in CAS 3.0. To get consent for collecting personal data of your users, we suggest you use a built-in Consent Flow, comes with a pre-made consent form that you can easily present to your users. That means you no longer need to create your own consent window.  
-
-The user will see the consent flow when your app create CAS Manager. When the user completes the flow, the SDK calls your initialization-completion handler.
-```kotlin
-val builder = CAS.buildManager()
-builder.withCompletionListener{ initConfig ->
-    // The user completes the flow here
-    
-    // Consent status can be checked via
-    // val consent = CAS.settings.userConsent
-
-    // Initialize other 3rd-party SDKs
-} 
-```
-Don't forget to apply the configuration by calling the `builder.initialize()` function.
-
-> [!IMPORTANT]  
-> You must wait until the user finishes the consent flow before you initialize third-party SDKs (such as MMPs or analytics SDKs). For this reason, initialize such SDKs from within your initialization-completion callback. If you were to initialize these third-party SDKs before the user completes the consent flow, these third-party SDKs would not be able to access relevant identifiers and you would suffer a material impact on measurement, reporting, and ad revenue.
-
-### Overview flow
+## Overview flow
 <img height="400" alt="image" src="https://github.com/cleveradssolutions/CAS-Unity/assets/22005013/0f9b1c62-b329-44a2-b94d-b1d4960f8891">
 
 #### Users will not see the Consent dialog if at least one of following is true
 - Users located in regions that are not covered by information protection
 - Users who are subject to COPPA restrictions.
-- Users who have seen the Google User Messaging Platform form.
-- Users for whom consent is defined in the `CAS.settings.setUserConsent()`
 
-### Disable auto flow
+## Automatic consent flow
+To get consent for collecting personal data of your users, we suggest you use a built-in Consent Flow, comes with a pre-made consent form that you can easily present to your users. That means you no longer need to create your own consent window.  
+
+The user will see the consent flow when your app create CAS Manager. When the user completes the flow, the SDK calls your initialization-completion handler.
+```java
+val builder = CAS.buildManager()
+builder.withCompletionListener { initConfig ->
+    // The user completes the flow here
+    
+    // Initialize other 3rd-party SDKs
+}
+```
+
 CAS consent flow is enabled by default. You can disable the consent flow by building CAS Manager `withConsentFlow()`:
 ```kotlin
 builder.withConsentFlow(
@@ -64,22 +55,68 @@ builder.withConsentFlow(
 )
 ```
 
+Don't forget to apply the configuration by calling the `builder.build()` function.
+
+> [!IMPORTANT]  
+> You must wait until the user finishes the consent flow before you initialize third-party SDKs (such as MMPs or analytics SDKs). For this reason, initialize such SDKs from within your initialization-completion callback. If you were to initialize these third-party SDKs before the user completes the consent flow, these third-party SDKs would not be able to access relevant identifiers and you would suffer a material impact on measurement, reporting, and ad revenue.
+
 ## Manual consent flow
-To display the consent dialog at any time separately from the initialization of advertising using the following method.
-```java
-new ConsentFlow()
-    .withDismissListener(new ConsentFlow.OnDismissListener() {
-        @Override
-        public void onConsentFlowDismissed(int status) {
-            if (CAS.settings.userConsent == ConsentStatus.ACCEPTED){
-                // any actions here
+Call `showIfRequired()` on the `ConsentFlow` class. If the consent is required, the SDK loads a form and immediately presents it . 
+The `OnDismissListener` is called after the form is dismissed. If consent is not required, the `OnDismissListener` is called immediately.
+```kotlin
+ConsentFlow()
+    .withDismissListener { status ->
+        if (status == ConsentFlow.Status.OBTAINED){
+            // User consent obtained.
+        }
+    }
+    .withUIContext(activity)
+    .showIfRequired();
+```
+
+| ConsentFlow.Status | Description                                                        |
+| ------------------ | ------------------------------------------------------------------ |
+| OBTAINED           | User consent obtained. Personalized vs non-personalized undefined. |
+| NOT_REQUIRED       | User consent not required.                                         |
+| UNAVAILABLE        | User consent unavailable.                                          |
+| INTERNAL_ERROR     | There was an internal error.                                       |
+| NETWORK_ERROR      | There was an error loading data from the network.                  |
+| CONTEXT_INVALID    | There was an error with the UI context is passed in.               |
+| FLOW_STILL_SHOWING | There was an error with another form is still being displayed.     |
+
+> [!WARNING]  
+> The cache consent status on your app or a previously saved consent string, could lead to a [TCF 3.3](https://support.google.com/admanager/answer/9999955) error if consent is expired.
+## Privacy options button
+Some consent forms require the user to modify their consent at any time. Adhere to the following steps to implement a privacy options button if required.
+1. Implement a UI element, such as a button in your app's settings page, that can trigger a privacy options form.
+2. When a user interacts with your UI element, call `show()` to show the form so the user can update their privacy options at any time.
+```kotlin
+public fun showPrivacyOptionsForm()
+{
+    ConsentFlow()
+        .withDismissListener { status ->
+            if (status == ConsentFlow.Status.OBTAINED){
+                // User consent obtained.
             }
         }
-    })
-    .withUIContext(activity)
-    .show();
+        .withUIContext(activity)
+        .show();
+}
 ```
-If you need to perform any actions after the user has made a choice the dialog, place that logic in the `OnDismissListener`.  
+
+## Debug geography
+The SDK provides a way to test your app's behavior as though the device was located in the EEA or UK using the `WithDebugGeography` option. 
+```kotlin
+ConsentFlow()
+    .WithDebugGeography(ConsentFlow.DebugGeography.EEA)
+    .withForceTesting(BuildConfig.DEBUG)
+    .ShowIfRequired();
+```
+
+> [!NOTE]  
+> Note that debug geography only work if:
+> - Active test device defined in `CAS.settings.testDeviceIds`.
+> - `withForceTesting` value is true.
 
 ## Meta Audience Network Data Processing Options for Users in California
 The CAS does not support your handling of CCPA opt-out values for Meta Audience Network, you must work directly with the network to  purposes of your obligations for CCPA compliance.  
