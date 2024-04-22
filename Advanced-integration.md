@@ -8,7 +8,7 @@ Feel free not to use ready-made (`cas` or `cas-families`) solutions, and choose 
 > When you are not using a ready-made solution, you must add a CAS Base (`cas-sdk`) dependency.  
 
 ```groovy
-  implementation("com.cleveradssolutions:cas-sdk:3.6.1")
+  implementation("com.cleveradssolutions:cas-sdk:3.7.0")
 ```
 
 > [!NOTE]  
@@ -28,7 +28,7 @@ Also, these SDKs are certified for use in [Designed for Families](Google-Plays-F
   implementation("com.cleveradssolutions:vungle:7.3.1.0")       // LiftoffMonetize
   implementation("com.cleveradssolutions:inmobi:10.6.7.0")      // InMobi
   implementation("com.cleveradssolutions:chartboost:9.7.0.0")   // Chartboost
-  implementation("com.cleveradssolutions:fyber:8.2.7.0")        // DT Exchange
+  implementation("com.cleveradssolutions:fyber:8.2.7.1")        // DT Exchange
 ```
 
 > [!NOTE]  
@@ -38,12 +38,12 @@ Also, these SDKs are certified for use in [Designed for Families](Google-Plays-F
 ## Other ad SDKs 
 The ad SDKs listed below are available for monetization to everyone.
 ```groovy
-  implementation("com.cleveradssolutions:mintegral:16.6.71.0")  // Mintegral
+  implementation("com.cleveradssolutions:mintegral:16.7.21.0")  // Mintegral
   implementation("com.cleveradssolutions:applovin:12.4.2.0")    // AppLovin
   implementation("com.cleveradssolutions:facebook:6.17.0.0")    // Meta Audience Network
   implementation("com.cleveradssolutions:pangle:5.9.0.2")       // Pangle
-  implementation("com.cleveradssolutions:yandex:27.0.0.0")      // Yandex Ads
-  implementation("com.cleveradssolutions:bigo:4.6.1.0")         // Bigo
+  implementation("com.cleveradssolutions:yandex:27.0.1.0")      // Yandex Ads
+  implementation("com.cleveradssolutions:bigo:4.7.0.0")         // Bigo
   implementation("com.cleveradssolutions:mytarget:5.20.1.0")    // MyTarget
 ```
 
@@ -60,7 +60,7 @@ The ad SDKs listed below are available for monetization to everyone.
 
 ```groovy
   implementation("com.cleveradssolutions:startio:4.11.5.0")     // StartIO
-  implementation("com.cleveradssolutions:madex:1.3.4.0")        // Madex
+  implementation("com.cleveradssolutions:madex:1.3.5.0")        // Madex
   implementation("com.cleveradssolutions:hyprmx:6.2.3.1")       // HyprMX
   implementation("com.cleveradssolutions:smaato:22.0.2.1")      // Smaato
 ```
@@ -69,6 +69,16 @@ The ad SDKs listed below are available for monetization to everyone.
 > - The Madex is focused on the CIS region only. Permission to access geolocation is already enabled in the SDK. Read more about [Geolocation data collection](https://madex.gitbook.io/madex-documentation/android-sdk/installing-and-configuring-the-sdk#geolocation-data-collection)
 > - The HyprMX is focused on the USA and Canada regions only. Your apps must be approved for monetization.
 > - The Smaato is support Banner ads only.
+
+## Cross-promotion
+Cross promotion is an app marketing strategy in which app developers promote one of their titles on another one of their titles. Cross promoting is especially effective for developers with large portfolios of games as a means to move users across titles and use the opportunity to scale each of their apps. This is most commonly used by hyper-casual publishers who have relatively low retention, and use cross promotion to keep users within their app portfolio.
+
+```groovy
+  implementation("com.cleveradssolutions:cas-promo:3.7.0")
+```
+
+> [!NOTE]  
+> Contact our account manager if you are interested in cross-promotion.
 
 ***
 > 🔗 **Done! What’s Next?**  

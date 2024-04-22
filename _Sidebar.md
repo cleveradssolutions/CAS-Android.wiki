@@ -2,7 +2,6 @@
 - [Project Setup](Home) 
 - [Link the project](Link-the-project)
 - [Advanced integration](Advanced-integration)
-- [Cross Promotion](Cross-promotion) 
 - Additional mediation steps
   - [Google AdMob](Additional-Google-AdMob-steps)
   - [Meta AudienceNetwork](Additional-Meta-AudienceNetwork-steps)
@@ -23,4 +22,3 @@
   - [App Open Ad](App-Open-Ads)
 - [Impression Level Data](Impression-Level-Data)
 - [Global Settings](Global-Settings)
-- [Configuring Last Page Ad](Configuring-Last-Page-Ad)
