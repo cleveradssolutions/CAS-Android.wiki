@@ -36,11 +36,12 @@
 [BidMachine]: https://bidmachine.io
 [bmNotes]: https://docs.bidmachine.io/docs/android-changelog
 
-| Prerequisites       |      |
-| ------------------- | ---- |
-| Minimum SDK version | 21+  |
-| Compile SDK version | 33+  |
-| Gradle              | 7.1+ |
+| Prerequisites       |        |
+| ------------------- | ------ |
+| Minimum SDK version | 21+    |
+| Compile SDK version | 33+    |
+| Gradle wrapper      | 6.7.1+ |
+| Gradle plugin       | 4.2.2+ |
 ## Add Maven repositories
 Add the following `repositories` block to the `settings.gradle` file so that Gradle can download the artifacts of ad networks:
 ```groovy
