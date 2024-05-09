@@ -8,7 +8,7 @@ Feel free not to use ready-made (`cas` or `cas-families`) solutions, and choose 
 > When you are not using a ready-made solution, you must add a CAS Base (`cas-sdk`) dependency.  
 
 ```groovy
-  implementation("com.cleveradssolutions:cas-sdk:3.7.0")
+  implementation("com.cleveradssolutions:cas-sdk:3.7.2")
 ```
 
 > [!NOTE]  
@@ -22,10 +22,10 @@ Also, these SDKs are certified for use in [Designed for Families](Google-Plays-F
 ```groovy
   implementation("com.cleveradssolutions:ironsource:8.0.0.0")   // IronSource
   implementation("com.cleveradssolutions:google:23.0.0.0")      // Google Ads | Admob
-  implementation("com.cleveradssolutions:unity:4.10.0.0")       // Unity Ads
+  implementation("com.cleveradssolutions:unity:4.11.2.0")       // Unity Ads
   implementation("com.cleveradssolutions:kidoz:9.1.2.0")        // Kidoz
   implementation("com.cleveradssolutions:superawesome:9.3.2.0") // SuperAwesome
-  implementation("com.cleveradssolutions:vungle:7.3.1.0")       // LiftoffMonetize
+  implementation("com.cleveradssolutions:vungle:7.3.2.0")       // LiftoffMonetize
   implementation("com.cleveradssolutions:inmobi:10.6.7.0")      // InMobi
   implementation("com.cleveradssolutions:chartboost:9.7.0.0")   // Chartboost
   implementation("com.cleveradssolutions:fyber:8.2.7.1")        // DT Exchange
@@ -38,12 +38,12 @@ Also, these SDKs are certified for use in [Designed for Families](Google-Plays-F
 ## Other ad SDKs 
 The ad SDKs listed below are available for monetization to everyone.
 ```groovy
-  implementation("com.cleveradssolutions:mintegral:16.7.21.0")  // Mintegral
-  implementation("com.cleveradssolutions:applovin:12.4.2.0")    // AppLovin
+  implementation("com.cleveradssolutions:mintegral:16.7.31.0")  // Mintegral
+  implementation("com.cleveradssolutions:applovin:12.4.3.0")    // AppLovin
   implementation("com.cleveradssolutions:facebook:6.17.0.0")    // Meta Audience Network
-  implementation("com.cleveradssolutions:pangle:5.9.0.2")       // Pangle
+  implementation("com.cleveradssolutions:pangle:5.9.0.4")       // Pangle
   implementation("com.cleveradssolutions:yandex:27.0.1.0")      // Yandex Ads
-  implementation("com.cleveradssolutions:bigo:4.7.0.0")         // Bigo
+  implementation("com.cleveradssolutions:bigo:4.7.2.0")         // Bigo
   implementation("com.cleveradssolutions:mytarget:5.20.1.0")    // MyTarget
 ```
 
@@ -59,8 +59,8 @@ The ad SDKs listed below are available for monetization to everyone.
 > If you would like to monetize by one of these ad sources, please contact your account manager.
 
 ```groovy
-  implementation("com.cleveradssolutions:startio:4.11.5.0")     // StartIO
-  implementation("com.cleveradssolutions:madex:1.3.5.0")        // Madex
+  implementation("com.cleveradssolutions:startio:4.11.5.1")     // StartIO
+  implementation("com.cleveradssolutions:madex:1.3.6.0")        // Madex
   implementation("com.cleveradssolutions:hyprmx:6.2.3.1")       // HyprMX
   implementation("com.cleveradssolutions:smaato:22.0.2.1")      // Smaato
 ```
@@ -74,7 +74,7 @@ The ad SDKs listed below are available for monetization to everyone.
 Cross promotion is an app marketing strategy in which app developers promote one of their titles on another one of their titles. Cross promoting is especially effective for developers with large portfolios of games as a means to move users across titles and use the opportunity to scale each of their apps. This is most commonly used by hyper-casual publishers who have relatively low retention, and use cross promotion to keep users within their app portfolio.
 
 ```groovy
-  implementation("com.cleveradssolutions:cas-promo:3.7.0")
+  implementation("com.cleveradssolutions:cas-promo:3.7.2")
 ```
 
 > [!NOTE]  
