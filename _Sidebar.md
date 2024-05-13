@@ -1,6 +1,5 @@
 ## Integration
 - [Project Setup](Home) 
-- [Link the project](Link-the-project)
 - [Advanced integration](Advanced-integration)
 - Additional mediation steps
   - [Google AdMob](Additional-Google-AdMob-steps)

@@ -1,40 +1,19 @@
-[Advanced integration]: Advanced-integration
-
-[CAS Base]: https://cleveradssolutions.com
-[casNotes]: https://github.com/cleveradssolutions/CAS-Android/releases
 [Google Ads]: https://admob.google.com/home
-[amNotes]: https://developers.google.com/admob/android/rel-notes
 [Unity Ads]: https://unity.com/solutions/unity-ads
-[unNotes]: https://github.com/Unity-Technologies/unity-ads-android/releases
 [IronSource]: https://www.ironsrc.com
-[isNotes]: https://developers.ironsrc.com/ironsource-mobile/android/sdk-change-log
 [Kidoz]: https://kidoz.net
-[kzNotes]: https://github.com/Kidoz-SDK/KIDOZ_Android_SDK_Example-Android-Studio/blob/master/CHANGELOG.md
 [SuperAwesome]: https://www.superawesome.com
-[saNotes]: https://github.com/SuperAwesomeLTD/sa-mobile-sdk-android/blob/master/CHANGELOG.md
 [LiftoffMonetize]: https://liftoff.io
-[vunNotes]: https://github.com/Vungle/Android-SDK/blob/master/CHANGELOG.md
 [AppLovin]: https://www.applovin.com
-[alNotes]: https://github.com/AppLovin/AppLovin-MAX-SDK-Android/releases
 [InMobi]: https://www.inmobi.com
-[imNotes]: https://github.com/InMobi/sdk-sample-code-android/blob/master/sdk/ChangeLog.md
 [AudienceNetwork]: https://www.facebook.com/business/marketing/audience-network
-[metaNotes]: https://developers.facebook.com/docs/audience-network/changelog-android
 [MyTarget]: https://target.my.com
-[mtNotes]: https://target.my.com/help/partners/androidhistory/en
 [Mintegral]: https://www.mintegral.com
-[minNotes]: http://cdn-adn.rayjump.com/cdn-adn/v2/markdown_v2/index.html?file=sdk-m_sdk-android&lang=en
 [Pangle]: https://www.pangleglobal.com
 [Yandex Ads]: https://yandex.com/dev/mobile-ads
-[yaNotes]: https://github.com/yandexmobile/yandex-ads-sdk-android/blob/master/SDK/mobileads/CHANGELOG.md
 [Chartboost]: https://www.chartboost.com
-[cbNotes]: https://answers.chartboost.com/en-us/child_article/android-amazon
 [DTExchange]: https://www.digitalturbine.com
-[dtNotes]: https://developer.digitalturbine.com/hc/en-us/articles/360010834177-Marketplace-Android-Changelog
 [Bigo]: https://www.adsbigo.com
-[bigoNotes]: https://www.bigossp.com/guide/sdk/android/version
-[BidMachine]: https://bidmachine.io
-[bmNotes]: https://docs.bidmachine.io/docs/android-changelog
 
 | Prerequisites       |        |
 | ------------------- | ------ |
@@ -91,49 +70,81 @@ dependencyResolutionManagement {
 }
 ```
 
-## Add Ads Solution
-Clever Ads Solutions provide ready-made solutions for you to choose from.  
-Such solutions do not require you to add each network adapter separately in dependencies.  
-Add one of the following `dependencies` of the standard Clever Ads Solution to your app-level `build.gradle` file.
-- An **Optimal Ads Solutions** contains a number of stable partner networks that are recommended for use in most applications.  
+> [!NOTE]  
+> If your project is using Gradle version below 7.0, the `repositories` block should be added to the `allprojects` block in the Root Level `build.gradle` file.
+
+## Add Gradle plugin
+The CAS SDK provide a Gradle Plugin to simplify and automate certain integration steps. 
+
+Add the following `id` line to your project’s Application Level `build.gradle` file inside the `plugins` block.
 ```groovy
-implementation("com.cleveradssolutions:cas:3.7.2")
-```
-- A **Families Ads Solutions** designed for applications tagged at a children's audience and fully compatible with the [Google Play Families Policies](https://support.google.com/googleplay/android-developer/answer/12918983?hl=en).
-```groovy
-implementation("com.cleveradssolutions:cas-families:3.7.2")
-```
-- A **Base SDK** of CleverAdsSolutions only without dependencies on third party adapters. Using only the base SDK, you can add any adapters separately, read more about [Advanced integration].
-```groovy
-implementation("com.cleveradssolutions:cas-sdk:3.7.2")
+plugins {
+    id("com.cleveradssolutions.gradle-plugin") version "3.7.2"
+}
 ```
 
-In the following table, you can see all the ad networks supported by Clever Ads Solutions. And a list of partners that are included in the Optimal and Families Ads solutions.  
+Our plugin will automatically add all the necessary dependencies to your project.
+
+You have the option not to use the Gradle Plugin; however, this will require additional configuration steps for your project.  
+
+<details>
+<summary>No plugin integration</summary>
+
+Add dependencies and link your project with the [CAS service](Link-the-project).
+```groovy
+dependencies {
+   implementation("com.cleveradssolutions:cas-sdk:3.7.2")
+   ...
+}
+```
+
+</details>
 
 > [!NOTE]  
 > To receive release updates [![Subscribe](https://img.shields.io/github/watchers/cleveradssolutions/CAS-Android?label=Subscribe&style=social)](https://github.com/cleveradssolutions/CAS-Android/subscription)   
 
-| Network | Optimal | Families | Notes |
-|:-------:|:-------:|:---------:|:-----:|
-| [Google Ads] | :ballot_box_with_check: | :ballot_box_with_check: | [Notes][amNotes] |
-| [Unity Ads] | :ballot_box_with_check: | :ballot_box_with_check: | [Notes][unNotes] |
-| [IronSource] | :ballot_box_with_check: | :ballot_box_with_check: | [Notes][isNotes] |
-| [LiftoffMonetize] | :ballot_box_with_check: | :ballot_box_with_check: | [Notes][vunNotes] |
-| [InMobi] | :ballot_box_with_check: | :ballot_box_with_check: | [Notes][imNotes] |
-| [Yandex Ads] | :ballot_box_with_check: | :heavy_minus_sign: | [Notes][yaNotes] |
-| [Mintegral] | :ballot_box_with_check: | :heavy_minus_sign: | [Notes][minNotes] |
-| [Pangle] | :ballot_box_with_check: | :heavy_minus_sign: | :heavy_minus_sign: |
-| [Chartboost] | :ballot_box_with_check: | :ballot_box_with_check: | [Notes][cbNotes] |
-| [DTExchange] | :ballot_box_with_check: | :ballot_box_with_check: | [Notes][dtNotes] |
-| [AppLovin] | :ballot_box_with_check: | :heavy_minus_sign: | [Notes][alNotes] |
-| [AudienceNetwork] | :ballot_box_with_check: | :heavy_minus_sign: | [Notes][metaNotes] |
-| [Bigo] | :ballot_box_with_check: | :heavy_minus_sign: | [Notes][bigoNotes] |
-| [Kidoz] | :heavy_minus_sign: | :ballot_box_with_check: | [Notes][kzNotes] |
-| [SuperAwesome] | :heavy_minus_sign: | :ballot_box_with_check: | [Notes][saNotes] |
-| [MyTarget] | :heavy_minus_sign: | :heavy_minus_sign: | [Notes][mtNotes] |
+## Add Ads Solution
+CAS is a mediation platform that requires selecting desired ad networks for monetizing your application.
+
+You can choose one of the ready-made solutions or integrate each adapter separately. Such solutions do not require you to add each network adapter separately.  
+
+If you already know what to expect from ad networks and are ready to select the set of adapters yourself, after completing the steps on this page, please refer to the Advanced Integration page. Or consult your account manager for assistance.
+
+Add one of the following lines of the standard Clever Ads Solution to your Application Level `build.gradle` file.
+#### An Optimal Ads Solutions
+Contains a number of stable ads networks that are recommended for use in most applications:  
+[Google Ads], [Unity Ads], [IronSource], [LiftoffMonetize], [InMobi], [Yandex Ads], [Mintegral], [Pangle], [Chartboost], [DTExchange], [AppLovin], [AudienceNetwork], [Bigo].
+
+```groovy
+cas.includeOptimalAds = true
+```
+
+<details>
+<summary>No plugin integration</summary>
+
+```groovy
+implementation("com.cleveradssolutions:cas:3.7.2")
+```
+</details>
 
 > [!WARNING]  
 > Please note that some ad networks require you to do Additional integration steps: [Google AdMob](Additional-Google-AdMob-steps), [Meta AudienceNetwork](Additional-Meta-AudienceNetwork-steps), [Yandex Mobile Ads](Additional-Yandex-Mobile-Ads-steps). 
+
+#### A Families Ads Solutions
+Designed for applications tagged at a children's audience and fully compatible with the [Google Play Families Policies](https://support.google.com/googleplay/android-developer/answer/12918983?hl=en). Contains:  
+[Google Ads], [Unity Ads], [IronSource], [LiftoffMonetize], [InMobi], [Chartboost], [DTExchange], [Kidoz], [SuperAwesome].
+
+```groovy
+cas.includeFamiliesAds = true
+```
+
+<details>
+<summary>No plugin integration</summary>
+
+```groovy
+implementation("com.cleveradssolutions:cas-families:3.7.2")
+```
+</details>
 
 ## Enable code minification
 Enabling `minifyEnabled` is a crucial step in optimizing your mobile application, especially when integrating ad mediation SDKs that augment your codebase's size. By leveraging code minification, you not only reduce the overall footprint of your app but also enhance its performance, security, and compatibility.
@@ -149,11 +160,23 @@ android {
 }
 ```
 
-## Google Advertising Identifier
 > [!NOTE]  
-> If you are building for devices that do not utilize Google Play Services, skip this step. For example Amazon or Huawei.
+> The CAS SDK and adapters come bundled with the required ProGuard rules in the AARs. Therefore, you do not need to add any additional ProGuard rules to your project.
 
+## Google Advertising Identifier
 The [Advertising ID](https://support.google.com/googleplay/android-developer/answer/6048248?hl=en) is a unique, user-resettable, and user-deletable ID for advertising, provided by Google Play services.
+
+```groovy
+cas.useAdvertisingId = true
+```
+
+> [!NOTE]  
+> Your must define `cas.useAdvertisingId = false`
+> - If the target audience for app only includes children as described in the [Families Policy](https://support.google.com/googleplay/android-developer/answer/9893335?sjid=10683822576513227860-EU)
+> - If app are building for devices that do not utilize Google Play Services, skip this step. For example Amazon or Huawei.
+
+<details>
+<summary>No plugin integration</summary>
 
 Add the Play Services Ads identifier into the `dependencies` block to allow GAID information to be retrieved.
 ```groovy
@@ -168,14 +191,28 @@ Additionally, apps will need to declare a Google Play Services normal permission
 Some SDKs, such as the Google Mobile Ads SDK may already declare this permission in the SDK’s library manifest.
 > If your app uses these SDKs as dependencies, the AD_ID permission from the SDK’s library manifest will be merged with your app’s main manifest by default, even if you don’t explicitly declare the permission in your app’s main manifest.
 
-If the target audience for your app only includes children as described in the [Families Policy](https://support.google.com/googleplay/android-developer/answer/9893335?sjid=10683822576513227860-EU), then you must prevent the permission from getting merged into your app by including the following element in your manifest. Just declare the remove node as follows:
+To prevent the permission from getting merged into your app by including the following element in your manifest:
 ```xml
 <uses-permission android:name="com.google.android.gms.permission.AD_ID" tools:node="remove"/>
 ```
 
+</details>
+
+## Java version compatibility
+If you support Android SDK below 26, you must add the following snippet to the Android section:
+```groovy
+android {
+    compileOptions {
+       sourceCompatibility JavaVersion.VERSION_1_8
+       targetCompatibility JavaVersion.VERSION_1_8
+    }
+    ...
+}
+```
+
 ## Optional permissions 
 The following permissions are not required for our SDK or 3rd-party SDKs to function, but including them in your `AndroidManifest.xml` may result in improved eCPM and user experience.
-```
+```xml
 <uses-permission android:name="android.permission.READ_PHONE_STATE"/>  
 <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
 ```
@@ -183,5 +220,4 @@ The following permissions are not required for our SDK or 3rd-party SDKs to func
 ***
 > 🔗 **Done! What’s Next?**  
 > 
-> - Those ad networks that are not included in standard solutions can be added separately, read more about [Advanced integration].  
-> - [Link the project](Link-the-project) with CAS service
+> - Those ad networks that are not included in standard solutions can be added separately, read more about [Advanced integration](Advanced-integration).  
