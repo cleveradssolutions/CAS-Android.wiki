@@ -22,7 +22,7 @@ Also, these SDKs are certified for use in [Designed for Families](Google-Plays-F
 ```groovy
   implementation("com.cleveradssolutions:ironsource:8.0.0.0")   // IronSource
   implementation("com.cleveradssolutions:google:23.0.0.0")      // Google Ads | Admob
-  implementation("com.cleveradssolutions:unity:4.11.2.0")       // Unity Ads
+  implementation("com.cleveradssolutions:unity:4.11.3.0")       // Unity Ads
   implementation("com.cleveradssolutions:kidoz:9.1.2.0")        // Kidoz
   implementation("com.cleveradssolutions:superawesome:9.3.2.0") // SuperAwesome
   implementation("com.cleveradssolutions:vungle:7.3.2.0")       // LiftoffMonetize
