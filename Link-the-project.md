@@ -2,11 +2,12 @@
 > Make sure you have correctly [setup project settings](Home).
 ***
 
+> [!NOTE]  
+> The CAS Gradle Plugin will automatically link your project with CAS system.
+
 To link your project with the mediation settings, you need to have a registered account and an application in the CAS system.
 
-> [!NOTE]  
-> If you haven't created an CAS account and registered the app yet, now's a great time to do so.
-
+If you haven't created an CAS account and registered the app yet, now's a great time to do so.
 If you just want to experiment or test the SDK, you can skip link your project.
 
 1. Sign In https://cas.ai.

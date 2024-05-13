@@ -5,12 +5,18 @@
 Advanced integration makes it possible to choose any variations of mediation networks.  
 
 > [!NOTE]  
-> Adapter versions are updated frequently and you should use the latest versions.  
-> To receive release updates [![Subscribe](https://img.shields.io/github/watchers/cleveradssolutions/CAS-Android?label=Subscribe&style=social)](https://github.com/cleveradssolutions/CAS-Android/subscription) 
+> You may choose not to integrate ad network adapters separately and skip this page. 
+> Instead, integrate only ready-made Clever Ads Solutions.
 
+<details>
+<summary>No plugin integration</summary>
 
 Choose which mediated ad networks you want to integrate by copy following `dependencies` to `build.gradle` file.  
-All adapters for supported networks are found in the `com.cleveradssolutions` dependency group, and do not require additional SDK dependencies to be added.
+All adapters for supported networks are found in the `com.cleveradssolutions` dependency group, and do not require additional SDK dependencies to be added.  
+Adapter versions are updated frequently and you should use the latest versions. 
+
+</details>
+
 ## Certified ad SDKs of Google Designed for Families
 The ad SDKs listed below are available for monetization to everyone.  
 Also, these SDKs are certified for use in [Designed for Families](Google-Plays-Families-Policy) apps.
