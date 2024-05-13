@@ -146,6 +146,7 @@ implementation("com.cleveradssolutions:cas-families:3.7.2")
 ```
 </details>
 
+
 ## Enable code minification
 Enabling `minifyEnabled` is a crucial step in optimizing your mobile application, especially when integrating ad mediation SDKs that augment your codebase's size. By leveraging code minification, you not only reduce the overall footprint of your app but also enhance its performance, security, and compatibility.
 ```groovy
