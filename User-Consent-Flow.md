@@ -38,9 +38,20 @@ In order for CAS and our ad providers to deliver ads that are more relevant to y
 ## Automatic consent flow
 To get consent for collecting personal data of your users, we suggest you use a built-in Consent Flow, comes with a pre-made consent form that you can easily present to your users. That means you no longer need to create your own consent window.  
 
+First, create a utility static property wherever convenient in your application to check if a Consent Flow is not required for the user.
+```kotlin
+var isConsentNotRequired = false;
+```
+
 The user will see the consent flow when your app create CAS Manager. When the user completes the flow, the SDK calls your initialization-completion handler.
-```java
+```kotlin
 val builder = CAS.buildManager()
+builder.withConsentFlow(
+    ConsentFlow()
+        .withDismissListener { status ->
+            isConsentNotRequired = status == ConsentFlow.Status.NOT_REQUIRED
+        }
+)
 builder.withCompletionListener { initConfig ->
     // The user completes the flow here
     
@@ -66,9 +77,7 @@ The `OnDismissListener` is called after the form is dismissed. If consent is n
 ```kotlin
 ConsentFlow()
     .withDismissListener { status ->
-        if (status == ConsentFlow.Status.OBTAINED){
-            // User consent obtained.
-        }
+        isConsentNotRequired = status == ConsentFlow.Status.NOT_REQUIRED
     }
     .withUIContext(activity)
     .showIfRequired();
@@ -89,14 +98,23 @@ ConsentFlow()
 ## Privacy options button
 Some consent forms require the user to modify their consent at any time. Adhere to the following steps to implement a privacy options button if required.
 1. Implement a UI element, such as a button in your app's settings page, that can trigger a privacy options form.
-2. When a user interacts with your UI element, call `show()` to show the form so the user can update their privacy options at any time.
+2. Once `showIfRequired()` completes, check `isConsentNotRequired` to determine whether to display the UI element that can present the privacy options form.
+3. When a user interacts with your UI element, call `show()` to show the form so the user can update their privacy options at any time.
 ```kotlin
-public fun showPrivacyOptionsForm()
+override fun onCreate(savedInstanceState: Bundle?) {
+    ...
+    if (isConsentNotRequired) {
+        // Regenerate the options menu to hide a privacy button.
+    }
+}
+
+fun showPrivacyOptionsForm()
 {
     ConsentFlow()
         .withDismissListener { status ->
-            if (status == ConsentFlow.Status.OBTAINED){
-                // User consent obtained.
+            isConsentNotRequired = status == ConsentFlow.Status.NOT_REQUIRED
+            if (isConsentNotRequired) {
+                // Regenerate the options menu to hide a privacy button.
             }
         }
         .withUIContext(activity)
