@@ -81,6 +81,10 @@ Add the following `id` line to your project’s Application Level `build.gradl
 plugins {
     id("com.cleveradssolutions.gradle-plugin") version "3.7.2"
 }
+
+cas {
+    // Plugin configuration
+}
 ```
 
 Our plugin will automatically add all the necessary dependencies to your project.
@@ -116,7 +120,9 @@ Contains a number of stable ads networks that are recommended for use in most ap
 [Google Ads], [Unity Ads], [IronSource], [LiftoffMonetize], [InMobi], [Yandex Ads], [Mintegral], [Pangle], [Chartboost], [DTExchange], [AppLovin], [AudienceNetwork], [Bigo].
 
 ```groovy
-cas.includeOptimalAds = true
+cas {
+    includeOptimalAds = true
+}
 ```
 
 <details>
@@ -135,7 +141,9 @@ Designed for applications tagged at a children's audience and fully compatible w
 [Google Ads], [Unity Ads], [IronSource], [LiftoffMonetize], [InMobi], [Chartboost], [DTExchange], [Kidoz], [SuperAwesome].
 
 ```groovy
-cas.includeFamiliesAds = true
+cas {
+    includeFamiliesAds = true
+}
 ```
 
 <details>
@@ -167,7 +175,9 @@ android {
 The [Advertising ID](https://support.google.com/googleplay/android-developer/answer/6048248?hl=en) is a unique, user-resettable, and user-deletable ID for advertising, provided by Google Play services.
 
 ```groovy
-cas.useAdvertisingId = true
+cas {
+    useAdvertisingId = true
+}
 ```
 
 > [!NOTE]  
