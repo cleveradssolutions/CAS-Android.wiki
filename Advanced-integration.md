@@ -70,7 +70,6 @@ cas {
         pangle = true  
         yandexAds = true  
         bigoAds = true  
-        myTarget = true  
     }  
 }
 ```
@@ -93,7 +92,6 @@ cas {
 > [!NOTE]  
 > - The Meta Audience Network requires [Additional implementations](Additional-Meta-AudienceNetwork-steps).
 > - The Yandex Ads requires [Additional implementations](Additional-Yandex-Mobile-Ads-steps), also do NOT provide monetization in COPPA protected regions.
-> - The MyTarget is focused on the CIS region only.
 
 ## Closed beta ad SDKs
 

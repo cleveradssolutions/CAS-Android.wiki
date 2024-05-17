@@ -17,6 +17,7 @@ When using Firebase Performance Monitoring in Firebase version 31.0.0+, activate
 
 ```java
 class YourApplication extends Application { 
+   
     @Override 
     public void onCreate() { 
         super.onCreate() 
