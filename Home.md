@@ -75,11 +75,12 @@ dependencyResolutionManagement {
 
 ## Add Gradle plugin
 The CAS SDK provide a Gradle Plugin to simplify and automate certain integration steps. 
+Our plugin will automatically add all the mediated networks dependencies to your project.
 
 Add the following `id` line to your project’s Application Level `build.gradle` file inside the `plugins` block.
 ```groovy
 plugins {
-    id("com.cleveradssolutions.gradle-plugin") version "3.7.2"
+    id("com.cleveradssolutions.gradle-plugin") version "3.7.3"
 }
 
 cas {
@@ -87,7 +88,22 @@ cas {
 }
 ```
 
-Our plugin will automatically add all the necessary dependencies to your project.
+If you are integrating the plugin into the library-level `build.gradle` then define the `cas.casId` property. Otherwise, `casId` will match the package name into which the plugin is integrated.
+```groovy
+cas {
+    casId = "com.yourcompany.yourproject"
+}
+```
+
+<details>
+<summary>What is CAS ID?</summary>
+
+In most cases, a `casId` is the same as your application package name.
+- A [package name](https://developer.android.com/studio/build/application-id) uniquely identifies your app on the device and in the Google Play Store.
+- The package name value is case-sensitiv and is often referred to as an `APPLICATION_ID`.
+- Find your app's package name in your module (app-level) Gradle file, usually `app/build.gradle` (example package name: `com.yourcompany.yourproject`).
+
+</details>
 
 You have the option not to use the Gradle Plugin; however, this will require additional configuration steps for your project.  
 
@@ -97,7 +113,7 @@ You have the option not to use the Gradle Plugin; however, this will require add
 Add dependencies and link your project with the [CAS service](Link-the-project).
 ```groovy
 dependencies {
-   implementation("com.cleveradssolutions:cas-sdk:3.7.2")
+   implementation("com.cleveradssolutions:cas-sdk:3.7.3")
    ...
 }
 ```
@@ -129,7 +145,7 @@ cas {
 <summary>No plugin integration</summary>
 
 ```groovy
-implementation("com.cleveradssolutions:cas:3.7.2")
+implementation("com.cleveradssolutions:cas:3.7.3")
 ```
 </details>
 
@@ -150,7 +166,7 @@ cas {
 <summary>No plugin integration</summary>
 
 ```groovy
-implementation("com.cleveradssolutions:cas-families:3.7.2")
+implementation("com.cleveradssolutions:cas-families:3.7.3")
 ```
 </details>
 

@@ -41,7 +41,7 @@ cas {
 <summary>No plugin integration</summary>
 
 ```groovy
-  implementation("com.cleveradssolutions:ironsource:8.0.0.0")   // IronSource
+  implementation("com.cleveradssolutions:ironsource:8.1.0.0")   // IronSource
   implementation("com.cleveradssolutions:google:23.0.0.0")      // Google Ads | Admob
   implementation("com.cleveradssolutions:unity:4.11.3.0")       // Unity Ads
   implementation("com.cleveradssolutions:kidoz:9.1.2.0")        // Kidoz
@@ -78,13 +78,12 @@ cas {
 <summary>No plugin integration</summary>
 
 ```groovy
-  implementation("com.cleveradssolutions:mintegral:16.7.31.0")  // Mintegral
-  implementation("com.cleveradssolutions:applovin:12.4.3.0")    // AppLovin
+  implementation("com.cleveradssolutions:mintegral:16.7.41.0")  // Mintegral
+  implementation("com.cleveradssolutions:applovin:12.5.0.0")    // AppLovin
   implementation("com.cleveradssolutions:facebook:6.17.0.0")    // Meta Audience Network
-  implementation("com.cleveradssolutions:pangle:5.9.0.4")       // Pangle
+  implementation("com.cleveradssolutions:pangle:5.9.0.6")       // Pangle
   implementation("com.cleveradssolutions:yandex:27.0.1.0")      // Yandex Ads
-  implementation("com.cleveradssolutions:bigo:4.7.2.0")         // Bigo
-  implementation("com.cleveradssolutions:mytarget:5.20.1.0")    // MyTarget
+  implementation("com.cleveradssolutions:bigo:4.7.4.0")         // Bigo
 ```
 
 </details>
@@ -114,9 +113,9 @@ cas {
 <summary>No plugin integration</summary>
 
 ```groovy
-  implementation("com.cleveradssolutions:startio:4.11.5.1")     // StartIO
-  implementation("com.cleveradssolutions:madex:1.3.6.0")        // Madex
-  implementation("com.cleveradssolutions:hyprmx:6.2.3.1")       // HyprMX
+  implementation("com.cleveradssolutions:startio:4.11.5.2")     // StartIO
+  implementation("com.cleveradssolutions:madex:1.4.0.0")        // Madex
+  implementation("com.cleveradssolutions:hyprmx:6.4.0.0")       // HyprMX
   implementation("com.cleveradssolutions:smaato:22.0.2.1")      // Smaato
 ```
 
@@ -142,7 +141,7 @@ cas {
 <summary>No plugin integration</summary>
 
 ```groovy
-  implementation("com.cleveradssolutions:cas-promo:3.7.2")
+  implementation("com.cleveradssolutions:cas-promo:3.7.3")
 ```
 
 </details>
