@@ -26,7 +26,7 @@ In order for CAS and our ad providers to deliver ads that are more relevant to y
 > - GDPR - [General Data Protection Regulation](https://gdpr-info.eu)
 > - CCPA - [The California Consumer Privacy Act](https://theccpa.org)
 > - LGPD - [General Personal Data Protection Act](https://lgpd-brazil.info)
-> - PIPEDA - [The _Personal Information Protection and Electronic Documents Act](https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/)
+> - PIPEDA - [The Personal Information Protection and Electronic Documents Act](https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/)
 
 ## Overview flow
 <img height="400" alt="image" src="https://github.com/cleveradssolutions/CAS-Unity/assets/22005013/0f9b1c62-b329-44a2-b94d-b1d4960f8891">

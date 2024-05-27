@@ -3,7 +3,7 @@
 ***
 
 > [!NOTE]  
-> The CAS Gradle Plugin will automatically link your project with CAS system.
+> The CAS Gradle Plugin will automatically link your project with CAS system. Skip this page if your project uses the CAS Gradle plugin.
 
 To link your project with the mediation settings, you need to have a registered account and an application in the CAS system.
 

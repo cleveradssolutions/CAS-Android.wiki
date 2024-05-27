@@ -5,6 +5,7 @@
   - [Google AdMob](Additional-Google-AdMob-steps)
   - [Meta AudienceNetwork](Additional-Meta-AudienceNetwork-steps)
   - [Yandex Mobile Ads](Additional-Yandex-Mobile-Ads-steps)
+- [Link the project](Link-the-project)
 - [App-ads.txt](https://github.com/cleveradssolutions/App-ads.txt#cleveradssolutions-app-adstxt)🔗
 
 ## Implementation

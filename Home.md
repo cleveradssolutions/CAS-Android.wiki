@@ -74,8 +74,13 @@ dependencyResolutionManagement {
 > If your project is using Gradle version below 7.0, the `repositories` block should be added to the `allprojects` block in the Root Level `build.gradle` file.
 
 ## Add Gradle plugin
+You can integrate CAS to your Android app using one of the following options:
+- **Option 1**: _(recommended)_ Use the CAS Gradle plugin setup workflow.
+- **Option 2**: Use the default Gradle setup (may require additional configuration).
+
+### Option 1: Plugin integration
 The CAS SDK provide a Gradle Plugin to simplify and automate certain integration steps. 
-Our plugin will automatically add all the mediated networks dependencies to your project.
+Our plugin will automatically add mediated network dependencies to your project, which you configure in an `cas` block.
 
 Add the following `id` line to your project’s Application Level `build.gradle` file inside the `plugins` block.
 ```groovy
@@ -87,6 +92,9 @@ cas {
     // Plugin configuration
 }
 ```
+
+> [!NOTE]  
+> To receive release updates [![Subscribe](https://img.shields.io/github/watchers/cleveradssolutions/CAS-Android?label=Subscribe&style=social)](https://github.com/cleveradssolutions/CAS-Android/subscription)   
 
 If you are integrating the plugin into the library-level `build.gradle` then define the `cas.casId` property. Otherwise, `casId` will match the package name into which the plugin is integrated.
 ```groovy
@@ -105,24 +113,20 @@ In most cases, a `casId` is the same as your application package name.
 
 </details>
 
-You have the option not to use the Gradle Plugin; however, this will require additional configuration steps for your project.  
+### Option 2: No plugin integration
+You have the option not to use the Gradle Plugin; however, this will require additional configuration steps for your project. 
 
-<details>
-<summary>No plugin integration</summary>
-
-Add dependencies and link your project with the [CAS service](Link-the-project).
+Add dependency to `build.gradle` file.
 ```groovy
 dependencies {
    implementation("com.cleveradssolutions:cas-sdk:3.7.3")
-   ...
 }
 ```
 
-</details>
-
-> [!NOTE]  
-> To receive release updates [![Subscribe](https://img.shields.io/github/watchers/cleveradssolutions/CAS-Android?label=Subscribe&style=social)](https://github.com/cleveradssolutions/CAS-Android/subscription)   
-
+> [!IMPORTANT]  
+> If you are not using the CAS Gradle plugin, please expand the `No plugin integration` instructions for each step.  
+> You also need to [manually link your project](Link-the-project) to improve advertising effectiveness.
+ 
 ## Add Ads Solution
 CAS is a mediation platform that requires selecting desired ad networks for monetizing your application.
 
@@ -130,8 +134,8 @@ You can choose one of the ready-made solutions or integrate each adapter separat
 
 If you already know what to expect from ad networks and are ready to select the set of adapters yourself, after completing the steps on this page, please refer to the Advanced Integration page. Or consult your account manager for assistance.
 
-Add one of the following lines of the standard Clever Ads Solution to your Application Level `build.gradle` file.
-#### An Optimal Ads Solutions
+Add one of the following lines of the standard Clever Ads Solution to module `build.gradle` file.
+### An Optimal Ads Solutions
 Contains a number of stable ads networks that are recommended for use in most applications:  
 [Google Ads], [Unity Ads], [IronSource], [LiftoffMonetize], [InMobi], [Yandex Ads], [Mintegral], [Pangle], [Chartboost], [DTExchange], [AppLovin], [AudienceNetwork], [Bigo].
 
@@ -152,7 +156,7 @@ implementation("com.cleveradssolutions:cas:3.7.3")
 > [!WARNING]  
 > Please note that some ad networks require you to do Additional integration steps: [Google AdMob](Additional-Google-AdMob-steps), [Meta AudienceNetwork](Additional-Meta-AudienceNetwork-steps), [Yandex Mobile Ads](Additional-Yandex-Mobile-Ads-steps). 
 
-#### A Families Ads Solutions
+### A Families Ads Solutions
 Designed for applications tagged at a children's audience and fully compatible with the [Google Play Families Policies](https://support.google.com/googleplay/android-developer/answer/12918983?hl=en). Contains:  
 [Google Ads], [Unity Ads], [IronSource], [LiftoffMonetize], [InMobi], [Chartboost], [DTExchange], [Kidoz], [SuperAwesome].
 
