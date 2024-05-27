@@ -82,7 +82,7 @@ You can integrate CAS to your Android app using one of the following options:
 The CAS SDK provide a Gradle Plugin to simplify and automate certain integration steps. 
 Our plugin will automatically add mediated network dependencies to your project, which you configure in an `cas` block.
 
-Add the following `id` line to your project’s Application Level `build.gradle` file inside the `plugins` block.
+In your **module (app-level)** Gradle file (usually `<project>/<app-module>/build.gradle`), add the CAS services plugin inside the `plugins` block.
 ```groovy
 plugins {
     id("com.cleveradssolutions.gradle-plugin") version "3.7.3"
@@ -96,7 +96,7 @@ cas {
 > [!NOTE]  
 > To receive release updates [![Subscribe](https://img.shields.io/github/watchers/cleveradssolutions/CAS-Android?label=Subscribe&style=social)](https://github.com/cleveradssolutions/CAS-Android/subscription)   
 
-If you are integrating the plugin into the library-level `build.gradle` then define the `cas.casId` property. Otherwise, `casId` will match the package name into which the plugin is integrated.
+If you are integrating the plugin into the module (**library-level**) then also define the `cas.casId` property. 
 ```groovy
 cas {
     casId = "com.yourcompany.yourproject"
