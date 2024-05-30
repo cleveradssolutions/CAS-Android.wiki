@@ -22,3 +22,5 @@
   - [App Open Ad](App-Open-Ads)
 - [Impression Level Data](Impression-Level-Data)
 - [Global Settings](Global-Settings)
+
+- [Reporting API](https://github.com/cleveradssolutions/CAS-API-Documentation)🔗

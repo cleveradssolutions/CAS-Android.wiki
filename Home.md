@@ -22,7 +22,8 @@
 | Gradle wrapper      | 6.7.1+ |
 | Gradle plugin       | 4.2.2+ |
 ## Add Maven repositories
-Add the following `repositories` block to the `settings.gradle` file so that Gradle can download the artifacts of ad networks:
+In your **root-level (project-level)** Gradle file (`<project>/settings.gradle`), add the
+following `repositories` block so that Gradle can download the artifacts of ad networks:
 ```groovy
 dependencyResolutionManagement {
   repositories {
@@ -71,9 +72,9 @@ dependencyResolutionManagement {
 ```
 
 > [!NOTE]  
-> If your project is using Gradle version below 7.0, the `repositories` block should be added to the `allprojects` block in the Root Level `build.gradle` file.
+> If your project is using Gradle version below 7.0, the `repositories` block should be added to the `allprojects` block in the **root-level (project-level)** `build.gradle` file.
 
-## Add Gradle plugin
+## Add CAS SDK
 You can integrate CAS to your Android app using one of the following options:
 - **Option 1**: _(recommended)_ Use the CAS Gradle plugin setup workflow.
 - **Option 2**: Use the default Gradle setup (may require additional configuration).
