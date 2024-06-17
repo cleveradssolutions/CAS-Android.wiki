@@ -17,9 +17,8 @@ Adapter versions are updated frequently and you should use the latest versions.
 
 </details>
 
-## Certified ad SDKs of Google Designed for Families
-The ad SDKs listed below are available for monetization to everyone.  
-Also, these SDKs are certified for use in [Designed for Families](Google-Plays-Families-Policy) apps.
+## Mediation adapters
+Just specify `true` for the adapters you want to use and all the necessary dependencies will be included in your application automatically.
 
 ```groovy
 cas {  
@@ -32,38 +31,7 @@ cas {
         dtExchange = true  
         inMobi = true  
         kidoz = true  
-        superAwesome = true  
-    }  
-}
-```
-
-<details>
-<summary>No plugin integration</summary>
-
-```groovy
-  implementation("com.cleveradssolutions:ironsource:8.1.0.0")   // IronSource
-  implementation("com.cleveradssolutions:google:23.0.0.0")      // Google Ads | Admob
-  implementation("com.cleveradssolutions:unity:4.11.3.0")       // Unity Ads
-  implementation("com.cleveradssolutions:kidoz:9.1.2.0")        // Kidoz
-  implementation("com.cleveradssolutions:superawesome:9.3.2.0") // SuperAwesome
-  implementation("com.cleveradssolutions:vungle:7.3.2.0")       // LiftoffMonetize
-  implementation("com.cleveradssolutions:inmobi:10.6.7.0")      // InMobi
-  implementation("com.cleveradssolutions:chartboost:9.7.0.0")   // Chartboost
-  implementation("com.cleveradssolutions:fyber:8.2.7.1")        // DT Exchange
-```
-
-</details>
-
-> [!NOTE]  
->  - The Google AdMob requires [Additional implementations](Additional-Google-AdMob-steps).
->  - To increase revenue from Google Ads or Unity Ads monetization, you need to include the IronSource adapter.
-
-## Other ad SDKs 
-The ad SDKs listed below are available for monetization to everyone.
-
-```groovy
-cas {  
-    adapters {  
+        superAwesome = true    
         mintegral = true  
         appLovin = true  
         audienceNetwork = true  
@@ -78,21 +46,31 @@ cas {
 <summary>No plugin integration</summary>
 
 ```groovy
-  implementation("com.cleveradssolutions:mintegral:16.7.41.0")  // Mintegral
+  implementation("com.cleveradssolutions:ironsource:8.1.0.0")   // IronSource
+  implementation("com.cleveradssolutions:google:23.0.0.0")      // Google Ads | Admob
+  implementation("com.cleveradssolutions:unity:4.12.0.0")       // Unity Ads
+  implementation("com.cleveradssolutions:kidoz:9.1.2.0")        // Kidoz
+  implementation("com.cleveradssolutions:superawesome:9.3.2.0") // SuperAwesome
+  implementation("com.cleveradssolutions:vungle:7.3.2.1")       // LiftoffMonetize
+  implementation("com.cleveradssolutions:inmobi:10.7.4.0")      // InMobi
+  implementation("com.cleveradssolutions:chartboost:9.7.0.0")   // Chartboost
+  implementation("com.cleveradssolutions:fyber:8.2.7.1")        // DT Exchange  implementation("com.cleveradssolutions:mintegral:16.7.61.0")  // Mintegral
   implementation("com.cleveradssolutions:applovin:12.5.0.0")    // AppLovin
-  implementation("com.cleveradssolutions:facebook:6.17.0.0")    // Meta Audience Network
+  implementation("com.cleveradssolutions:facebook:6.17.0.1")    // Meta Audience Network
   implementation("com.cleveradssolutions:pangle:5.9.0.6")       // Pangle
-  implementation("com.cleveradssolutions:yandex:27.0.1.0")      // Yandex Ads
-  implementation("com.cleveradssolutions:bigo:4.7.4.0")         // Bigo
+  implementation("com.cleveradssolutions:yandex:27.1.0.0")      // Yandex Ads
+  implementation("com.cleveradssolutions:bigo:4.8.0.0")         // Bigo
 ```
 
 </details>
 
 > [!NOTE]  
-> - The Meta Audience Network requires [Additional implementations](Additional-Meta-AudienceNetwork-steps).
+>  - The Google AdMob requires [Additional implementations](Additional-Google-AdMob-steps).
+>  - To increase revenue from Google Ads or Unity Ads monetization, you need to include the IronSource adapter.
+>  - The Meta Audience Network requires [Additional implementations](Additional-Meta-AudienceNetwork-steps).
 > - The Yandex Ads requires [Additional implementations](Additional-Yandex-Mobile-Ads-steps), also do NOT provide monetization in COPPA protected regions.
 
-## Closed beta ad SDKs
+## Closed beta ad adapters
 
 > [!WARNING]  
 > Access to the monetization of the beta ad sources is closed.  
@@ -100,7 +78,10 @@ cas {
 
 ```groovy
 cas {  
-    adapters {  
+    adapters {
+        casExchange = true
+        ogury = true
+        loopMe = true
         startIO = true  
         madex = true  
         hyprMX = true  
@@ -113,15 +94,19 @@ cas {
 <summary>No plugin integration</summary>
 
 ```groovy
-  implementation("com.cleveradssolutions:startio:4.11.5.2")     // StartIO
-  implementation("com.cleveradssolutions:madex:1.4.0.0")        // Madex
-  implementation("com.cleveradssolutions:hyprmx:6.4.0.0")       // HyprMX
+  implementation("com.cleveradssolutions:cas-exchange:3.8.0")   // CASExchange
+  implementation("com.cleveradssolutions:ogury:5.7.0.0")        // Ogury
+  implementation("com.cleveradssolutions:loopme:9.0.3.0")       // LoopMe
+  implementation("com.cleveradssolutions:startio:5.0.1.0")      // StartIO
+  implementation("com.cleveradssolutions:madex:1.4.2.0")        // Madex
+  implementation("com.cleveradssolutions:hyprmx:6.4.1.0")       // HyprMX
   implementation("com.cleveradssolutions:smaato:22.0.2.1")      // Smaato
 ```
 
 </details>
 
 > [!NOTE]  
+> - Please note that you may need to add additional [maven repositories](Home) for your project.
 > - The Madex is focused on the CIS region only. Permission to access geolocation is already enabled in the SDK. Read more about [Geolocation data collection](https://madex.gitbook.io/madex-documentation/android-sdk/installing-and-configuring-the-sdk#geolocation-data-collection)
 > - The HyprMX is focused on the USA and Canada regions only. Your apps must be approved for monetization.
 > - The Smaato is support Banner ads only.
@@ -141,7 +126,7 @@ cas {
 <summary>No plugin integration</summary>
 
 ```groovy
-  implementation("com.cleveradssolutions:cas-promo:3.7.3")
+  implementation("com.cleveradssolutions:cas-promo:3.8.0")
 ```
 
 </details>

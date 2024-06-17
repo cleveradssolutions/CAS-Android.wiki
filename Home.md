@@ -54,6 +54,28 @@ dependencyResolutionManagement {
         url = "https://cboost.jfrog.io/artifactory/chartboost-ads/"  
         content { it.includeGroup("com.chartboost") }  
     }
+  }
+}
+```
+
+<details>
+<summary>Closed beta ads repos</summary>
+
+Read more about Closed beta ads partners on [Advanced integration](Advanced-integration) page.  
+```groovy
+    maven {  
+        name = "OguryAdsRepo"  
+        url = "https://maven.ogury.co"  
+        content {  
+            it.includeGroup("co.ogury")  
+            it.includeGroup("co.ogury.module")  
+        }  
+    }  
+    maven {  
+        name = "LoopMeAdsRepo"  
+        url = "https://jitpack.io"  
+        content { it.includeGroup("com.github.loopme.android-united-sdk") }  
+    }
     maven {  
         name = "MadexAdsRepo"  
         url = "https://sdkpkg.sspnet.tech"  
@@ -67,9 +89,9 @@ dependencyResolutionManagement {
         url = "https://s3.amazonaws.com/smaato-sdk-releases/"  
         content { it.includeGroup("com.smaato.android.sdk") }  
     }  
-  }
-}
 ```
+
+</details>
 
 > [!NOTE]  
 > If your project is using Gradle version below 7.0, the `repositories` block should be added to the `allprojects` block in the **root-level (project-level)** `build.gradle` file.
@@ -86,7 +108,7 @@ Our plugin will automatically add mediated network dependencies to your project,
 In your **module (app-level)** Gradle file (usually `<project>/<app-module>/build.gradle`), add the CAS services plugin inside the `plugins` block.
 ```groovy
 plugins {
-    id("com.cleveradssolutions.gradle-plugin") version "3.7.3"
+    id("com.cleveradssolutions.gradle-plugin") version "3.8.0"
 }
 
 cas {
@@ -120,7 +142,7 @@ You have the option not to use the Gradle Plugin; however, this will require add
 Add dependency to `build.gradle` file.
 ```groovy
 dependencies {
-   implementation("com.cleveradssolutions:cas-sdk:3.7.3")
+   implementation("com.cleveradssolutions:cas-sdk:3.8.0")
 }
 ```
 
@@ -150,7 +172,7 @@ cas {
 <summary>No plugin integration</summary>
 
 ```groovy
-implementation("com.cleveradssolutions:cas:3.7.3")
+implementation("com.cleveradssolutions:cas:3.8.0")
 ```
 </details>
 
@@ -171,7 +193,7 @@ cas {
 <summary>No plugin integration</summary>
 
 ```groovy
-implementation("com.cleveradssolutions:cas-families:3.7.3")
+implementation("com.cleveradssolutions:cas-families:3.8.0")
 ```
 </details>
 
