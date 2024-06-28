@@ -54,12 +54,12 @@ cas {
   implementation("com.cleveradssolutions:vungle:7.3.2.1")       // LiftoffMonetize
   implementation("com.cleveradssolutions:inmobi:10.7.4.0")      // InMobi
   implementation("com.cleveradssolutions:chartboost:9.7.0.0")   // Chartboost
-  implementation("com.cleveradssolutions:fyber:8.2.7.1")        // DT Exchange  implementation("com.cleveradssolutions:mintegral:16.7.61.0")  // Mintegral
+  implementation("com.cleveradssolutions:fyber:8.2.7.1")        // DT Exchange  implementation("com.cleveradssolutions:mintegral:16.7.71.0")  // Mintegral
   implementation("com.cleveradssolutions:applovin:12.5.0.0")    // AppLovin
   implementation("com.cleveradssolutions:facebook:6.17.0.1")    // Meta Audience Network
   implementation("com.cleveradssolutions:pangle:5.9.0.6")       // Pangle
   implementation("com.cleveradssolutions:yandex:27.1.0.0")      // Yandex Ads
-  implementation("com.cleveradssolutions:bigo:4.8.0.0")         // Bigo
+  implementation("com.cleveradssolutions:bigo:4.8.1.0")         // Bigo
 ```
 
 </details>
@@ -95,10 +95,10 @@ cas {
 
 ```groovy
   implementation("com.cleveradssolutions:cas-exchange:3.8.0")   // CASExchange
-  implementation("com.cleveradssolutions:ogury:5.7.0.0")        // Ogury
-  implementation("com.cleveradssolutions:loopme:9.0.3.0")       // LoopMe
+  implementation("com.cleveradssolutions:ogury:5.8.0.0")        // Ogury
+  implementation("com.cleveradssolutions:loopme:9.0.4.0")       // LoopMe
   implementation("com.cleveradssolutions:startio:5.0.1.0")      // StartIO
-  implementation("com.cleveradssolutions:madex:1.4.2.0")        // Madex
+  implementation("com.cleveradssolutions:madex:1.4.4.0")        // Madex
   implementation("com.cleveradssolutions:hyprmx:6.4.1.0")       // HyprMX
   implementation("com.cleveradssolutions:smaato:22.0.2.1")      // Smaato
 ```
@@ -126,7 +126,7 @@ cas {
 <summary>No plugin integration</summary>
 
 ```groovy
-  implementation("com.cleveradssolutions:cas-promo:3.8.0")
+  implementation("com.cleveradssolutions:cas-promo:3.8.1")
 ```
 
 </details>
