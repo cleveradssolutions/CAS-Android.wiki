@@ -108,7 +108,7 @@ Our plugin will automatically add mediated network dependencies to your project,
 In your **module (app-level)** Gradle file (usually `<project>/<app-module>/build.gradle`), add the CAS services plugin inside the `plugins` block.
 ```groovy
 plugins {
-    id("com.cleveradssolutions.gradle-plugin") version "3.8.1"
+    id("com.cleveradssolutions.gradle-plugin") version "3.9.0"
 }
 
 cas {
@@ -142,7 +142,7 @@ You have the option not to use the Gradle Plugin; however, this will require add
 Add dependency to `build.gradle` file.
 ```groovy
 dependencies {
-   implementation("com.cleveradssolutions:cas-sdk:3.8.1")
+   implementation("com.cleveradssolutions:cas-sdk:3.9.0")
 }
 ```
 
@@ -158,7 +158,7 @@ You can choose one of the ready-made solutions or integrate each adapter separat
 If you already know what to expect from ad networks and are ready to select the set of adapters yourself, after completing the steps on this page, please refer to the Advanced Integration page. Or consult your account manager for assistance.
 
 Add one of the following lines of the standard Clever Ads Solution to module `build.gradle` file.
-### An Optimal Ads Solutions
+### An Optimal Ads Solution
 Contains a number of stable ads networks that are recommended for use in most applications:  
 [Google Ads], [Unity Ads], [IronSource], [LiftoffMonetize], [InMobi], [Yandex Ads], [Mintegral], [Pangle], [Chartboost], [DTExchange], [AppLovin], [AudienceNetwork], [Bigo].
 
@@ -172,14 +172,14 @@ cas {
 <summary>No plugin integration</summary>
 
 ```groovy
-implementation("com.cleveradssolutions:cas:3.8.1")
+implementation("com.cleveradssolutions:cas:3.9.0")
 ```
 </details>
 
 > [!WARNING]  
 > Please note that some ad networks require you to do Additional integration steps: [Google AdMob](Additional-Google-AdMob-steps), [Meta AudienceNetwork](Additional-Meta-AudienceNetwork-steps), [Yandex Mobile Ads](Additional-Yandex-Mobile-Ads-steps). 
 
-### A Families Ads Solutions
+### A Families Ads Solution
 Designed for applications tagged at a children's audience and fully compatible with the [Google Play Families Policies](https://support.google.com/googleplay/android-developer/answer/12918983?hl=en). Contains:  
 [Google Ads], [Unity Ads], [IronSource], [LiftoffMonetize], [InMobi], [Chartboost], [DTExchange], [Kidoz], [SuperAwesome].
 
@@ -193,7 +193,7 @@ cas {
 <summary>No plugin integration</summary>
 
 ```groovy
-implementation("com.cleveradssolutions:cas-families:3.8.1")
+implementation("com.cleveradssolutions:cas-families:3.9.0")
 ```
 </details>
 
