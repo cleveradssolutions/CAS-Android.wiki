@@ -18,7 +18,7 @@
 | Prerequisites       |        |
 | ------------------- | ------ |
 | Minimum SDK version | 21+    |
-| Compile SDK version | 33+    |
+| Compile SDK version | 34+    |
 | Gradle wrapper      | 6.7.1+ |
 | Gradle plugin       | 4.2.2+ |
 ## Add Maven repositories
