@@ -17,8 +17,8 @@
 
 | Prerequisites       |        |
 | ------------------- | ------ |
-| Minimum SDK version | 21+    |
-| Compile SDK version | 34+    |
+| Minimum SDK version | 21     |
+| Compile SDK version | 34     |
 | Gradle wrapper      | 6.7.1+ |
 | Gradle plugin       | 4.2.2+ |
 ## Add Maven repositories
@@ -108,7 +108,7 @@ Our plugin will automatically add mediated network dependencies to your project,
 In your **module (app-level)** Gradle file (usually `<project>/<app-module>/build.gradle`), add the CAS services plugin inside the `plugins` block.
 ```groovy
 plugins {
-    id("com.cleveradssolutions.gradle-plugin") version "3.9.0"
+    id("com.cleveradssolutions.gradle-plugin") version "3.9.0.1"
 }
 
 cas {
