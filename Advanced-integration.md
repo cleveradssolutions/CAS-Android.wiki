@@ -57,7 +57,8 @@ cas {
   implementation("com.cleveradssolutions:vungle:7.4.0.0")       // LiftoffMonetize
   implementation("com.cleveradssolutions:inmobi:10.7.5.0")      // InMobi
   implementation("com.cleveradssolutions:chartboost:9.7.0.0")   // Chartboost
-  implementation("com.cleveradssolutions:fyber:8.3.0.0")        // DT Exchange  implementation("com.cleveradssolutions:mintegral:16.7.91.0")  // Mintegral
+  implementation("com.cleveradssolutions:fyber:8.3.0.0")        // DT Exchange 
+  implementation("com.cleveradssolutions:mintegral:16.7.91.0")  // Mintegral
   implementation("com.cleveradssolutions:applovin:12.6.0.0")    // AppLovin
   implementation("com.cleveradssolutions:facebook:6.17.0.1")    // Meta Audience Network
   implementation("com.cleveradssolutions:pangle:6.1.0.6")       // Pangle
