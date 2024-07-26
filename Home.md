@@ -108,7 +108,7 @@ Our plugin will automatically add mediated network dependencies to your project,
 In your **module (app-level)** Gradle file (usually `<project>/<app-module>/build.gradle`), add the CAS services plugin inside the `plugins` block.
 ```groovy
 plugins {
-    id("com.cleveradssolutions.gradle-plugin") version "3.9.0.1"
+    id("com.cleveradssolutions.gradle-plugin") version "3.9.1"
 }
 
 cas {
@@ -142,7 +142,7 @@ You have the option not to use the Gradle Plugin; however, this will require add
 Add dependency to `build.gradle` file.
 ```groovy
 dependencies {
-   implementation("com.cleveradssolutions:cas-sdk:3.9.0")
+   implementation("com.cleveradssolutions:cas-sdk:3.9.1")
 }
 ```
 
@@ -160,7 +160,7 @@ If you already know what to expect from ad networks and are ready to select the 
 Add one of the following lines of the standard Clever Ads Solution to module `build.gradle` file.
 ### An Optimal Ads Solution
 Contains a number of stable ads networks that are recommended for use in most applications:  
-[Google Ads], [Unity Ads], [IronSource], [LiftoffMonetize], [InMobi], [Yandex Ads], [Mintegral], [Pangle], [Chartboost], [DTExchange], [AppLovin], [AudienceNetwork], [Bigo].
+[Google Ads], [Unity Ads], [IronSource], [LiftoffMonetize], [InMobi], [Yandex Ads], [Mintegral], [Pangle], [Chartboost], [DTExchange], [AppLovin], [AudienceNetwork], [Bigo], CASExchange.
 
 ```groovy
 cas {
@@ -172,7 +172,7 @@ cas {
 <summary>No plugin integration</summary>
 
 ```groovy
-implementation("com.cleveradssolutions:cas:3.9.0")
+implementation("com.cleveradssolutions:cas:3.9.1")
 ```
 </details>
 
@@ -193,7 +193,7 @@ cas {
 <summary>No plugin integration</summary>
 
 ```groovy
-implementation("com.cleveradssolutions:cas-families:3.9.0")
+implementation("com.cleveradssolutions:cas-families:3.9.1")
 ```
 </details>
 

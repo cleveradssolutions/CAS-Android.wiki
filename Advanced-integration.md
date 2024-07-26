@@ -38,6 +38,9 @@ cas {
         pangle = true  
         yandexAds = true  
         bigoAds = true  
+        casExchange = true
+        startIO = true  
+        hyprMX = true  
     }  
 }
 ```
@@ -46,20 +49,23 @@ cas {
 <summary>No plugin integration</summary>
 
 ```groovy
-  implementation("com.cleveradssolutions:ironsource:8.2.0.0")   // IronSource
+  implementation("com.cleveradssolutions:ironsource:8.2.1.1")   // IronSource
   implementation("com.cleveradssolutions:google:23.2.0.0")      // Google Ads | Admob
   implementation("com.cleveradssolutions:unity:4.12.1.0")       // Unity Ads
   implementation("com.cleveradssolutions:kidoz:9.1.2.0")        // Kidoz
-  implementation("com.cleveradssolutions:superawesome:9.3.2.0") // SuperAwesome
+  implementation("com.cleveradssolutions:superawesome:9.4.0.0") // SuperAwesome
   implementation("com.cleveradssolutions:vungle:7.4.0.0")       // LiftoffMonetize
-  implementation("com.cleveradssolutions:inmobi:10.7.4.0")      // InMobi
+  implementation("com.cleveradssolutions:inmobi:10.7.5.0")      // InMobi
   implementation("com.cleveradssolutions:chartboost:9.7.0.0")   // Chartboost
-  implementation("com.cleveradssolutions:fyber:8.2.7.1")        // DT Exchange  implementation("com.cleveradssolutions:mintegral:16.7.81.0")  // Mintegral
-  implementation("com.cleveradssolutions:applovin:12.5.0.0")    // AppLovin
+  implementation("com.cleveradssolutions:fyber:8.3.0.0")        // DT Exchange  implementation("com.cleveradssolutions:mintegral:16.7.91.0")  // Mintegral
+  implementation("com.cleveradssolutions:applovin:12.6.0.0")    // AppLovin
   implementation("com.cleveradssolutions:facebook:6.17.0.1")    // Meta Audience Network
-  implementation("com.cleveradssolutions:pangle:6.1.0.5")       // Pangle
-  implementation("com.cleveradssolutions:yandex:27.2.0.0")      // Yandex Ads
-  implementation("com.cleveradssolutions:bigo:4.8.1.0")         // Bigo
+  implementation("com.cleveradssolutions:pangle:6.1.0.6")       // Pangle
+  implementation("com.cleveradssolutions:yandex:27.2.0.1")      // Yandex Ads
+  implementation("com.cleveradssolutions:bigo:4.8.2.0")         // Bigo
+  implementation("com.cleveradssolutions:cas-exchange:3.9.1")   // CASExchange
+  implementation("com.cleveradssolutions:startio:5.0.2.0")      // StartIO
+  implementation("com.cleveradssolutions:hyprmx:6.4.1.0")       // HyprMX
 ```
 
 </details>
@@ -69,6 +75,7 @@ cas {
 >  - To increase revenue from Google Ads or Unity Ads monetization, you need to include the IronSource adapter.
 >  - The Meta Audience Network requires [Additional implementations](Additional-Meta-AudienceNetwork-steps).
 > - The Yandex Ads requires [Additional implementations](Additional-Yandex-Mobile-Ads-steps), also do NOT provide monetization in COPPA protected regions.
+> - The HyprMX is focused on the USA and Canada regions only. Your apps must be approved for monetization.
 
 ## Closed beta ad adapters
 
@@ -79,12 +86,9 @@ cas {
 ```groovy
 cas {  
     adapters {
-        casExchange = true
         ogury = true
         loopMe = true
-        startIO = true  
         madex = true  
-        hyprMX = true  
         smaato = true  
     }  
 }
@@ -94,12 +98,9 @@ cas {
 <summary>No plugin integration</summary>
 
 ```groovy
-  implementation("com.cleveradssolutions:cas-exchange:3.9.0")   // CASExchange
   implementation("com.cleveradssolutions:ogury:5.8.0.0")        // Ogury
   implementation("com.cleveradssolutions:loopme:9.0.5.0")       // LoopMe
-  implementation("com.cleveradssolutions:startio:5.0.2.0")      // StartIO
-  implementation("com.cleveradssolutions:madex:1.5.1.0")        // Madex
-  implementation("com.cleveradssolutions:hyprmx:6.4.1.0")       // HyprMX
+  implementation("com.cleveradssolutions:madex:1.5.1.1")        // Madex
   implementation("com.cleveradssolutions:smaato:22.0.2.1")      // Smaato
 ```
 
@@ -108,7 +109,6 @@ cas {
 > [!NOTE]  
 > - Please note that you may need to add additional [maven repositories](Home) for your project.
 > - The Madex is focused on the CIS region only. Permission to access geolocation is already enabled in the SDK. Read more about [Geolocation data collection](https://madex.gitbook.io/madex-documentation/android-sdk/installing-and-configuring-the-sdk#geolocation-data-collection)
-> - The HyprMX is focused on the USA and Canada regions only. Your apps must be approved for monetization.
 > - The Smaato is support Banner ads only.
 
 ## Cross-promotion
@@ -126,7 +126,7 @@ cas {
 <summary>No plugin integration</summary>
 
 ```groovy
-  implementation("com.cleveradssolutions:cas-promo:3.9.0")
+  implementation("com.cleveradssolutions:cas-promo:3.9.1")
 ```
 
 </details>
