@@ -54,16 +54,16 @@ cas {
   implementation("com.cleveradssolutions:unity:4.12.1.0")       // Unity Ads
   implementation("com.cleveradssolutions:kidoz:9.1.2.0")        // Kidoz
   implementation("com.cleveradssolutions:superawesome:9.4.0.0") // SuperAwesome
-  implementation("com.cleveradssolutions:vungle:7.4.0.0")       // LiftoffMonetize
+  implementation("com.cleveradssolutions:vungle:7.4.0.1")       // LiftoffMonetize
   implementation("com.cleveradssolutions:inmobi:10.7.5.0")      // InMobi
   implementation("com.cleveradssolutions:chartboost:9.7.0.0")   // Chartboost
   implementation("com.cleveradssolutions:fyber:8.3.0.0")        // DT Exchange 
-  implementation("com.cleveradssolutions:mintegral:16.7.91.0")  // Mintegral
+  implementation("com.cleveradssolutions:mintegral:16.8.11.0")  // Mintegral
   implementation("com.cleveradssolutions:applovin:12.6.0.0")    // AppLovin
   implementation("com.cleveradssolutions:facebook:6.17.0.1")    // Meta Audience Network
-  implementation("com.cleveradssolutions:pangle:6.1.0.6")       // Pangle
-  implementation("com.cleveradssolutions:yandex:27.2.0.1")      // Yandex Ads
-  implementation("com.cleveradssolutions:bigo:4.8.2.0")         // Bigo
+  implementation("com.cleveradssolutions:pangle:6.1.0.7")       // Pangle
+  implementation("com.cleveradssolutions:yandex:27.2.0.2")      // Yandex Ads
+  implementation("com.cleveradssolutions:bigo:4.9.0.0")         // Bigo
   implementation("com.cleveradssolutions:cas-exchange:3.9.1")   // CASExchange
   implementation("com.cleveradssolutions:startio:5.0.2.0")      // StartIO
   implementation("com.cleveradssolutions:hyprmx:6.4.1.0")       // HyprMX
