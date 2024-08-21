@@ -183,7 +183,7 @@ Here is an example that creates a `CASNativeView` and populates it with a `Na
 ```kotlin
 fun displayNativeAd(nativeAd: NativeAdContent) {
     val adView = inflateNativeAdView(container)
-    populateNativeAdView(adView, nativeAd) 
+    populateNativeAdView(adView) 
     
     adView.setNativeAd(nativeAd)
     
@@ -207,8 +207,8 @@ fun inflateNativeAdView(parent: ViewGroup): CASNativeView {
 #### 2. Populate and register the asset views 
 To populate the ad view with content, you need to register all the asset views that may be used. 
 ```kotlin
-fun populateNativeAdView(adView: CASNativeView, nativeAd: NativeAdContent) {
-    // adChoicesView can be not set to create CASChoicesView automaticaly
+fun populateNativeAdView(adView: CASNativeView) {
+    // You can also omit adChoicesView and it will be created automatically.
     adView.adChoicesView = adView.findViewById<CASChoicesView>(R.id.ad_choices_view)  
     
     adView.mediaView = adView.findViewById<CASMediaView>(R.id.ad_media_view)  

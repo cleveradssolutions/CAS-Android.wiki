@@ -1,6 +1,15 @@
 > [!NOTE]  
 > Please note that the new CAS 4.0.0-beta1 version is available as an early release and may have issues.
 
+## Changes
+CAS 4.0 introduces several enhancements to streamline management and improve the stability of in-app ads:
+
+- **Unified Management:** All ad formats are now managed using a CAS ID string with the new `CASAppOpen`, `CASInterstitial` and `CASRewarded` ad objects. Read more about the new implementation below. Previously, this required working with a `MediationManager` instance.
+- **Ad Type Management:** Use `ManagerBuilder.withAdTypes()` only if you continue to use `MediationManager` for ad requests. For the new `CASInterstitial` and `CASRewarded` implementations, you should skip this function call.
+- **Preloading and Caching:** You can now preload and cache multiple instances of ads for each ad format, reducing latency and improving ad display performance.
+- **User ID Specification:** The `CAS.targetingOptions.userId` property is now available for specifying the User ID. The previous method using `ManagerBuilder.withUserID()` has been deprecated.
+- **Banner View Constructor:** A new constructor for `CASBannerView` has been added that accepts a CAS ID parameter. The old constructor that accepted a `MediationManager` parameter is now deprecated.
+
 ## Integration
 In addition to the lines described in the [Add Maven repositories](Home#add-maven-repositories) section, please add the beta maven repository to your `settings.gradle` file.
 ```groovy
@@ -40,14 +49,30 @@ cas {
 }
 ```
 
-## Changes
-Coming soon...
+## CAS ID
+In most cases, a `casId` is the same as your application package name. 
+Use `demo` as the `casId` to receive a demo ad for testing your implementation.
+```kotlin
+val casId = if (BuildConfig.DEBUG) "demo" else BuildConfig.APPLICATION_ID
+```
 
-## AdError
-- The `AdError.message` provides more detailed error information. There can be multiple detailed messages for a single error code. 
-- All error code constants moved from `AdError` to `AdErrorCode`.
-- New errors have been added: `AdErrorCode.TIMEOUT` and `AdErrorCode.NOT_INITIALIZED`.
+## Autoload Ad mode
+If enabled, the ad will automatically load new content when the current ad is dismissed or completed. Additionally, it will automatically retry loading the ad if an error occurs during the loading process.  
 
+Previously, you used settings to choose between automatic or manual loading modes. (Deprecated)
+```kotlin
+CAS.settings.loadingMode = LoadingManagerMode.Manual
+```
+
+With the update to CAS 4.0, you can now configure automatic loading individually for each ad object. Below is an example of using the `isAutoloadEnabled` property and the default value for each ad format.
+```kotlin
+bannerView.isAutoloadEnabled = CAS.settings.loadingMode != LoadingManagerMode.Manual
+
+interstitialAd.isAutoloadEnabled = false
+rewardedAd.isAutoloadEnabled = false
+appOpenAd.isAutoloadEnabled = false
+```
+The `CASNativeLoader` does not have an autoload ad mode.
 
 ## OnAdImpressionListener (new)
 A functional interface for listening to ad impression events.
@@ -56,9 +81,10 @@ val impressionListener = OnAdImpressionListener { ad: AdContent ->
     // Called when an ad impression occurs.  
 }
 ```
+Each ad format has an `onImpressionListener` property within the ad object for registering a listener.
 
 ### AdContent (new)
-The deprecated `AdImpression` (`AdStatusHandler`) has been replaced by the new `AdContent` data structure, which contains information about the loaded/displayed ad. You can access `AdContent` using `OnAdImpressionListener`, `ScreenAdContentCallback`, or `NativeAdContentCallback`.
+The deprecated `AdImpression` (`AdStatusHandler`) has been replaced by the new `AdContent` data structure, which contains information about the loaded/displayed ad. You can access `AdContent` using `OnAdImpressionListener`, `ScreenAdContentCallback`, or `NativeAdContentCallback`.
 
  * format: `AdFormat`  - Gets the format of the ad that is shown.  See new `AdFormat` enum.
  * sourceName: `String`  - Gets the display name of the mediated network that purchased the impression.
@@ -98,15 +124,17 @@ val screenCallback = object : ScreenAdContentCallback(){
 }
 ```
 
-## App Open Ad
-The App Open Ad format has been newly implemented in the `com.cleveradssolutions.sdk.screen.CASAppOpen` class. 
+> [!NOTE]  
+> Note that you must keep a reference to the ad object outside of the `ScreenAdContentCallback` implementation throughout its use. 
 
-In most cases, a `casId` is the same as your application package name. Use `demo` as the `casId` to receive a demo ad for testing your implementation.
+Ensure that the reference to the ad object is maintained in your code to avoid losing it and missing out on important callbacks. The ad object may be freed from memory if it is no longer in use, and in that case, callbacks will not be triggered. 
+
+## App Open Ad
+The App Open Ad format has been newly implemented in the `com.cleveradssolutions.sdk.screen.CASAppOpen` class. 
 ```kotlin
 import com.cleveradssolutions.sdk.screen.CASAppOpen
-...
 
-val casId = if (BuildConfig.DEBUG) "demo" else BuildConfig.APPLICATION_ID
+// Can be initialized along with the activity.
 val appOpenAd = CASAppOpen(this, casId)
 
 override fun onCreate(savedInstanceState: Bundle?) {
@@ -132,5 +160,98 @@ override fun onDestroy() {
 ```
 
 
-> [!NOTE]  
-> Note that you must keep a reference to the ad object throughout its use. The ad object may be freed from memory if it is no longer in use, and in that case, callbacks will not be triggered.
+## Interstitial Ad
+The Interstitial Ad format has been newly implemented in the `com.cleveradssolutions.sdk.screen.CASInterstitial` class. 
+```kotlin
+import com.cleveradssolutions.sdk.screen.CASInterstitial
+
+// Can be initialized along with the activity.
+val interstitialAd = CASInterstitial(this, casId)
+
+override fun onCreate(savedInstanceState: Bundle?) {
+    super.onCreate(savedInstanceState)
+    // Optionally, you can register listeners.
+    interstitialAd.contentCallback = screenCallback
+    interstitialAd.onImpressionListener = impressionListener
+
+    interstitialAd.isAutoloadEnabled = false // By default disabled
+}
+
+fun loadInterstitialAd() {
+    if (interstitialAd.isAutoloadEnabled == false) {
+        interstitialAd.load()
+    }
+}
+
+// Not mandatory, but you can check the ad loaded
+fun isInterstitialAdLoaded(): Boolean {
+    return interstitialAd.isLoaded
+}
+
+fun showInterstitialAd() {
+    interstitialAd.show(this)
+}
+
+override fun onDestroy() {
+    interstitialAd.destroy()
+    super.onDestroy()  
+}
+```
+
+### Minimum interval between Interstitial ads
+Attempting to show a new ad within this interval after the previous ad has closed will result in a call to `ScreenAdContentCallback.onAdFailedToShow` with `AdErrorCode.NOT_PASSED_INTERVAL`. By default, this interval is set to 0 seconds, or it uses the global `CAS.settings.interstitialInterval` value.
+```kotlin
+interstitialAd.minInterval = 0
+```
+
+## App Return Ad
+Automatic display of App Return Ads is available for `CASAppOpen` and `CASInterstitial`. To enable this feature, use the `isAutoshowEnabled` property. Note that the ad must be ready for display at the time of returning to the app. By default disabled.
+```kotlin
+appOpenAd.isAutoshowEnabled = true
+interstitialAd.isAutoshowEnabled = true
+```
+
+## Rewarded Ad
+The Interstitial Ad format has been newly implemented in the `com.cleveradssolutions.sdk.screen.CASRewarded class. 
+```kotlin
+import com.cleveradssolutions.sdk.screen.CASRewarded
+
+// Can be initialized along with the activity.
+val rewardedAd = CASRewarded(this, casId)
+
+override fun onCreate(savedInstanceState: Bundle?) {
+    super.onCreate(savedInstanceState)
+    // Optionally, you can register listeners.
+    rewardedAd.contentCallback = screenCallback
+    rewardedAd.onImpressionListener = impressionListener
+
+    rewardedAd.isAutoloadEnabled = false // By default disabled
+}
+
+fun loadRewardedAd() {
+    if (rewardedAd.isAutoloadEnabled == false) {
+        rewardedAd.load()
+    }
+}
+
+// Not mandatory, but you can check the ad loaded
+fun isRewardedAdLoaded(): Boolean {
+    return rewardedAd.isLoaded
+}
+
+fun showRewardedAd() {
+    rewardedAd.show(this) { ad: AdContent ->
+        // Called when a user earns a reward from the ad.
+    }
+}
+
+override fun onDestroy() {
+    rewardedAd.destroy()
+    super.onDestroy()  
+}
+```
+
+## AdError
+- The `AdError.message` provides more detailed error information. There can be multiple detailed messages for a single error code. 
+- All error code constants moved from `AdError` to `AdErrorCode`.
+- New errors have been added: `AdErrorCode.TIMEOUT` and `AdErrorCode.NOT_INITIALIZED`.
