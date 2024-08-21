@@ -141,11 +141,12 @@ Once you have loaded an ad, all that remains is to display it to your users.
 For the Native Ad format, there is the corresponding `CASNativeView` class. This class is a `ViewGroup` that publishers should use as the root for the `NativeAdContent`. A single `CASNativeView` corresponds to a single native ad. Each view used to display that ad's assets (the `ImageView` that displays the screenshot asset, for instance) should be a child of the `CASNativeView` object.
 
 ## Display native ad Templates
-The easiest way to integrate native ads into your app is via the templates API. You just need to specify the size in which you want to display the native ad and create a `CASNativeView` using the constructor with the `AdSize` parameter.
+The easiest way to integrate native ads into your app is via the templates API. You just need to specify the size in which you want to display the native ad and create a `CASNativeView` and `setNativeAdTemplate` with the `AdSize` parameter.
 ```kotlin
 fun displayNativeAd(nativeAd: NativeAdContent) {
     val adSize = AdSize.MEDIUM_RECTANGLE
-    val adView = CASNativeView(this, nativeAd, adSize)
+    val adView = CASNativeView(this)
+    adView.setNativeAdTemplate(nativeAd, adSize)
     container.removeAllViews()
     container.addView(adView)
 

@@ -174,7 +174,7 @@ override fun onCreate(savedInstanceState: Bundle?) {
     interstitialAd.contentCallback = screenCallback
     interstitialAd.onImpressionListener = impressionListener
 
-    interstitialAd.isAutoloadEnabled = false // By default disabled
+    interstitialAd.isAutoloadEnabled = false // Disabled by default
 }
 
 fun loadInterstitialAd() {
@@ -205,7 +205,7 @@ interstitialAd.minInterval = 0
 ```
 
 ## App Return Ad
-Automatic display of App Return Ads is available for `CASAppOpen` and `CASInterstitial`. To enable this feature, use the `isAutoshowEnabled` property. Note that the ad must be ready for display at the time of returning to the app. By default disabled.
+Automatic display of App Return Ads is available for `CASAppOpen` and `CASInterstitial`. To enable this feature, use the `isAutoshowEnabled` property. Note that the ad must be ready for display at the time of returning to the app. Disabled by default.
 ```kotlin
 appOpenAd.isAutoshowEnabled = true
 interstitialAd.isAutoshowEnabled = true
@@ -225,7 +225,7 @@ override fun onCreate(savedInstanceState: Bundle?) {
     rewardedAd.contentCallback = screenCallback
     rewardedAd.onImpressionListener = impressionListener
 
-    rewardedAd.isAutoloadEnabled = false // By default disabled
+    rewardedAd.isAutoloadEnabled = false // Disabled by default
 }
 
 fun loadRewardedAd() {
