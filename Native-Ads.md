@@ -4,6 +4,7 @@ This page shows how to use the SDK to load [native ads](https://support.google.
 
 - [Load an Ad](#load-an-ad)
   - [Load multiple ads (optional)](#load-multiple-ads-optional)
+  - [Validate Ad Content (optional)](#validate-ad-content-optional)
   - [Release resources](#release-resources)
 - [Display an Ad](#display-an-ad)
   - [Display native Ad Templates](#display-native-ad-templates)
@@ -12,14 +13,15 @@ This page shows how to use the SDK to load [native ads](https://support.google.
   - [Media Content](#media-content) 
   - [Ad attribution](#ad-attribution) 
   - [AdChoices overlay](#adchoices-overlay) 
-  - [Star Rating view](#star-rating-view) [Size and layout](#size-and-layout)
+  - [Star Rating view](#star-rating-view) 
+  - [Size and layout](#size-and-layout)
 
 # Load an Ad
 Native ads are loaded with the `CASNativeLoader` class. A `NativeAdContentCallback` class for handling events related to native ad content.  
 In most cases, a `casId` is the same as your application package name. Use `demo` as the `casId` to receive a demo ad for testing your implementation.
 
 ```kotlin
-val casId = if(BuildConfig.DEBUG) "demo" else BuildConfig.APPLICATION_ID
+val casId = if (BuildConfig.DEBUG) "demo" else BuildConfig.APPLICATION_ID
 
 val nativeAdCallback = object : NativeAdContentCallback() {  
     override fun onNativeAdLoaded(nativeAd: NativeAdContent, ad: AdContent) {  
@@ -38,13 +40,22 @@ val nativeAdCallback = object : NativeAdContentCallback() {
     }  
 }
 
-val adLoader = CASNativeLoader(context, casId, callback)
-adLoader.adChoicesPlacement = AdChoicesPlacement.TOP_LEFT
+fun loadNativeAd() {
+    val adLoader = CASNativeLoader(context, casId, callback)
+    adLoader.adChoicesPlacement = AdChoicesPlacement.TOP_LEFT
+    
+    adLoader.load()
+}
 
-adLoader.load()
+fun keepNativeAdInMemory(nativeAd: NativeAdContent) {
+    loadedNativeAds.add(nativeAd)
+}
 ```
 
 After a call to `load()`, a single callback is made to the previously defined `NativeAdContentCallback` to deliver the native ad object or report an error.
+
+> [!NOTE]  
+> A single `NativeAdContent` can be displayed only once. Attempting to display the ad that has already been displayed will result in the `onAdFailedToShow` callback.
 
 ### Load multiple ads (optional)
 The `load()` method takes an additional parameter: the number of ads the SDK should attempt to load for the request. It's not guaranteed that the SDK will return the exact number of ads requested.
@@ -71,15 +82,35 @@ Apps requesting multiple ads should call `CASNativeLoader.isLoading` in their 
     } 
 ```
 
+### Validate Ad Content (optional)
+Native ads can be preloaded and cached to reduce latency when displaying ads to users. However, these ads have a limited lifespan and can expire after a certain period. Therefore, you should validate the ad content before displaying it.  
+Use the `NativeAdContent.isExpired` property to check if the ad has expired. Attempting to display an expired ad will result in an `onAdFailedToShow` callback.
+```kotlin
+    override fun onNativeAdLoaded(nativeAd: NativeAdContent, ad: AdContent) {    
+        keepNativeAdInMemory(nativeAd)
+        // Do not display the ad here;
+        // call tryDisplayNativeAdAtIndex() to display it later
+    }
+...
+    
+fun tryDisplayNativeAdAtIndex(index: Int): Boolean {
+    loadedNativeAds.getOrNull(index)?.let { nativeAd ->
+        if (!nativeAd.isExpired) {
+            displayNativeAd(nativeAd)
+            return true
+        }
+    }
+    return false
+}
+```
+
+If you are displaying the ad immediately in `onNativeAdLoaded`, there is no need to check its validity, as it is guaranteed to be fresh at that point.
+
 ### Release resources
 Be sure to use the `destroy()` method on all loaded native ads, even if they weren't used or referenced. This releases utilized resources and prevents memory leaks. 
 
 Ensure that all `NativeAdContent` references are destroyed in your activity's `onDestroy()` method.
 ```kotlin
-fun keepNativeAdInMemory(nativeAd: NativeAdContent) {
-    loadedNativeAds.add(nativeAd)
-}
-
 fun onDestroy(){
     for (ad in loadedNativeAds) {
         ad.destroy()
@@ -117,6 +148,12 @@ fun displayNativeAd(nativeAd: NativeAdContent) {
     val adView = CASNativeView(this, nativeAd, adSize)
     container.removeAllViews()
     container.addView(adView)
+
+    // You have the flexibility to modify the view as needed to suit your preferences.
+    // Default values are shown below.
+    adView.setBackgroundColor(Color.WHITE)  
+    adView.callToActionView?.setBackgroundResource(R.drawable.cas_rounded_button)
+    adView.headlineView?.setTextColor(Color.parseColor("#80000000"))
 }
 ```
 
@@ -135,9 +172,9 @@ The view hierarchy for a native ad that uses a `LinearLayout` to display its a
         <com.cleveradssolutions.sdk.nativead.CASMediaView
             android:id="@+id/ad_media_view" />
         <com.cleveradssolutions.sdk.nativead.CASStarRatingView
-            android:id="@+id/ad_media_view" />
+            android:id="@+id/ad_star_rating" />
 
-        // Other assets such as image or call to action, etc follow.
+        <!-- Other assets such as image or call to action, etc follow. -->
     </LinearLayout>
 </com.cleveradssolutions.sdk.nativead.CASNativeView>
 ```
@@ -198,10 +235,9 @@ This final step registers the native ad object with the view that's responsible 
 ```kotlin
 adView.setNativeAd(nativeAd)
 ```
-Note that you could also reuse an existing `CASNativeView` if there's one in your fragment or activity, or even create an instance dynamically without using a layout file. Just call `setNativeAd` for each new `NativeAdContent`.
+Note that you can also reuse an existing `CASNativeView` if one is already present in your fragment or activity, or you can create an instance dynamically without using a layout file. Simply call `setNativeAd` for each new `NativeAdContent`.
 
 # Native Ad assets
-All native ad assets must be contained inside the `CASNativeView`.
 
 | Name             | Type           | Required    | Included                   | Description                                                                                                                                 |
 | ---------------- | -------------- | ----------- | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -218,23 +254,23 @@ All native ad assets must be contained inside the `CASNativeView`.
 | reviewCountView  | TextView       | No          | Not always                 | The number of reviews the app has received.                                                                                                 |
 | starRatingView   | View           | No          | Not always                 | The rating from 0-5 that represents the average rating of the app in a store.                                                               |
 
-#### Media Content
+### Media Content
 You're required to use the `CASMediaView` asset instead of the `ImageView` asset if you want to include a main image asset in the layout for your native ad.  
 The `CASMediaView` is a special `View` designed to display the main media asset, either video or image. Can be defined in an XML layout or constructed dynamically. It should be placed within the view hierarchy of a `CASNativeView`, just like any other asset view.  The media view will be populated automatically when calling setNativeAd().
 - Check if the video asset is available using `nativeAd.hasVideoContent`.
 - Check if the image asset is available using `nativeAd.hasImageContent`.
 - Obtain the recommended aspect ratio of the media content using `nativeAd.mediaContentAspectRatio`.
 
-#### Ad attribution
+### Ad attribution
 You must clearly display the text "Ad", "Advertisement", or "Sponsored" (localized appropriately). The badge is required to be a minimum of 15px height and width. Ad attribution must be displayed at the top of the ad.
 
-#### AdChoices overlay
+### AdChoices overlay
 Ad AdChoices overlay logo must be displayed at the top of the ad 
 Each ad view must display an AdChoices overlay logo. Also, it's important that the AdChoices overlay be easily seen, so choose background colors and images appropriately.
-##### AdChoices placements
+#### AdChoices placements
 An AdChoices overlay can be added by the SDK if `CASNativeView.adChoicesView` not registered. Leave space in your preferred corner of your native ad view for the automatically inserted AdChoices logo.  
 Set `CASNativeLoader.adChoicesPlacement` by `AdChoicesPlacement` constants. By default the AdChoices icon position is set to the top right.
-##### AdChoices custom view
+#### AdChoices custom view
 The AdChoices custom view feature lets you position the AdChoices icon in a custom location. This is different from AdChoices position controls, which only allows specification of one of the four corners.  
 The following example demonstrates how to set a custom AdChoices view, with the AdChoices icon rendered inside the `CASChoicesView`.
 ```kotlin
@@ -245,7 +281,7 @@ adView.adChoicesView = adChoidesView
 > [!NOTE]  
 > Google Ads does not support `adView.adChoicesView`. Instead, specify the desired `AdChoicesPlacement` for the logo. Other ad sources will display their logo in your custom view.
 
-#### Star Rating view
+### Star Rating view
 The rating from 0.0-5.0 that represents the average rating of the app in a store.
  - Use `CASStarRatingView` template with auto populate rating value.
 ```kotlin
@@ -268,7 +304,7 @@ nativeAd.starRating?.let {
 }
 ```
 
-#### Size and layout
+### Size and layout
 Native ads smaller than 32x32dp won't serve. Ads this small can be difficult to see or interact with and may adversely affect the display quality of advertiser assets.
 
 For native video ads, the main asset `mediaView` must be at least 120x120dp. Video ads won't serve to implementations with main asset `CASMediaViews`smaller than 120dp in any dimension.
