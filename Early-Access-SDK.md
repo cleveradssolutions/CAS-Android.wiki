@@ -1,5 +1,5 @@
 > [!NOTE]  
-> Please note that the new CAS 4.0.0-beta2 version is available as an early release and may have issues.
+> Please note that the new CAS 4.0.0-beta3 version is available as an early release and may have issues.
 
 ## Changes
 CAS 4.0 introduces several enhancements to streamline management and improve the stability of in-app ads:
@@ -48,7 +48,7 @@ dependencyResolutionManagement {
 Continue with [Plugin integration](Home#option-1-plugin-integration), using the beta version:
 ```groovy
 plugins {
-    id("com.cleveradssolutions.gradle-plugin") version "4.0.0-beta2"
+    id("com.cleveradssolutions.gradle-plugin") version "4.0.0-beta3"
 }
 
 cas {
