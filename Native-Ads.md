@@ -31,7 +31,7 @@ val nativeAdCallback = object : NativeAdContentCallback() {
     override fun onNativeAdFailedToLoad(error: AdError) {  
         // (Optional) Handle Ad load errors  
     }  
-    override fun onAdFailedToShow(nativeAd: NativeAdContent, error: AdError) {  
+    override fun onNativeAdFailedToShow(nativeAd: NativeAdContent, error: AdError) {  
         // (Optional) Handle Ad render errors. 
         // Called from CASNativeView.setNativeAd(nativeAd)  
     }  

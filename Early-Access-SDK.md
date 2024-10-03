@@ -10,6 +10,28 @@ CAS 4.0 introduces several enhancements to streamline management and improve the
 - **User ID Specification:** The `CAS.targetingOptions.userId` property is now available for specifying the User ID. The previous method using `ManagerBuilder.withUserID()` has been deprecated.
 - **Banner View Constructor:** A new constructor for `CASBannerView` has been added that accepts a CAS ID parameter. The old constructor that accepted a `MediationManager` parameter is now deprecated.
 
+### Beta 3
+- Includes adapter updates from version 3.9.4.
+- Fixed internal critical bugs in mediation.
+- Optimized some internal processes.
+- The `NativeAdContentCallback.onAdFailedToShow` function renamed to  `onNativeAdFailedToShow`.
+- Added new adapter for YSO Network. Contact our manager if you want to try a new ad network. To integrate, you need to add a new repository to project settings:
+```groovy
+maven {  
+    name = "YSOAdsRepo"  
+    url = "https://ysonetwork.s3.eu-west-3.amazonaws.com/sdk/android"  
+    content { it.includeGroup("com.ysocorp") }  
+}
+```
+And include the adapter to build:
+```groovy
+cas {
+    adapters {
+        ysoNetwork = true
+    }
+}
+```
+
 ### Beta 2
 - Fixed some internal exceptions.
 - Added `CASMediaView.imageScaleType` property.
@@ -60,8 +82,36 @@ cas {
 In most cases, a `casId` is the same as your application package name. 
 Use `demo` as the `casId` to receive a demo ad for testing your implementation.
 ```kotlin
-val casId = if (BuildConfig.DEBUG) "demo" else BuildConfig.APPLICATION_ID
+val casId = if (BuildConfig.DEBUG) CAS.TEST_ID else BuildConfig.APPLICATION_ID
 ```
+
+## Initialize Ads
+You can skip the manual call for ad initialization, and then the SDK will automatically perform the initialization before the first ad load. However, if it's important for you to change the configuration or listen to states of the Consent Flow, make sure to initialize it at least once before the first ad load.
+```kotlin
+override fun onCreate() {  
+    super.onCreate()
+    
+    CAS.buildManager()  
+        .withManagerId(casId)
+        .withConsentFlow(  
+            ConsentFlow(isEnabled = true)  
+                .withDismissListener {  
+                    Log.d(TAG, "Consent flow dismissed")  
+                }  
+        )  
+        .withCompletionListener {  
+            if (it.error == null) {  
+                Log.d(TAG, "Ads initialized")  
+            } else {  
+                Log.d(TAG, "Ads initialization failed: " + it.error)  
+            }  
+        }  
+        .build(this)
+}
+```
+
+> [!NOTE]  
+> Use `ManagerBuilder.withAdTypes()` only if you continue to use `MediationManager` for ad requests. For the new `CASInterstitial` and `CASRewarded` implementations, you should skip this function call.
 
 ## Autoload Ad mode
 If enabled, the ad will automatically load new content when the current ad is dismissed or completed. Additionally, it will automatically retry loading the ad if an error occurs during the loading process.  
@@ -71,7 +121,7 @@ Previously, you used settings to choose between automatic or manual loading mode
 CAS.settings.loadingMode = LoadingManagerMode.Manual
 ```
 
-With the update to CAS 4.0, you can now configure automatic loading individually for each ad object. Below is an example of using the `isAutoloadEnabled` property and the default value for each ad format.
+With the update to CAS 4.0, you can now configure automatic loading individually for each ad object. Below is an example of using the `isAutoloadEnabled` property **and the default value for each ad format**.
 ```kotlin
 bannerView.isAutoloadEnabled = CAS.settings.loadingMode != LoadingManagerMode.Manual
 
@@ -139,8 +189,6 @@ Ensure that the reference to the ad object is maintained in your code to avoid l
 ## App Open Ad
 The App Open Ad format has been newly implemented in the `com.cleveradssolutions.sdk.screen.CASAppOpen` class. 
 ```kotlin
-import com.cleveradssolutions.sdk.screen.CASAppOpen
-
 // Can be initialized along with the activity.
 val appOpenAd = CASAppOpen(this, casId)
 
@@ -170,8 +218,6 @@ override fun onDestroy() {
 ## Interstitial Ad
 The Interstitial Ad format has been newly implemented in the `com.cleveradssolutions.sdk.screen.CASInterstitial` class. 
 ```kotlin
-import com.cleveradssolutions.sdk.screen.CASInterstitial
-
 // Can be initialized along with the activity.
 val interstitialAd = CASInterstitial(this, casId)
 
@@ -221,8 +267,6 @@ interstitialAd.isAutoshowEnabled = true
 ## Rewarded Ad
 The Interstitial Ad format has been newly implemented in the `com.cleveradssolutions.sdk.screen.CASRewarded class. 
 ```kotlin
-import com.cleveradssolutions.sdk.screen.CASRewarded
-
 // Can be initialized along with the activity.
 val rewardedAd = CASRewarded(this, casId)
 

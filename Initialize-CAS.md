@@ -22,7 +22,7 @@ In most cases, a `casId` is the same as your application package name.
 import com.cleversolutions.ads.*;
 import com.cleversolutions.ads.android.CAS;
 
-class MainApplication extends Application{
+class MainApplication extends Application {
 
   @Override
   protected void onCreate() {
@@ -45,7 +45,7 @@ class MainApplication extends Application{
        .withAdTypes(AdType.Banner, AdType.Interstitial, AdType.Rewarded)
        // Use Test ads or live ads
        .withTestAdMode(isTestBuild)
-       .initialize(this);
+       .build(this);
   }
 }
 ```
