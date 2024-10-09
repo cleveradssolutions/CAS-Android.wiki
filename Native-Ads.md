@@ -55,7 +55,7 @@ fun keepNativeAdInMemory(nativeAd: NativeAdContent) {
 After a call to `load()`, a single callback is made to the previously defined `NativeAdContentCallback` to deliver the native ad object or report an error.
 
 > [!NOTE]  
-> A single `NativeAdContent` can be displayed only once. Attempting to display the ad that has already been displayed will result in the `onAdFailedToShow` callback.
+> A single `NativeAdContent` can be displayed only once. Attempting to display the ad that has already been displayed will result in the `onNativeAdFailedToShow` callback.
 
 ### Load multiple ads (optional)
 The `load()` method takes an additional parameter: the number of ads the SDK should attempt to load for the request. It's not guaranteed that the SDK will return the exact number of ads requested.
@@ -84,7 +84,7 @@ Apps requesting multiple ads should call `CASNativeLoader.isLoading` in their 
 
 ### Validate Ad Content (optional)
 Native ads can be preloaded and cached to reduce latency when displaying ads to users. However, these ads have a limited lifespan and can expire after a certain period. Therefore, you should validate the ad content before displaying it.  
-Use the `NativeAdContent.isExpired` property to check if the ad has expired. Attempting to display an expired ad will result in an `onAdFailedToShow` callback.
+Use the `NativeAdContent.isExpired` property to check if the ad has expired. Attempting to display an expired ad will result in an `onNativeAdFailedToShow` callback.
 ```kotlin
     override fun onNativeAdLoaded(nativeAd: NativeAdContent, ad: AdContent) {    
         keepNativeAdInMemory(nativeAd)

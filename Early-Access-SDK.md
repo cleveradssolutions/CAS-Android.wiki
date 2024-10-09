@@ -1,5 +1,5 @@
 > [!NOTE]  
-> Please note that the new CAS 4.0.0-beta3 version is available as an early release and may have issues.
+> Please note that the new CAS 4.0.0-beta4 version is available as an early release and may have issues.
 
 ## Changes
 CAS 4.0 introduces several enhancements to streamline management and improve the stability of in-app ads:
@@ -9,6 +9,14 @@ CAS 4.0 introduces several enhancements to streamline management and improve the
 - **Preloading and Caching:** You can now preload and cache multiple instances of ads for each ad format, reducing latency and improving ad display performance.
 - **User ID Specification:** The `CAS.targetingOptions.userId` property is now available for specifying the User ID. The previous method using `ManagerBuilder.withUserID()` has been deprecated.
 - **Banner View Constructor:** A new constructor for `CASBannerView` has been added that accepts a CAS ID parameter. The old constructor that accepted a `MediationManager` parameter is now deprecated.
+
+### Beta 4
+- Fixed YSO Network adapter.
+- Fixed `NullPointerException` from IronSource adapter.
+- Fixed `ActivityNotFoundException` from CASExchange adapter.
+- Fixed an issue where SDK automatic initialization would complete incorrectly.
+- Fixed an issue where ads would fail to load when multiple CAS IDs were used.
+- Optimized some internal processes.
 
 ### Beta 3
 - Includes adapter updates from version 3.9.4.
@@ -70,7 +78,7 @@ dependencyResolutionManagement {
 Continue with [Plugin integration](Home#option-1-plugin-integration), using the beta version:
 ```groovy
 plugins {
-    id("com.cleveradssolutions.gradle-plugin") version "4.0.0-beta3"
+    id("com.cleveradssolutions.gradle-plugin") version "4.0.0-beta4"
 }
 
 cas {
@@ -80,10 +88,10 @@ cas {
 
 ## CAS ID
 In most cases, a `casId` is the same as your application package name. 
-Use `demo` as the `casId` to receive a demo ad for testing your implementation.
 ```kotlin
-val casId = if (BuildConfig.DEBUG) CAS.TEST_ID else BuildConfig.APPLICATION_ID
+val casId = BuildConfig.APPLICATION_ID
 ```
+You also can use `CAS.TEST_ID` to test integration.
 
 ## Initialize Ads
 You can skip the manual call for ad initialization, and then the SDK will automatically perform the initialization before the first ad load. However, if it's important for you to change the configuration or listen to states of the Consent Flow, make sure to initialize it at least once before the first ad load.
@@ -93,6 +101,7 @@ override fun onCreate() {
     
     CAS.buildManager()  
         .withManagerId(casId)
+        .withTestAdMode(BuildConfig.DEBUG)
         .withConsentFlow(  
             ConsentFlow(isEnabled = true)  
                 .withDismissListener {  
@@ -116,7 +125,7 @@ override fun onCreate() {
 ## Autoload Ad mode
 If enabled, the ad will automatically load new content when the current ad is dismissed or completed. Additionally, it will automatically retry loading the ad if an error occurs during the loading process.  
 
-Previously, you used settings to choose between automatic or manual loading modes. (Deprecated)
+(Deprecated) Previously, you used settings to choose between automatic or manual loading modes. 
 ```kotlin
 CAS.settings.loadingMode = LoadingManagerMode.Manual
 ```
