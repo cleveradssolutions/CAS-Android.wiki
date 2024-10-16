@@ -1,5 +1,5 @@
 > [!NOTE]  
-> Please note that the new CAS 4.0.0-beta4 version is available as an early release and may have issues.
+> Please note that the new CAS 4.0.0 version is available as an early release and may have issues.
 
 ## Changes
 CAS 4.0 introduces several enhancements to streamline management and improve the stability of in-app ads:
@@ -9,6 +9,11 @@ CAS 4.0 introduces several enhancements to streamline management and improve the
 - **Preloading and Caching:** You can now preload and cache multiple instances of ads for each ad format, reducing latency and improving ad display performance.
 - **User ID Specification:** The `CAS.targetingOptions.userId` property is now available for specifying the User ID. The previous method using `ManagerBuilder.withUserID()` has been deprecated.
 - **Banner View Constructor:** A new constructor for `CASBannerView` has been added that accepts a CAS ID parameter. The old constructor that accepted a `MediationManager` parameter is now deprecated.
+
+### Beta 5
+- Includes adapter updates from version 3.9.5.
+- Fixed crash from CASExchange adapter.
+- Fixed some internal bugs.
 
 ### Beta 4
 - Fixed YSO Network adapter.
@@ -78,7 +83,7 @@ dependencyResolutionManagement {
 Continue with [Plugin integration](Home#option-1-plugin-integration), using the beta version:
 ```groovy
 plugins {
-    id("com.cleveradssolutions.gradle-plugin") version "4.0.0-beta4"
+    id("com.cleveradssolutions.gradle-plugin") version "4.0.0-beta5"
 }
 
 cas {
