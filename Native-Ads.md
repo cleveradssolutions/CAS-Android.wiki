@@ -1,6 +1,4 @@
-Native ads are ad assets that are presented to users through UI components that are native to the platform. They're shown using the same types of views with which you're already building your layouts, and can be formatted to match your app's visual design.
-
-This page shows how to use the SDK to load [native ads](https://support.google.com/admob/answer/7187428).
+Native ads are advertising assets seamlessly integrated into the user interface using components that are native to the platform. They are displayed through the same views you use to construct your app's layouts, allowing for a cohesive user experience. Additionally, these ads can be customized to align with your app's visual design, ensuring they feel like a natural part of the content rather than intrusive advertisements.
 
 - [Load an Ad](#load-an-ad)
   - [Load multiple ads (optional)](#load-multiple-ads-optional)
@@ -18,11 +16,9 @@ This page shows how to use the SDK to load [native ads](https://support.google.
 
 # Load an Ad
 Native ads are loaded with the `CASNativeLoader` class. A `NativeAdContentCallback` class for handling events related to native ad content.  
-In most cases, a `casId` is the same as your application package name. Use `demo` as the `casId` to receive a demo ad for testing your implementation.
+In most cases, a `casId` is the same as your application package name.
 
 ```kotlin
-val casId = if (BuildConfig.DEBUG) "demo" else BuildConfig.APPLICATION_ID
-
 val nativeAdCallback = object : NativeAdContentCallback() {  
     override fun onNativeAdLoaded(nativeAd: NativeAdContent, ad: AdContent) {  
         keepNativeAdInMemory(nativeAd)
@@ -41,8 +37,11 @@ val nativeAdCallback = object : NativeAdContentCallback() {
 }
 
 fun loadNativeAd() {
+    val casId = BuildConfig.APPLICATION_ID
     val adLoader = CASNativeLoader(context, casId, callback)
     adLoader.adChoicesPlacement = AdChoicesPlacement.TOP_LEFT
+    adLoader.isStartVideoMuted = true
+    adLoader.onImpressionListener = impressionListener // optional
     
     adLoader.load()
 }
@@ -60,7 +59,7 @@ After a call to `load()`, a single callback is made to the previously defined 
 ### Load multiple ads (optional)
 The `load()` method takes an additional parameter: the number of ads the SDK should attempt to load for the request. It's not guaranteed that the SDK will return the exact number of ads requested.
 ```kotlin
-val maxNumberOfAds = 3
+val maxNumberOfAdsToLoad = 3
 adLoader.load(maxNumberOfAdsToLoad)
 ```
 
@@ -82,17 +81,19 @@ Apps requesting multiple ads should call `CASNativeLoader.isLoading` in their 
     } 
 ```
 
-### Validate Ad Content (optional)
-Native ads can be preloaded and cached to reduce latency when displaying ads to users. However, these ads have a limited lifespan and can expire after a certain period. Therefore, you should validate the ad content before displaying it.  
-Use the `NativeAdContent.isExpired` property to check if the ad has expired. Attempting to display an expired ad will result in an `onNativeAdFailedToShow` callback.
+### Validate Ad Content (Optional)
+Native ads can be preloaded and cached to reduce latency when displaying ads to users. However, these ads have a limited lifespan and may expire after a certain period. To ensure a seamless user experience, you should validate the ad content before displaying it.
+
+Use the `NativeAdContent.isExpired` property to check if the ad has expired. If you attempt to display an expired ad, it will trigger an `onNativeAdFailedToShow` callback.
+
 ```kotlin
-    override fun onNativeAdLoaded(nativeAd: NativeAdContent, ad: AdContent) {    
-        keepNativeAdInMemory(nativeAd)
-        // Do not display the ad here;
-        // call tryDisplayNativeAdAtIndex() to display it later
-    }
+override fun onNativeAdLoaded(nativeAd: NativeAdContent, ad: AdContent) {    
+    keepNativeAdInMemory(nativeAd)
+    // Do not display the ad here;
+    // instead, call tryDisplayNativeAdAtIndex() to display it later
+}
 ...
-    
+
 fun tryDisplayNativeAdAtIndex(index: Int): Boolean {
     loadedNativeAds.getOrNull(index)?.let { nativeAd ->
         if (!nativeAd.isExpired) {
@@ -104,35 +105,36 @@ fun tryDisplayNativeAdAtIndex(index: Int): Boolean {
 }
 ```
 
-If you are displaying the ad immediately in `onNativeAdLoaded`, there is no need to check its validity, as it is guaranteed to be fresh at that point.
+If you display the ad immediately in `onNativeAdLoaded`, there's no need to check its validity, as it is guaranteed to be fresh at that moment. 
 
-### Release resources
-Be sure to use the `destroy()` method on all loaded native ads, even if they weren't used or referenced. This releases utilized resources and prevents memory leaks. 
+### Release Resources
+It’s crucial to call the `destroy()` method on all loaded native ads, even if they were not used or referenced. This action releases utilized resources and helps prevent memory leaks.
 
-Ensure that all `NativeAdContent` references are destroyed in your activity's `onDestroy()` method.
+When you invoke the `load()` function, the `CASNativeLoader` will continue running until the ad finishes loading. This can lead to the `NativeAdContentCallback` being triggered after the `Activity` has been destroyed or at unexpected times. Therefore, you should implement checks to destroy the loaded ad if you do not plan to display it to the user.
+
 ```kotlin
-fun onDestroy(){
+override fun onNativeAdLoaded(nativeAd: NativeAdContent, ad: AdContent) {    
+    // If this callback is invoked after the activity is destroyed,
+    // call destroy and return to avoid potential memory leaks.
+    // Note: `isDestroyed()` is a method available on Activity.
+    if (isDestroyed()) {
+        nativeAd.destroy()
+        return
+    }
+    
+    keepNativeAdInMemory(nativeAd)
+    displayNativeAd(nativeAd)
+}
+```
+
+Make sure to destroy all `NativeAdContent` references in your activity’s `onDestroy()` function:
+```kotlin
+override fun onDestroy() {
     for (ad in loadedNativeAds) {
         ad.destroy()
     }
     super.onDestroy()
 }
-```
-
-In your `onNativeAdLoaded` callback, make sure to destroy any existing native ads that will be dereferenced.
-```kotlin
-    override fun onNativeAdLoaded(nativeAd: NativeAdContent, ad: AdContent) {    
-        // If this callback occurs after the activity is destroyed, you
-        // must call destroy and return or you may get a memory leak.
-        // Note `isDestroyed()` is a method on Activity.
-        if (isDestroyed()) {
-            nativeAd.destroy();
-            return;
-        }
-        
-        keepNativeAdInMemory(nativeAd)
-        displayNativeAd(nativeAd)
-    } 
 ```
 
 # Display an Ad
