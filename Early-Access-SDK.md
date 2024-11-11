@@ -10,6 +10,14 @@ CAS 4.0 introduces several enhancements to streamline management and improve the
 - **User ID Specification:** The `CAS.targetingOptions.userId` property is now available for specifying the User ID. The previous method using `ManagerBuilder.withUserID()` has been deprecated.
 - **Banner View Constructor:** A new constructor for `CASBannerView` has been added that accepts a CAS ID parameter. The old constructor that accepted a `MediationManager` parameter is now deprecated.
 
+### Beta 7
+- Includes adapter updates from version 3.9.7.
+- Fixed one of the InMobi processes. 
+- Fixed potential loss of activity for showing Consent Flow when CAS initialization.
+- Improved Yandex Ads bidding requests.
+- Improved YSO Network bidding requests.
+- Optimized mediation processes.
+
 ### Beta 5
 - Includes adapter updates from version 3.9.5.
 - Fixed crash from CASExchange adapter.
@@ -83,7 +91,7 @@ dependencyResolutionManagement {
 Continue with [Plugin integration](Home#option-1-plugin-integration), using the beta version:
 ```groovy
 plugins {
-    id("com.cleveradssolutions.gradle-plugin") version "4.0.0-beta5"
+    id("com.cleveradssolutions.gradle-plugin") version "4.0.0-beta7"
 }
 
 cas {
@@ -96,7 +104,6 @@ In most cases, a `casId` is the same as your application package name.
 ```kotlin
 val casId = BuildConfig.APPLICATION_ID
 ```
-You also can use `CAS.TEST_ID` to test integration.
 
 ## Initialize Ads
 You can skip the manual call for ad initialization, and then the SDK will automatically perform the initialization before the first ad load. However, if it's important for you to change the configuration or listen to states of the Consent Flow, make sure to initialize it at least once before the first ad load.
@@ -124,7 +131,7 @@ override fun onCreate() {
 }
 ```
 
-> [!NOTE]  
+> [!IMPORTANT]  
 > Use `ManagerBuilder.withAdTypes()` only if you continue to use `MediationManager` for ad requests. For the new `CASInterstitial` and `CASRewarded` implementations, you should skip this function call.
 
 ## Autoload Ad mode
