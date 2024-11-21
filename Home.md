@@ -26,6 +26,7 @@ In your **root-level (project-level)** Gradle file (`<project>/settings.gradle
 following `repositories` block so that Gradle can download the artifacts of ad networks:
 ```groovy
 dependencyResolutionManagement {
+  repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
   repositories {
     google()  
     mavenCentral()  
