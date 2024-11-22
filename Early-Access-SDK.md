@@ -10,6 +10,22 @@ CAS 4.0 introduces several enhancements to streamline management and improve the
 - **User ID Specification:** The `CAS.targetingOptions.userId` property is now available for specifying the User ID. The previous method using `ManagerBuilder.withUserID()` has been deprecated.
 - **Banner View Constructor:** A new constructor for `CASBannerView` has been added that accepts a CAS ID parameter. The old constructor that accepted a `MediationManager` parameter is now deprecated.
 
+
+### Beta 8
+- Fixed an issue where Native Ads did not trigger loading callbacks.
+- Fixed a rare issue where AppOpen Ads could appear on top of Interstitial Ads.
+- Fixed a rare issue where fullscreen ads were not shown due to `AdErrorCode.ALREADY_DISPLAYED`.
+- Fixed display issues with CASExchange.
+- Fixed tracking issues for YsoNetwork impressions.
+- Added new `ConsentFlow.Status.UNKNOWN` that can only occur if CPM has not been initialized yet.
+- Added new `AdErrorCode.REJECTED` that occurs when the device is not supported by all services.
+- Improved CAS initialization:  
+  - Added new `InitialConfiguration.consentFlowStatus` with status of Consent Flow or `UNKNOWN`. 
+  - `InitializationError.NO_CONNECTION` now immediately interrupt the initialization process. 
+  - CAS initialization can now occur as needed during ad loading.
+- `CASBannerView` now has a size of (0, 0) when no ad is loaded. You can use `WRAP_CONTENT` for this case.
+- Optimized mediation initialization.
+
 ### Beta 7
 - Includes adapter updates from version 3.9.7.
 - Fixed one of the InMobi processes. 
@@ -88,10 +104,10 @@ dependencyResolutionManagement {
 > [!NOTE]  
 > `pluginManagement.repositories` can also be defined in the root-level `build.gradle` file within `buildscript.repositories`.
 
-Continue with [Plugin integration](Home#option-1-plugin-integration), using the beta version:
+Continue with [Plugin integration](Home#option-1-plugin-integration), using the beta version in app-level `build.gradle`:
 ```groovy
 plugins {
-    id("com.cleveradssolutions.gradle-plugin") version "4.0.0-beta7"
+    id("com.cleveradssolutions.gradle-plugin") version "4.0.0-beta8"
 }
 
 cas {
