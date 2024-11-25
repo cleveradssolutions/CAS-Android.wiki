@@ -1,6 +1,10 @@
 > [!NOTE]  
 > Please note that the new CAS 4.0.0 version is available as an early release and may have issues.
 
+
+> [!WARNING]  
+> Please note that the beta repository has changed the url to `https://repo.repsy.io/mvn/cleveradssolutions/beta`
+
 ## Changes
 CAS 4.0 introduces several enhancements to streamline management and improve the stability of in-app ads:
 
@@ -84,7 +88,7 @@ pluginManagement {
         ...  
         maven {  
             name = "CASBetaRepo"  
-            url = "https://repsy.io/mvn/cleveradssolutions/beta"  
+            url = "https://repo.repsy.io/mvn/cleveradssolutions/beta"  
         }  
     }
 }
@@ -94,7 +98,7 @@ dependencyResolutionManagement {
         ...
         maven {  
             name = "CASBetaRepo"  
-            url = "https://repsy.io/mvn/cleveradssolutions/beta"  
+            url = "https://repo.repsy.io/mvn/cleveradssolutions/beta"  
             content { it.includeGroup("com.cleveradssolutions") }  
         }
     }
