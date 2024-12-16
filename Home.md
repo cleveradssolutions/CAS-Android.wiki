@@ -109,7 +109,7 @@ Our plugin will automatically add mediated network dependencies to your project,
 In your **module (app-level)** Gradle file (usually `<project>/<app-module>/build.gradle`), add the CAS services plugin inside the `plugins` block.
 ```groovy
 plugins {
-    id("com.cleveradssolutions.gradle-plugin") version "3.9.7.1"
+    id("com.cleveradssolutions.gradle-plugin") version "3.9.8"
 }
 
 cas {
@@ -143,7 +143,7 @@ You have the option not to use the Gradle Plugin; however, this will require add
 Add dependency to `build.gradle` file.
 ```groovy
 dependencies {
-   implementation("com.cleveradssolutions:cas-sdk:3.9.7")
+   implementation("com.cleveradssolutions:cas-sdk:3.9.8")
 }
 ```
 
@@ -173,7 +173,7 @@ cas {
 <summary>No plugin integration</summary>
 
 ```groovy
-implementation("com.cleveradssolutions:cas:3.9.7")
+implementation("com.cleveradssolutions:cas:3.9.8")
 ```
 </details>
 
@@ -194,7 +194,7 @@ cas {
 <summary>No plugin integration</summary>
 
 ```groovy
-implementation("com.cleveradssolutions:cas-families:3.9.7")
+implementation("com.cleveradssolutions:cas-families:3.9.8")
 ```
 </details>
 

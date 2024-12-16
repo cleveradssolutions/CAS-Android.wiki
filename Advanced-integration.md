@@ -49,22 +49,22 @@ cas {
 <summary>No plugin integration</summary>
 
 ```groovy
-  implementation("com.cleveradssolutions:cas-exchange:3.9.7")   // CASExchange
-  implementation("com.cleveradssolutions:ironsource:8.4.0.0")   // IronSource
-  implementation("com.cleveradssolutions:google:23.5.0.0")      // Google Ads | Admob
-  implementation("com.cleveradssolutions:unity:4.12.4.0")       // Unity Ads
+  implementation("com.cleveradssolutions:cas-exchange:3.9.8")   // CASExchange
+  implementation("com.cleveradssolutions:ironsource:8.5.0.0")   // IronSource
+  implementation("com.cleveradssolutions:google:23.6.0.0")      // Google Ads | Admob
+  implementation("com.cleveradssolutions:unity:4.12.5.0")       // Unity Ads
   implementation("com.cleveradssolutions:kidoz:9.1.2.0")        // Kidoz
   implementation("com.cleveradssolutions:superawesome:9.4.0.0") // SuperAwesome
   implementation("com.cleveradssolutions:vungle:7.4.2.0")       // LiftoffMonetize
-  implementation("com.cleveradssolutions:inmobi:10.7.8.0")      // InMobi
-  implementation("com.cleveradssolutions:chartboost:9.8.0.0")   // Chartboost
+  implementation("com.cleveradssolutions:inmobi:10.8.0.0")      // InMobi
+  implementation("com.cleveradssolutions:chartboost:9.8.1.0")   // Chartboost
   implementation("com.cleveradssolutions:fyber:8.3.3.0")        // DT Exchange 
-  implementation("com.cleveradssolutions:mintegral:16.8.81.0")  // Mintegral
+  implementation("com.cleveradssolutions:mintegral:16.8.91.0")  // Mintegral
   implementation("com.cleveradssolutions:applovin:13.0.1.0")    // AppLovin
-  implementation("com.cleveradssolutions:facebook:6.18.0.0")    // Meta Audience Network
-  implementation("com.cleveradssolutions:pangle:6.3.0.4")       // Pangle
-  implementation("com.cleveradssolutions:yandex:27.6.0.1")      // Yandex Ads
-  implementation("com.cleveradssolutions:bigo:4.9.1.0")         // Bigo
+  implementation("com.cleveradssolutions:facebook:6.18.0.1")    // Meta Audience Network
+  implementation("com.cleveradssolutions:pangle:6.4.0.3")       // Pangle
+  implementation("com.cleveradssolutions:yandex:27.8.0.0")      // Yandex Ads
+  implementation("com.cleveradssolutions:bigo:5.0.2.0")         // Bigo
   implementation("com.cleveradssolutions:startio:5.1.0.0")      // StartIO
   implementation("com.cleveradssolutions:hyprmx:6.4.2.0")       // HyprMX
 ```
@@ -100,8 +100,8 @@ cas {
 
 ```groovy
   implementation("com.cleveradssolutions:ogury:5.8.0.0")        // Ogury
-  implementation("com.cleveradssolutions:loopme:9.0.6.0")       // LoopMe
-  implementation("com.cleveradssolutions:madex:1.5.6.0")        // Madex
+  implementation("com.cleveradssolutions:loopme:9.0.9.0")       // LoopMe
+  implementation("com.cleveradssolutions:madex:1.6.0.0")        // Madex
   implementation("com.cleveradssolutions:smaato:22.7.1.0")      // Smaato
 ```
 
@@ -127,7 +127,7 @@ cas {
 <summary>No plugin integration</summary>
 
 ```groovy
-  implementation("com.cleveradssolutions:cas-promo:3.9.7")
+  implementation("com.cleveradssolutions:cas-promo:3.9.8")
 ```
 
 </details>
