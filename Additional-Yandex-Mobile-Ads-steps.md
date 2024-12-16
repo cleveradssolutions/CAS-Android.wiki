@@ -33,20 +33,22 @@ class YourApplication extends Application {
             // Before user finishes the consent flow 
             
             // Initializing third-party SDKs for main process only 
+
+            // Initialize CAS 
+            CAS.buildManager()
+               .withCompletionListener(config -> {
+                  // After the user finishes the consent flow
+                
+                  // Initializing third-party SDKs for all processes 
+                
+                  if (CASUtilities.isMainProcess(this)) {
+                      // Initializing thrid-party SDKs for main process only
+                  }
+               }
+               .initialize();
         }
         
-        // Initialize CAS 
-        CAS.buildManager()
-            .withCompletionListener(config -> {
-                // After the user finishes the consent flow
-                
-                // Initializing third-party SDKs for all processes 
-                
-                if (CASUtilities.isMainProcess(this)) {
-                    // Initializing thrid-party SDKs for main process only
-                }
-            }
-            .initialize();
+        
     } 
 }
 ```
