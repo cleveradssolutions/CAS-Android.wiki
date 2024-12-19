@@ -11,9 +11,45 @@ CAS 4.0 introduces several enhancements to streamline management and improve the
 - **Unified Management:** All ad formats are now managed using a CAS ID string with the new `CASAppOpen`, `CASInterstitial` and `CASRewarded` ad objects. Read more about the new implementation below. Previously, this required working with a `MediationManager` instance.
 - **Ad Type Management:** Use `ManagerBuilder.withAdTypes()` only if you continue to use `MediationManager` for ad requests. For the new `CASInterstitial` and `CASRewarded` implementations, you should skip this function call.
 - **Preloading and Caching:** You can now preload and cache multiple instances of ads for each ad format, reducing latency and improving ad display performance.
+- **Support Native Ad format:** Read more about new [Native Ad format implementation](Native-Ads).
+- **Single impression listener**: All ad objects have `OnAdImpressionListener` to collect impression data via new `AdContent` structure. Read more below.
 - **User ID Specification:** The `CAS.targetingOptions.userId` property is now available for specifying the User ID. The previous method using `ManagerBuilder.withUserID()` has been deprecated.
 - **Banner View Constructor:** A new constructor for `CASBannerView` has been added that accepts a CAS ID parameter. The old constructor that accepted a `MediationManager` parameter is now deprecated.
 
+
+### Beta 9
+- Includes adapter updates from version 3.9.8.
+- Update for AppOpen, Interstitial, Rewarded:
+    - The screen ad instance can now be loaded if it will only be used in `ScreenAdContentCallback`. Make sure to call `destroy()` to release application resources.
+    - The screen ad instances no longer requires a context to create (context can be optionally `null`).
+    - The `load()` method for screen ads is deprecated in favor of `load(Context?)`.
+    - The `show(Activity?)` method for screen ads no longer requires an `Activity`, but it is still recommended to pass an `Activity` when possible. The CAS SDK will attempt to determine the last created `Activity` of your app.
+> [!NOTE]  
+> Context can be `null`, but you may encounter a loading error if the CAS SDK is unable to determine the context for any reason. The context can be provided either via the constructor or `CAS.buildManager()`.
+
+- Update for Native format: 
+    - `CASMediaView` can now have a size of `WRAP_CONTENT`. In this case, it will use all available space while maintaining the aspect ratio of the ad content.
+    - `NativeAdContent` can now be set repeatedly to `CASNativeView` without causing an error. However, note that you should avoid situations where the same `NativeAdContent` is set to multiple `CASNativeView` instances simultaneously. Also, make sure to always call `destroy()` for `NativeAdContent` that is no longer in use, in order to release application resources.
+    - The `CASNativeView.setNativeAdTemplate(NativeAdContent, AdSize)` method is now deprecated in favor of the new `setAdTemplateSize(AdSize)` method. This new method still creates a view layout with the specified size, but now you must call `setNativeAd(NativeAdContent)` to populate the content. 
+    
+> [!NOTE]  
+> Creating the view layout may cause a delay in UI rendering, so it is recommended to specify the template size once during initialization. After that, you can set different `NativeAdContent` for the same view without any loss in rendering performance.
+    
+- Added automatic initialization of the Tenjin SDK when you provide the API key in the CAS SDK initialization parameters. The CAS SDK will handle the `connect()`, `optIn()`, or `optOut()` functions calls for Tenjin SDK. 
+```kotlin
+CAS.buildManager()
+   .withMediationExtras("tenjin_key", <TENJIN_SDK_KEY>)
+   .build(this)
+```
+
+- Fixed `java.lang.ClassCastException: LayoutParams cannot be cast to MarginLayoutParams` from `CASNativeView`.
+- Fixed a tracking issues for YsoNetwork and Yandex Ads impressions.
+- Fixed an issue where Mintegral video ads would not play in their native format.
+- Fixed an issue where Mintegral AppOpen ads could show underneath existing dialogs.
+- Fixed a rare issue where on some tablets the banner size would load in Leaderboard format instead of the normal one.
+
+
+<details><summary>Early beta versions</summary>
 
 ### Beta 8
 - Fixed an issue where Native Ads did not trigger loading callbacks.
@@ -80,6 +116,8 @@ cas {
 - Added Native Ads support from more ad sources.
 - Added App Open Ads support from more ad sources.
 
+</details>
+
 ## Integration
 In addition to the lines described in the [Add Maven repositories](Home#add-maven-repositories) section, please add the beta maven repository to your `settings.gradle` file.
 ```groovy
@@ -111,7 +149,7 @@ dependencyResolutionManagement {
 Continue with [Plugin integration](Home#option-1-plugin-integration), using the beta version in app-level `build.gradle`:
 ```groovy
 plugins {
-    id("com.cleveradssolutions.gradle-plugin") version "4.0.0-beta8"
+    id("com.cleveradssolutions.gradle-plugin") version "4.0.0-beta9"
 }
 
 cas {
@@ -184,15 +222,17 @@ Each ad format has an `onImpressionListener` property within the ad object for r
 ### AdContent (new)
 The deprecated `AdImpression` (`AdStatusHandler`) has been replaced by the new `AdContent` data structure, which contains information about the loaded/displayed ad. You can access `AdContent` using `OnAdImpressionListener`, `ScreenAdContentCallback`, or `NativeAdContentCallback`.
 
- * format: `AdFormat`  - Gets the format of the ad that is shown.  See new `AdFormat` enum.
- * sourceName: `String`  - Gets the display name of the mediated network that purchased the impression.
- * sourceId: `Int`  - Gets the ID of the mediated network that purchased the impression. See new `AdSourceId` constants.
- * sourceUnitId: `String` - Gets the Ad Unit ID from the mediated network that purchased the impression.
- * creativeId: `String?` - Gets the Creative ID associated with the ad, if available. May be null. You can use this ID to report creative issues to the Ad review team.
- * revenue: `Double` - Gets the revenue generated from the impression, in USD.  The revenue value may be either estimated or exact, depending on the precision specified by `revenuePrecision`.  
- * revenuePrecision: `Int` - Gets the precision type of the revenue field. See new `AdRevenuePrecision` constants. 
- * impressionDepth: `Int` - Gets the total number of impressions across all ad formats for the current user, across all sessions. 
- * revenueTotal: `Double` - Gets the accumulated value of user ad revenue in USD from all ad format impressions.
+| Name               | Type         | Description                                                                                                                                                       |
+|--------------------|--------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `format`           | `AdFormat`   | Gets the format of the ad that is shown. See new `AdFormat` enum.                                                                                               |
+| `sourceName`       | `String`     | Gets the display name of the mediated network that purchased the impression.                                                                                     |
+| `sourceId`         | `Int`        | Gets the ID of the mediated network that purchased the impression. See new `AdSourceId` constants.                                                              |
+| `sourceUnitId`     | `String`     | Gets the Ad Unit ID from the mediated network that purchased the impression.                                                                                     |
+| `creativeId`       | `String?`    | Gets the Creative ID associated with the ad, if available. May be null. You can use this ID to report creative issues to the Ad review team.                     |
+| `revenue`          | `Double`     | Gets the revenue generated from the impression, in USD. The revenue value may be either estimated or exact, depending on the precision specified by `revenuePrecision`. |
+| `revenuePrecision` | `Int`        | Gets the precision type of the revenue field. See new `AdRevenuePrecision` constants.                                                                           |
+| `impressionDepth`  | `Int`        | Gets the total number of impressions across all ad formats for the current user, across all sessions.                                                           |
+| `revenueTotal`     | `Double`     | Gets the accumulated value of user ad revenue in USD from all ad format impressions.                                                                             |
 
 ## Native Ad (new)
 Read more about new [Native Ad format implementation](Native-Ads).
@@ -222,16 +262,11 @@ val screenCallback = object : ScreenAdContentCallback(){
 }
 ```
 
-> [!NOTE]  
-> Note that you must keep a reference to the ad object outside of the `ScreenAdContentCallback` implementation throughout its use. 
-
-Ensure that the reference to the ad object is maintained in your code to avoid losing it and missing out on important callbacks. The ad object may be freed from memory if it is no longer in use, and in that case, callbacks will not be triggered. 
-
 ## App Open Ad
 The App Open Ad format has been newly implemented in the `com.cleveradssolutions.sdk.screen.CASAppOpen` class. 
 ```kotlin
 // Can be initialized along with the activity.
-val appOpenAd = CASAppOpen(this, casId)
+val appOpenAd = CASAppOpen(casId)
 
 override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
@@ -245,7 +280,7 @@ override fun onResume() {
     if (appOpenAd.isLoaded) {
         appOpenAd.show(this)
     } else {
-        appOpenAd.load()
+        appOpenAd.load(this)
     }
 }
 
@@ -260,7 +295,7 @@ override fun onDestroy() {
 The Interstitial Ad format has been newly implemented in the `com.cleveradssolutions.sdk.screen.CASInterstitial` class. 
 ```kotlin
 // Can be initialized along with the activity.
-val interstitialAd = CASInterstitial(this, casId)
+val interstitialAd = CASInterstitial(casId)
 
 override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
@@ -273,7 +308,7 @@ override fun onCreate(savedInstanceState: Bundle?) {
 
 fun loadInterstitialAd() {
     if (interstitialAd.isAutoloadEnabled == false) {
-        interstitialAd.load()
+        interstitialAd.load(this)
     }
 }
 
@@ -309,7 +344,7 @@ interstitialAd.isAutoshowEnabled = true
 The Interstitial Ad format has been newly implemented in the `com.cleveradssolutions.sdk.screen.CASRewarded class. 
 ```kotlin
 // Can be initialized along with the activity.
-val rewardedAd = CASRewarded(this, casId)
+val rewardedAd = CASRewarded(casId)
 
 override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
@@ -322,7 +357,7 @@ override fun onCreate(savedInstanceState: Bundle?) {
 
 fun loadRewardedAd() {
     if (rewardedAd.isAutoloadEnabled == false) {
-        rewardedAd.load()
+        rewardedAd.load(this)
     }
 }
 

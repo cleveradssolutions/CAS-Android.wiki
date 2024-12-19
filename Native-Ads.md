@@ -12,7 +12,7 @@ Native ads are advertising assets seamlessly integrated into the user interface 
   - [Ad attribution](#ad-attribution) 
   - [AdChoices overlay](#adchoices-overlay) 
   - [Star Rating view](#star-rating-view) 
-  - [Size and layout](#size-and-layout)
+- [Advertising requirements](#advertising-requirements)
 
 # Load an Ad
 Native ads are loaded with the `CASNativeLoader` class. A `NativeAdContentCallback` class for handling events related to native ad content.  
@@ -22,7 +22,7 @@ In most cases, a `casId` is the same as your application package name.
 val nativeAdCallback = object : NativeAdContentCallback() {  
     override fun onNativeAdLoaded(nativeAd: NativeAdContent, ad: AdContent) {  
         keepNativeAdInMemory(nativeAd)
-        displayNativeAd(nativeAd)    
+        registerNativeAdContent(nativeAd)    
     }  
     override fun onNativeAdFailedToLoad(error: AdError) {  
         // (Optional) Handle Ad load errors  
@@ -53,9 +53,6 @@ fun keepNativeAdInMemory(nativeAd: NativeAdContent) {
 
 After a call to `load()`, a single callback is made to the previously defined `NativeAdContentCallback` to deliver the native ad object or report an error.
 
-> [!NOTE]  
-> A single `NativeAdContent` can be displayed only once. Attempting to display the ad that has already been displayed will result in the `onNativeAdFailedToShow` callback.
-
 ### Load multiple ads (optional)
 The `load()` method takes an additional parameter: the number of ads the SDK should attempt to load for the request. It's not guaranteed that the SDK will return the exact number of ads requested.
 ```kotlin
@@ -70,7 +67,7 @@ Apps requesting multiple ads should call `CASNativeLoader.isLoading` in their 
 ```kotlin
     override fun onNativeAdLoaded(nativeAd: NativeAdContent, ad: AdContent) {    
         keepNativeAdInMemory(nativeAd)
-        displayNativeAd(nativeAd)
+        registerNativeAdContent(nativeAd)
         
         if (adLoader.isLoading) {
             // The AdLoader is still loading ads.
@@ -89,19 +86,19 @@ Use the `NativeAdContent.isExpired` property to check if the ad has expired. If 
 ```kotlin
 override fun onNativeAdLoaded(nativeAd: NativeAdContent, ad: AdContent) {    
     keepNativeAdInMemory(nativeAd)
-    // Do not display the ad here;
-    // instead, call tryDisplayNativeAdAtIndex() to display it later
+    // Do not register the ad here;
+    // instead, call registerLastNativeAdContent() to display it later
 }
 ...
 
-fun tryDisplayNativeAdAtIndex(index: Int): Boolean {
-    loadedNativeAds.getOrNull(index)?.let { nativeAd ->
-        if (!nativeAd.isExpired) {
-            displayNativeAd(nativeAd)
-            return true
-        }
+fun registerLastNativeAdContent() {
+    val nativeAd = loadedNativeAds.lastOrNull() ?: return
+    if (!nativeAd.isExpired) {
+        registerNativeAdContent(nativeAd)
+    } else {
+        loadedNativeAds.remove(nativeAd)
+        registerLastNativeAdContent()
     }
-    return false
 }
 ```
 
@@ -123,7 +120,7 @@ override fun onNativeAdLoaded(nativeAd: NativeAdContent, ad: AdContent) {
     }
     
     keepNativeAdInMemory(nativeAd)
-    displayNativeAd(nativeAd)
+    registerNativeAdContent(nativeAd)
 }
 ```
 
@@ -142,18 +139,63 @@ Once you have loaded an ad, all that remains is to display it to your users.
 
 For the Native Ad format, there is the corresponding `CASNativeView` class. This class is a `ViewGroup` that publishers should use as the root for the `NativeAdContent`. A single `CASNativeView` corresponds to a single native ad. Each view used to display that ad's assets (the `ImageView` that displays the screenshot asset, for instance) should be a child of the `CASNativeView` object.
 
-## Display native ad Templates
-The easiest way to integrate native ads into your app is via the templates API. You just need to specify the size in which you want to display the native ad and create a `CASNativeView` and `setNativeAdTemplate` with the `AdSize` parameter.
 ```kotlin
-fun displayNativeAd(nativeAd: NativeAdContent) {
-    val adSize = AdSize.MEDIUM_RECTANGLE
-    val adView = CASNativeView(this)
-    adView.setNativeAdTemplate(nativeAd, adSize)
-    container.removeAllViews()
-    container.addView(adView)
+lateinit var adView: CASNativeView
 
-    // You have the flexibility to modify the view as needed to suit your preferences.
-    // Default values are shown below.
+override fun onCreate(savedInstanceState: Bundle?) {  
+    super.onCreate(savedInstanceState)  
+    setContentView(R.layout.activity_main)
+
+    val container = findViewById<ViewGroup>(R.id.native_ad_container)
+    inflateNativeAdView(container)
+    populateNativeAdView(adView)
+}
+
+fun registerNativeAdContent(nativeAd: NativeAdContent) {
+    adView.setNativeAd(nativeAd)
+}
+```
+
+Here are the individual tasks:
+1. **Inflate the layout:**
+    See below for the implementation of `inflateNativeAdView(container)` function. 
+2. **Register the asset views:**
+    Values for registered views will be set automatically when calling `setNativeAd()`.  
+    Note that views for which the loaded ad does not provide content will be hidden with `view.visibility = View.GONE`.
+    See below for the implementation of `registerAdAssetViews(adView)` function.
+4. **Handle clicks:**  
+    Don't implement any custom click handlers on any views over or within the native ad view. To observe click events yourself, use the ad callback `onNativeAdClicked`. Clicks on the ad view assets are handled by the SDK as long as you correctly populate and register the asset views, as discussed in the previous section.
+  4. **Register the native ad content:**  
+    This final step registers the native ad object with the view that's responsible for displaying it. Note that you can also reuse an existing `CASNativeView` if one is already present in your fragment or activity, or you can create an instance dynamically without using a layout file. Simply call `setNativeAd` for each new `NativeAdContent`.
+
+## Display native ad Templates
+The easiest way to integrate native ads into your app is via the templates API. You just need to create the `CASNativeView` and specify the size to `setAdTemplateSize`.
+```kotlin
+fun inflateNativeAdView(container: ViewGroup) {
+    adView = CASNativeView(this)
+    val size = AdSize.MEDIUM_RECTANGLE
+    adView.setAdTemplateSize(size)
+
+    customizeAdViewAppearance(adView)
+    
+    container.addView(adView)
+}
+```
+> [!NOTE]  
+> Creating the layout may cause UI rendering to freeze briefly, so it is recommended to set the template size only once when initializing the view.
+
+
+When you set the ad template size using `setAdTemplateSize`, the `CASNativeView` automatically registers all native asset views with the corresponding template assets for the selected size. 
+```kotlin
+fun registerAdAssetViews(adView: CASNativeView) {
+    // No manual registration is required.
+}
+```
+
+**Optional:** Customize the appearance of asset views after calling `setAdTemplateSize` by modifying properties from the `CASNativeView`.
+```kotlin
+fun customizeAdViewAppearance(adView: CASNativeView) {
+    // Default values are shown below:
     adView.setBackgroundColor(Color.WHITE)  
     adView.callToActionView?.setBackgroundResource(R.drawable.cas_rounded_button)
     adView.headlineView?.setTextColor(Color.parseColor("#80000000"))
@@ -181,33 +223,23 @@ The view hierarchy for a native ad that uses a `LinearLayout` to display its a
     </LinearLayout>
 </com.cleveradssolutions.sdk.nativead.CASNativeView>
 ```
-
-Here is an example that creates a `CASNativeView` and populates it with a `NativeAdContent`:
-```kotlin
-fun displayNativeAd(nativeAd: NativeAdContent) {
-    val adView = inflateNativeAdView(container)
-    populateNativeAdView(adView) 
-    
-    adView.setNativeAd(nativeAd)
-    
-    container.removeAllViews()
-    container.addView(adView)
-}
-```
 Note that all assets for a given native ad should be rendered inside the `CASNativeView` layout.
 
-Here are the individual tasks:
-#### 1. Inflate the layout
-Assumes that your ad layout is in a file call `native_ad_layout.xml` in the `res/layout` folder.
+Here is an example that inflate a `CASNativeView` and populates it with a `NativeAdContent`:
 ```kotlin
-fun inflateNativeAdView(parent: ViewGroup): CASNativeView {
-    val inflater = parent.context
-        .getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
-    return inflater.inflate(R.layout.native_ad_layout, parent) as NativeAdView
+fun inflateNativeAdView(container: ViewGroup) {
+    val attachToContainer = true
+    val inflater = container.context.getSystemService(
+        Context.LAYOUT_INFLATER_SERVICE
+    ) as LayoutInflater
+    
+    adView = inflater.inflate(
+        R.layout.native_ad_layout, container, attachToContainer
+    ) as NativeAdView
 }
 ```
+Assumes that your ad layout is in a file call `native_ad_layout.xml` in the `res/layout` folder.
 
-#### 2. Populate and register the asset views 
 To populate the ad view with content, you need to register all the asset views that may be used. 
 ```kotlin
 fun populateNativeAdView(adView: CASNativeView) {
@@ -227,18 +259,7 @@ fun populateNativeAdView(adView: CASNativeView) {
     adView.starRatingView = adView.findViewById<View>(R.id.ad_star_rating)  
 }
 ```
-Values for registered views will be set automatically when calling `setNativeAd()`.  
-Note that views for which the loaded ad does not provide content will be hidden with `view.visibility = View.GONE`.
 
-#### 3. Handle clicks
-Don't implement any custom click handlers on any views over or within the native ad view. To observe click events yourself, use the ad callback `onNativeAdClicked`. Clicks on the ad view assets are handled by the SDK as long as you correctly populate and register the asset views, as discussed in the previous section.
-
-#### 4. Register the native ad object
-This final step registers the native ad object with the view that's responsible for displaying it:
-```kotlin
-adView.setNativeAd(nativeAd)
-```
-Note that you can also reuse an existing `CASNativeView` if one is already present in your fragment or activity, or you can create an instance dynamically without using a layout file. Simply call `setNativeAd` for each new `NativeAdContent`.
 
 # Native Ad assets
 
@@ -307,7 +328,11 @@ nativeAd.starRating?.let {
 }
 ```
 
-### Size and layout
-Native ads smaller than 32x32dp won't serve. Ads this small can be difficult to see or interact with and may adversely affect the display quality of advertiser assets.
-
-For native video ads, the main asset `mediaView` must be at least 120x120dp. Video ads won't serve to implementations with main asset `CASMediaViews`smaller than 120dp in any dimension.
+## Advertising requirements
+- Native ads smaller than 32x32dp won't serve. Ads this small can be difficult to see or interact with and may adversely affect the display quality of advertiser assets.
+- For native video ads, the main asset `mediaView` must be at least 120x120dp. Video ads won't serve to implementations with main asset `CASMediaViews`smaller than 120dp in any dimension.
+- The Ad View must be visible and non-transparent.
+- At a single point in time, a loaded ad can only be served in one View. Simultaneous display of a single ad in multiple Views may result in the loss of impression.
+- The app must be active (not running in the background).
+- Don't edit the text content of assets.
+- Don't edit the content of images.
