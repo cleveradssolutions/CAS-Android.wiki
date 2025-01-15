@@ -64,7 +64,7 @@ cas {
   implementation("com.cleveradssolutions:facebook:6.18.0.1")    // Meta Audience Network
   implementation("com.cleveradssolutions:pangle:6.4.0.5")       // Pangle
   implementation("com.cleveradssolutions:yandex:27.8.1.0")      // Yandex Ads
-  implementation("com.cleveradssolutions:bigo:5.0.2.0")         // Bigo
+  implementation("com.cleveradssolutions:bigo:5.1.0.0")         // Bigo
   implementation("com.cleveradssolutions:startio:5.1.0.0")      // StartIO
   implementation("com.cleveradssolutions:hyprmx:6.4.2.0")       // HyprMX
 ```
