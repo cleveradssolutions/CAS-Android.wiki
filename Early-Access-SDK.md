@@ -1,5 +1,5 @@
 > [!NOTE]  
-> Please note that the new CAS 4.0.0 version is available as an early release and may have issues.
+> Please note that the new CAS 4.0.1-rc1 version is available as an early release and may have issues.
 
 
 > [!WARNING]  
@@ -16,6 +16,18 @@ CAS 4.0 introduces several enhancements to streamline management and improve the
 - **User ID Specification:** The `CAS.targetingOptions.userId` property is now available for specifying the User ID. The previous method using `ManagerBuilder.withUserID()` has been deprecated.
 - **Banner View Constructor:** A new constructor for `CASBannerView` has been added that accepts a CAS ID parameter. The old constructor that accepted a `MediationManager` parameter is now deprecated.
 
+
+### RC 1
+- Includes adapter updates from version 3.9.9.
+- [Critical DTExchange fix] Fixed usage of Android Advertising ID to be compliant with Google Play Ads policy. #17
+- Renamed `AdFormat.MREC` to `AdFormat.MEDIUM_RECTANGLE`.
+- Fixed InMobi Bidding.
+- Fixed some issues with the native ad format.
+- Improved various aspects to accelerate ad loading process.
+- Enhanced performance of Bidding requests. 
+
+
+<details><summary>Early beta versions</summary>
 
 ### Beta 9
 - Includes adapter updates from version 3.9.8.
@@ -47,9 +59,6 @@ CAS.buildManager()
 - Fixed an issue where Mintegral video ads would not play in their native format.
 - Fixed an issue where Mintegral AppOpen ads could show underneath existing dialogs.
 - Fixed a rare issue where on some tablets the banner size would load in Leaderboard format instead of the normal one.
-
-
-<details><summary>Early beta versions</summary>
 
 ### Beta 8
 - Fixed an issue where Native Ads did not trigger loading callbacks.
@@ -149,7 +158,7 @@ dependencyResolutionManagement {
 Continue with [Plugin integration](Home#option-1-plugin-integration), using the beta version in app-level `build.gradle`:
 ```groovy
 plugins {
-    id("com.cleveradssolutions.gradle-plugin") version "4.0.0-beta9"
+    id("com.cleveradssolutions.gradle-plugin") version "4.0.1-rc1"
 }
 
 cas {
