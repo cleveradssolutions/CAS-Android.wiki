@@ -15,11 +15,14 @@ CAS 4.0 introduces several enhancements to streamline management and improve the
 - **Single impression listener**: All ad objects have `OnAdImpressionListener` to collect impression data via new `AdContent` structure. Read more below.
 - **User ID Specification:** The `CAS.targetingOptions.userId` property is now available for specifying the User ID. The previous method using `ManagerBuilder.withUserID()` has been deprecated.
 - **Banner View Constructor:** A new constructor for `CASBannerView` has been added that accepts a CAS ID parameter. The old constructor that accepted a `MediationManager` parameter is now deprecated.
+- **Show ad with null Activity**: The `show(Activity?)` method for screen ads no longer requires an `Activity`, but it is still recommended to pass an `Activity` when possible. The CAS SDK will attempt to determine the last created `Activity` of your app.
+> [!NOTE]  
+> Context can be `null`, but you may encounter a loading error if the CAS SDK is unable to determine the context for any reason. The context can be provided either via the constructor or `CAS.buildManager()`.
 
 
 ### RC 1
 - Includes adapter updates from version 3.9.9.
-- [Critical DTExchange fix] Fixed usage of Android Advertising ID to be compliant with Google Play Ads policy. #17
+- [Critical DTExchange fix] Fixed usage of Android Advertising ID to be compliant with Google Play Ads policy.
 - Renamed `AdFormat.MREC` to `AdFormat.MEDIUM_RECTANGLE`.
 - Fixed InMobi Bidding.
 - Fixed some issues with the native ad format.
@@ -36,24 +39,14 @@ CAS 4.0 introduces several enhancements to streamline management and improve the
     - The screen ad instances no longer requires a context to create (context can be optionally `null`).
     - The `load()` method for screen ads is deprecated in favor of `load(Context?)`.
     - The `show(Activity?)` method for screen ads no longer requires an `Activity`, but it is still recommended to pass an `Activity` when possible. The CAS SDK will attempt to determine the last created `Activity` of your app.
-> [!NOTE]  
-> Context can be `null`, but you may encounter a loading error if the CAS SDK is unable to determine the context for any reason. The context can be provided either via the constructor or `CAS.buildManager()`.
-
 - Update for Native format: 
     - `CASMediaView` can now have a size of `WRAP_CONTENT`. In this case, it will use all available space while maintaining the aspect ratio of the ad content.
     - `NativeAdContent` can now be set repeatedly to `CASNativeView` without causing an error. However, note that you should avoid situations where the same `NativeAdContent` is set to multiple `CASNativeView` instances simultaneously. Also, make sure to always call `destroy()` for `NativeAdContent` that is no longer in use, in order to release application resources.
     - The `CASNativeView.setNativeAdTemplate(NativeAdContent, AdSize)` method is now deprecated in favor of the new `setAdTemplateSize(AdSize)` method. This new method still creates a view layout with the specified size, but now you must call `setNativeAd(NativeAdContent)` to populate the content. 
-    
 > [!NOTE]  
 > Creating the view layout may cause a delay in UI rendering, so it is recommended to specify the template size once during initialization. After that, you can set different `NativeAdContent` for the same view without any loss in rendering performance.
-    
-- Added automatic initialization of the Tenjin SDK when you provide the API key in the CAS SDK initialization parameters. The CAS SDK will handle the `connect()`, `optIn()`, or `optOut()` functions calls for Tenjin SDK. 
-```kotlin
-CAS.buildManager()
-   .withMediationExtras("tenjin_key", <TENJIN_SDK_KEY>)
-   .build(this)
-```
 
+- Added automatic initialization of the Tenjin SDK when you provide the API key in the CAS SDK initialization parameters. The CAS SDK will handle the `connect()`, `optIn()`, or `optOut()` functions calls for Tenjin SDK. ` .withMediationExtras("tenjin_key", TENJIN_SDK_KEY)`
 - Fixed `java.lang.ClassCastException: LayoutParams cannot be cast to MarginLayoutParams` from `CASNativeView`.
 - Fixed a tracking issues for YsoNetwork and Yandex Ads impressions.
 - Fixed an issue where Mintegral video ads would not play in their native format.
@@ -126,6 +119,7 @@ cas {
 - Added App Open Ads support from more ad sources.
 
 </details>
+
 
 ## Integration
 In addition to the lines described in the [Add Maven repositories](Home#add-maven-repositories) section, please add the beta maven repository to your `settings.gradle` file.
