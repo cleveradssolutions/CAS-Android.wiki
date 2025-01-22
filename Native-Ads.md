@@ -291,15 +291,20 @@ You must clearly display the text "Ad", "Advertisement", or "Sponsored" (localiz
 ### AdChoices overlay
 Ad AdChoices overlay logo must be displayed at the top of the ad 
 Each ad view must display an AdChoices overlay logo. Also, it's important that the AdChoices overlay be easily seen, so choose background colors and images appropriately.
-#### AdChoices placements
+
+#### Use AdChoices placements
 An AdChoices overlay can be added by the SDK if `CASNativeView.adChoicesView` not registered. Leave space in your preferred corner of your native ad view for the automatically inserted AdChoices logo.  
-Set `CASNativeLoader.adChoicesPlacement` by `AdChoicesPlacement` constants. By default the AdChoices icon position is set to the top right.
-#### AdChoices custom view
+Use `AdChoicesPlacement` constants to set preferred corner. 
+```kotlin
+adLoader.adChoicesPlacement = AdChoicesPlacement.TOP_RIGHT
+```
+By default the AdChoices icon position is set to the top right.
+
+#### Use custom AdChoices view
 The AdChoices custom view feature lets you position the AdChoices icon in a custom location. This is different from AdChoices position controls, which only allows specification of one of the four corners.  
 The following example demonstrates how to set a custom AdChoices view, with the AdChoices icon rendered inside the `CASChoicesView`.
 ```kotlin
-val adChoidesView = CASChoicesView(context)
-adView.adChoicesView = adChoidesView
+adView.adChoicesView = adView.findViewById<CASChoicesView>(R.id.ad_choices_view) 
 ```
 
 > [!NOTE]  
@@ -307,25 +312,39 @@ adView.adChoicesView = adChoidesView
 
 ### Star Rating view
 The rating from 0.0-5.0 that represents the average rating of the app in a store.
- - Use `CASStarRatingView` template with auto populate rating value.
+#### Use template view with auto populate rating value
+Add `CASStarRatingView` to view hierarchy and CAS SDK populate rating value for you.
 ```kotlin
-val starRatingView = CASStarRatingView(this)
+val starRatingView = adView.findViewById<CASStarRatingView>(R.id.ad_star_rating) 
 // Optionaly change space and color
 starRatingView.space = spaceInPixels
 starRatingView.color = Color.parseColor("#4285F4")
 
 adView.starRatingView = starRatingView
 ```
-- Use custom view with auto populate rating value. Implement `NativeAdStarRating` interface in your custom view.
+
+#### Use custom view with auto populate rating value 
+Implement `NativeAdStarRating` interface in your custom view.
 ```kotlin
-adView.starRatingView = customStarRatingView
-```
-- Use custom view with manual populate rating value.
-```kotlin
-nativeAd.starRating?.let {
-    customStarRatingView.rating = it
-    adView.starRatingView = customStarRatingView
+class CustomRatingView : View, NativeAdStarRating {
+    var rating: Double? = null
 }
+
+adView.starRatingView = adView.findViewById<CustomRatingView>(R.id.ad_star_rating)
+```
+
+#### Use custom view with manual populate rating value
+You need populate `nativeAd.starRating` value to custom view, for example `RatingBar` view:
+```kotlin
+val customRatingView = adView.findViewById<RatingBar>(R.id.ad_star_rating)
+customRatingView.mumStars = 5
+customRatingView.stepSize = 0.5f
+
+nativeAd.starRating?.let {
+    customRatingView.rating = it
+}
+
+adView.starRatingView = customRatingView
 ```
 
 ## Advertising requirements
