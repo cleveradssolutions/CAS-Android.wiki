@@ -20,6 +20,17 @@ CAS 4.0 introduces several enhancements to streamline management and improve the
 > Context can be `null`, but you may encounter a loading error if the CAS SDK is unable to determine the context for any reason. The context can be provided either via the constructor or `CAS.buildManager()`.
 
 
+### RC 2
+- Added collection of internal ads metrics for CAS.
+- Improved suspension of banner refresh timer when it is outside the screen.
+- Improved ad expiration tracking system.
+- Improved handling and logs of native ad display errors.
+- Internal fixes.
+- Removed LoopMe adapter support.
+
+
+<details><summary>Early beta versions</summary>
+
 ### RC 1
 - Includes adapter updates from version 3.9.9.
 - [Critical DTExchange fix] Fixed usage of Android Advertising ID to be compliant with Google Play Ads policy.
@@ -28,9 +39,6 @@ CAS 4.0 introduces several enhancements to streamline management and improve the
 - Fixed some issues with the native ad format.
 - Improved various aspects to accelerate ad loading process.
 - Enhanced performance of Bidding requests. 
-
-
-<details><summary>Early beta versions</summary>
 
 ### Beta 9
 - Includes adapter updates from version 3.9.8.
@@ -152,7 +160,7 @@ dependencyResolutionManagement {
 Continue with [Plugin integration](Home#option-1-plugin-integration), using the beta version in app-level `build.gradle`:
 ```groovy
 plugins {
-    id("com.cleveradssolutions.gradle-plugin") version "4.0.1-rc1"
+    id("com.cleveradssolutions.gradle-plugin") version "4.0.1-rc2"
 }
 
 cas {
