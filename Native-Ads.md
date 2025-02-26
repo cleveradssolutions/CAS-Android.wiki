@@ -20,7 +20,7 @@ In most cases, a `casId` is the same as your application package name.
 
 ```kotlin
 val nativeAdCallback = object : NativeAdContentCallback() {  
-    override fun onNativeAdLoaded(nativeAd: NativeAdContent, ad: AdContent) {  
+    override fun onNativeAdLoaded(nativeAd: NativeAdContent, ad: AdContentInfo) {  
         keepNativeAdInMemory(nativeAd)
         registerNativeAdContent(nativeAd)    
     }  
@@ -31,7 +31,7 @@ val nativeAdCallback = object : NativeAdContentCallback() {
         // (Optional) Handle Ad render errors. 
         // Called from CASNativeView.setNativeAd(nativeAd)  
     }  
-    override fun onNativeAdClicked(nativeAd: NativeAdContent, ad: AdContent) {  
+    override fun onNativeAdClicked(nativeAd: NativeAdContent, ad: AdContentInfo) {  
         // (Optional) Called when the native ad is clicked by the user.  
     }  
 }
@@ -65,7 +65,7 @@ If the load operation fails, the `onNativeAdFailedToLoad` will be called once wi
 
 Apps requesting multiple ads should call `CASNativeLoader.isLoading` in their callback implementations to determine whether the loading process has finished.
 ```kotlin
-    override fun onNativeAdLoaded(nativeAd: NativeAdContent, ad: AdContent) {    
+    override fun onNativeAdLoaded(nativeAd: NativeAdContent, ad: AdContentInfo) {    
         keepNativeAdInMemory(nativeAd)
         registerNativeAdContent(nativeAd)
         
@@ -84,7 +84,7 @@ Native ads can be preloaded and cached to reduce latency when displaying ads to 
 Use the `NativeAdContent.isExpired` property to check if the ad has expired. If you attempt to display an expired ad, it will trigger an `onNativeAdFailedToShow` callback.
 
 ```kotlin
-override fun onNativeAdLoaded(nativeAd: NativeAdContent, ad: AdContent) {    
+override fun onNativeAdLoaded(nativeAd: NativeAdContent, ad: AdContentInfo) {    
     keepNativeAdInMemory(nativeAd)
     // Do not register the ad here;
     // instead, call registerLastNativeAdContent() to display it later
@@ -110,7 +110,7 @@ It’s crucial to call the `destroy()` method on all loaded native ads, even if 
 When you invoke the `load()` function, the `CASNativeLoader` will continue running until the ad finishes loading. This can lead to the `NativeAdContentCallback` being triggered after the `Activity` has been destroyed or at unexpected times. Therefore, you should implement checks to destroy the loaded ad if you do not plan to display it to the user.
 
 ```kotlin
-override fun onNativeAdLoaded(nativeAd: NativeAdContent, ad: AdContent) {    
+override fun onNativeAdLoaded(nativeAd: NativeAdContent, ad: AdContentInfo) {    
     // If this callback is invoked after the activity is destroyed,
     // call destroy and return to avoid potential memory leaks.
     // Note: `isDestroyed()` is a method available on Activity.

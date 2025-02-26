@@ -1,5 +1,5 @@
 > [!NOTE]  
-> Please note that the new CAS 4.0.1-rc1 version is available as an early release and may have issues.
+> Please note that the new CAS 4 version is available as an early release and may have issues.
 
 
 > [!WARNING]  
@@ -20,6 +20,26 @@ CAS 4.0 introduces several enhancements to streamline management and improve the
 > Context can be `null`, but you may encounter a loading error if the CAS SDK is unable to determine the context for any reason. The context can be provided either via the constructor or `CAS.buildManager()`.
 
 
+### RC 3
+- Improved performance of loading multiple ads simultaneously.
+- Fixed some issues.
+- Renamed `AdContent` to `AdContentInfo`.
+- Renamed functions in the `CASBannerView` to be consistent with other ad formats:
+  - `isAdReady` to `isLoaded`
+  - `loadNextAd` to `load`
+- Added `val contentInfo: AdContentInfo?` property for each ad formats to get loaded ad content info.
+- Added new adapter for Prado Ads. Contact our manager if you want to try a new ad network. To integrate, you need to include the adapter to build:
+```groovy
+cas {
+    adapters {
+        prado = true
+    }
+}
+```
+
+
+<details><summary>Early beta versions</summary>
+
 ### RC 2
 - Added collection of internal ads metrics for CAS.
 - Improved suspension of banner refresh timer when it is outside the screen.
@@ -27,9 +47,6 @@ CAS 4.0 introduces several enhancements to streamline management and improve the
 - Improved handling and logs of native ad display errors.
 - Internal fixes.
 - Removed LoopMe adapter support.
-
-
-<details><summary>Early beta versions</summary>
 
 ### RC 1
 - Includes adapter updates from version 3.9.9.
@@ -128,7 +145,6 @@ cas {
 
 </details>
 
-
 ## Integration
 In addition to the lines described in the [Add Maven repositories](Home#add-maven-repositories) section, please add the beta maven repository to your `settings.gradle` file.
 ```groovy
@@ -160,7 +176,7 @@ dependencyResolutionManagement {
 Continue with [Plugin integration](Home#option-1-plugin-integration), using the beta version in app-level `build.gradle`:
 ```groovy
 plugins {
-    id("com.cleveradssolutions.gradle-plugin") version "4.0.1-rc2"
+    id("com.cleveradssolutions.gradle-plugin") version "4.0.1-rc3"
 }
 
 cas {
@@ -224,14 +240,14 @@ The `CASNativeLoader` does not have an autoload ad mode.
 ## OnAdImpressionListener (new)
 A functional interface for listening to ad impression events.
 ```kotlin
-val impressionListener = OnAdImpressionListener { ad: AdContent ->  
+val impressionListener = OnAdImpressionListener { ad: AdContentInfo ->  
     // Called when an ad impression occurs.  
 }
 ```
 Each ad format has an `onImpressionListener` property within the ad object for registering a listener.
 
-### AdContent (new)
-The deprecated `AdImpression` (`AdStatusHandler`) has been replaced by the new `AdContent` data structure, which contains information about the loaded/displayed ad. You can access `AdContent` using `OnAdImpressionListener`, `ScreenAdContentCallback`, or `NativeAdContentCallback`.
+### AdContentInfo (new)
+The deprecated `AdImpression` (`AdStatusHandler`) has been replaced by the new `AdContentInfo` data structure, which contains information about the loaded/displayed ad. You can access `AdContentInfo` using `OnAdImpressionListener`, `ScreenAdContentCallback`, or `NativeAdContentCallback`.
 
 | Name               | Type         | Description                                                                                                                                                       |
 |--------------------|--------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -252,7 +268,7 @@ Read more about new [Native Ad format implementation](Native-Ads).
 A abstract class for handling events related to screen ad content.  
 ```kotlin
 val screenCallback = object : ScreenAdContentCallback(){  
-    override fun onAdLoaded(ad: AdContent) {  
+    override fun onAdLoaded(ad: AdContentInfo) {  
         // Called when the ad content has been successfully loaded.  
     }  
     override fun onAdFailedToLoad(format: AdFormat, error: AdError) {  
@@ -261,13 +277,13 @@ val screenCallback = object : ScreenAdContentCallback(){
     override fun onAdFailedToShow(format: AdFormat, error: AdError) {  
         // Called when the ad content fails to show.  
     }  
-    override fun onAdShowed(ad: AdContent) {  
+    override fun onAdShowed(ad: AdContentInfo) {  
         // Called when the ad content is successfully shown.  
     }  
-    override fun onAdClicked(ad: AdContent) {  
+    override fun onAdClicked(ad: AdContentInfo) {  
         // Called when the ad content is clicked by the user.  
     }  
-    override fun onAdDismissed(ad: AdContent) {  
+    override fun onAdDismissed(ad: AdContentInfo) {  
         // Called when the ad content is dismissed.  
     }  
 }
@@ -378,7 +394,7 @@ fun isRewardedAdLoaded(): Boolean {
 }
 
 fun showRewardedAd() {
-    rewardedAd.show(this) { ad: AdContent ->
+    rewardedAd.show(this) { ad: AdContentInfo ->
         // Called when a user earns a reward from the ad.
     }
 }
