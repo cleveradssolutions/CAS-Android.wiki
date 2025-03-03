@@ -20,6 +20,13 @@ CAS 4.0 introduces several enhancements to streamline management and improve the
 > Context can be `null`, but you may encounter a loading error if the CAS SDK is unable to determine the context for any reason. The context can be provided either via the constructor or `CAS.buildManager()`.
 
 
+### RC 4
+- Fixed a rare issue blocking interstitial loading due to the rewarded extra fill feature.
+- Fixed some minor errors in the mediation logic.
+
+
+<details><summary>Early beta versions</summary>
+
 ### RC 3
 - Improved performance of loading multiple ads simultaneously.
 - Fixed some issues.
@@ -36,9 +43,6 @@ cas {
     }
 }
 ```
-
-
-<details><summary>Early beta versions</summary>
 
 ### RC 2
 - Added collection of internal ads metrics for CAS.
@@ -176,7 +180,7 @@ dependencyResolutionManagement {
 Continue with [Plugin integration](Home#option-1-plugin-integration), using the beta version in app-level `build.gradle`:
 ```groovy
 plugins {
-    id("com.cleveradssolutions.gradle-plugin") version "4.0.1-rc3"
+    id("com.cleveradssolutions.gradle-plugin") version "4.0.1-rc4"
 }
 
 cas {
@@ -185,10 +189,15 @@ cas {
 ```
 
 ## CAS ID
-In most cases, a `casId` is the same as your application package name. 
+This identifier is typically application package name, which helps uniquely identify the ad content
+being loaded and displayed.
 ```kotlin
 val casId = BuildConfig.APPLICATION_ID
 ```
+
+> [!NOTE]  
+> Using `context.packageName` as CAS ID is not safe. If your app does not use `BuildConfig`, it's better to specify a constant.
+
 
 ## Initialize Ads
 You can skip the manual call for ad initialization, and then the SDK will automatically perform the initialization before the first ad load. However, if it's important for you to change the configuration or listen to states of the Consent Flow, make sure to initialize it at least once before the first ad load.
