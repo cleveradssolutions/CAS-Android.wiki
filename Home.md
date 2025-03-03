@@ -110,7 +110,7 @@ In your module `id("com.android.application")` **(app-level)** Gradle file (us
 ```groovy
 plugins {
     id("com.android.application") // before CAS plugin
-    id("com.cleveradssolutions.gradle-plugin") version "3.9.9"
+    id("com.cleveradssolutions.gradle-plugin") version "3.9.10"
 }
 
 cas {
@@ -146,7 +146,7 @@ You have the option not to use the Gradle Plugin; however, this will require add
 Add dependency to `build.gradle` file.
 ```groovy
 dependencies {
-   implementation("com.cleveradssolutions:cas-sdk:3.9.9")
+   implementation("com.cleveradssolutions:cas-sdk:3.9.10")
 }
 ```
 
@@ -176,7 +176,7 @@ cas {
 <summary>No plugin integration</summary>
 
 ```groovy
-implementation("com.cleveradssolutions:cas:3.9.9")
+implementation("com.cleveradssolutions:cas:3.9.10")
 ```
 </details>
 
@@ -197,7 +197,7 @@ cas {
 <summary>No plugin integration</summary>
 
 ```groovy
-implementation("com.cleveradssolutions:cas-families:3.9.9")
+implementation("com.cleveradssolutions:cas-families:3.9.10")
 ```
 </details>
 
