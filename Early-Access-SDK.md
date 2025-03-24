@@ -30,7 +30,6 @@ CAS 4.0 introduces several enhancements to streamline management and improve the
 - Fixed a Native Ad content reuse issue from LiftoffMonetize.
 - Fixed a rare issue where the load ad call for bidding ad content was lost.
 - Improved screen ad content checks for `show()`. 
-- Added Native Ads support for CASExchange.
 - Added support GPP HDR for Bid Requests.
 - Update SDK: Unity Ads (4.14.0), Yandex Ads (7.11.0), InMobi (10.8.2), Pangle (6.5.0.6), Bigo (5.2.1)
 
