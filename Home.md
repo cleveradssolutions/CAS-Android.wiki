@@ -166,8 +166,7 @@ android {
 }
 ```
 
-> [!IMPORTANT]  
-> Note that you must register each final `applicationId` as a separate CAS ID in platform.
+Note that you must register each final `applicationId` as a separate CAS ID in platform.
 
 </details>
 
@@ -191,8 +190,7 @@ android {
 }
 ```
 
-> [!IMPORTANT]  
-> Note that you cannot use `applicationId` because the library module does not have information about the application.
+Note that you cannot use `applicationId` because the library module does not have information about the application.
 
 
 </details>
