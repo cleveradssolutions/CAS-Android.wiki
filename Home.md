@@ -118,18 +118,6 @@ cas {
 }
 ```
 
-For app-level modules, the `casId` parameter is optional, and your `applicationId` will be used as the CAS ID.
-
-> [!NOTE]  
-> To receive release updates [![Subscribe](https://img.shields.io/github/watchers/cleveradssolutions/CAS-Android?label=Subscribe&style=social)](https://github.com/cleveradssolutions/CAS-Android/subscription)   
-
-If you are integrating the plugin into the module `id("com.android.library")` (**library-level**) then also define the `cas.casId` property. 
-```groovy
-cas {
-    casId = "com.yourcompany.yourproject"
-}
-```
-
 <details>
 <summary>What is CAS ID?</summary>
 
@@ -139,6 +127,79 @@ In most cases, a `casId` is the same as your application package name.
 - Find your app's package name in your module (app-level) Gradle file, usually `app/build.gradle` (example package name: `com.yourcompany.yourproject`).
 
 </details>
+
+<details>
+<summary>How integrate CAS plugin in library module?</summary>
+
+To integrating the plugin into the module `id("com.android.library")` (**library-level**) you must define the `cas.casId` property. 
+```groovy
+plugins {
+    id("com.android.library") // before CAS plugin
+    id("com.cleveradssolutions.gradle-plugin") version $casVersion
+}
+
+cas {
+    casId = "com.yourcompany.yourproject"
+}
+```
+
+
+</details>
+
+<details>
+<summary>How override CAS ID for Product Flavors in app module?</summary>
+
+For the application module as a CAS Id will be selected the final `applicationId` with all modifications.
+```groovy
+android {
+    flavorDimensions.add("version")
+    productFlavors {  
+        create("first") {  
+            dimension = "version"  
+            applicationIdSuffix = ".fisrt"  
+        }  
+        create("second") {  
+            dimension = "version"  
+            applicationIdSuffix = ".second" 
+        }  
+    }
+}
+```
+
+> [!IMPORTANT]  
+> Note that you must register each final `applicationId` as a separate CAS ID in platform.
+
+</details>
+
+<details>
+<summary>How override CAS ID for Product Flavors in library module?</summary>
+
+To integrate a CAS plugin into the `id("com.android.library")` module (**library level**), you must define the `cas.casId` property in the body of each product flavor.
+```groovy
+android {
+    flavorDimensions.add("version")
+    productFlavors {  
+        create("first") {  
+            dimension = "version"  
+            cas.casId = "com.yourcompany.yourproject"  
+        }  
+        create("second") {  
+            dimension = "version"  
+            cas.casId = "com.yourcompany.yourproject.second"  
+        }  
+    }
+}
+```
+
+> [!IMPORTANT]  
+> Note that you cannot use `applicationId` because the library module does not have information about the application.
+
+
+</details>
+
+
+> [!NOTE]  
+> To receive release updates [![Subscribe](https://img.shields.io/github/watchers/cleveradssolutions/CAS-Android?label=Subscribe&style=social)](https://github.com/cleveradssolutions/CAS-Android/subscription)   
 
 ### Option 2: No plugin integration
 You have the option not to use the Gradle Plugin; however, this will require additional configuration steps for your project. 
