@@ -20,13 +20,27 @@ CAS 4.0 introduces several enhancements to streamline management and improve the
 > Context can be `null`, but you may encounter a loading error if the CAS SDK is unable to determine the context for any reason. The context can be provided either via the constructor or `CAS.buildManager()`.
 
 
-### RC 4
-- Fixed a rare issue blocking interstitial loading due to the rewarded extra fill feature.
-- Fixed some minor errors in the mediation logic.
+### RC 5
+- Fixed an issue where screen ads could not be displayed with the "Ad already displayed" error due to a load call occurring during ad display.
+- Fixed `IllegalStateException` crash from Native Ad `createAdChoicesContentView()` when an ad content was reused.
+- Fixed `IllegalStateException` crash from Native Ad content `destroy()`.
+- Fixed `StackOverflowException` crash from Native Ad content `at android.view.Choreographer`.
+- Fixed a rare issue where `onNativeAdFailedToShow()` was triggered with the "Ad Expired" error for valid content.
+- Fixed an issue where `CASMediaView` with `Wrap Content` could have a size of `0`.
+- Fixed a Native Ad content reuse issue from LiftoffMonetize.
+- Fixed a rare issue where the load ad call for bidding ad content was lost.
+- Improved screen ad content checks for `show()`. 
+- Added Native Ads support for CASExchange.
+- Added support GPP HDR for Bid Requests.
+- Update SDK: Unity Ads (4.14.0), Yandex Ads (7.11.0), InMobi (10.8.2), Pangle (6.5.0.6), Bigo (5.2.1)
 
 
 <details><summary>Early beta versions</summary>
 
+### RC 4
+- Fixed a rare issue blocking interstitial loading due to the rewarded extra fill feature.
+- Fixed some minor errors in the mediation logic.
+  
 ### RC 3
 - Improved performance of loading multiple ads simultaneously.
 - Fixed some issues.
@@ -180,7 +194,7 @@ dependencyResolutionManagement {
 Continue with [Plugin integration](Home#option-1-plugin-integration), using the beta version in app-level `build.gradle`:
 ```groovy
 plugins {
-    id("com.cleveradssolutions.gradle-plugin") version "4.0.1-rc4"
+    id("com.cleveradssolutions.gradle-plugin") version "4.0.1-rc5"
 }
 
 cas {
