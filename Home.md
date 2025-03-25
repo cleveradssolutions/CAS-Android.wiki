@@ -19,8 +19,7 @@
 | ------------------- | ------ |
 | Minimum SDK version | 21     |
 | Compile SDK version | 34     |
-| Gradle wrapper      | 6.7.1+ |
-| Gradle plugin       | 4.2.2+ |
+
 ## Add Maven repositories
 In your **root-level (project-level)** Gradle file (`<project>/settings.gradle`), add the
 following `repositories` block so that Gradle can download the artifacts of ad networks:
@@ -73,11 +72,6 @@ Read more about Closed beta ads partners on [Advanced integration](Advanced-inte
         }  
     }  
     maven {  
-        name = "LoopMeAdsRepo"  
-        url = "https://jitpack.io"  
-        content { it.includeGroup("com.github.loopme.android-united-sdk") }  
-    }
-    maven {  
         name = "MadexAdsRepo"  
         url = "https://sdkpkg.sspnet.tech"  
         content {  
@@ -110,7 +104,7 @@ In your module `id("com.android.application")` **(app-level)** Gradle file (us
 ```groovy
 plugins {
     id("com.android.application") // before CAS plugin
-    id("com.cleveradssolutions.gradle-plugin") version "3.9.10"
+    id("com.cleveradssolutions.gradle-plugin") version "3.9.10.1"
 }
 
 cas {
@@ -166,6 +160,8 @@ android {
 }
 ```
 
+`casId` settings will be ignored when integrating into app-level modules, as the `applicationId` (with all modifications for Build Variant and Product Flavor) will always be used as the CAS ID.
+
 Note that you must register each final `applicationId` as a separate CAS ID in platform.
 
 </details>
@@ -175,16 +171,19 @@ Note that you must register each final `applicationId` as a separate CAS ID in p
 
 To integrate a CAS plugin into the `id("com.android.library")` module (**library level**), you must define the `cas.casId` property in the body of each product flavor.
 ```groovy
+cas {
+   casId = "com.yourcompany.yourproject"
+   addCasIdVariant("second", "com.yourcompany.yourproject.second")
+}
+
 android {
     flavorDimensions.add("version")
     productFlavors {  
         create("first") {  
             dimension = "version"  
-            cas.casId = "com.yourcompany.yourproject"  
         }  
         create("second") {  
             dimension = "version"  
-            cas.casId = "com.yourcompany.yourproject.second"  
         }  
     }
 }
