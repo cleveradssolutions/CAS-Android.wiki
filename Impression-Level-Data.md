@@ -1,88 +1,59 @@
-> :zap: Before you start  
-> Make sure you have correctly [Initialize CAS](Initialize-CAS). 
- 
-- [Ad Impression](#ad-impression)
-  - [Ad revenue](#ad-revenue)
-  - [Ad creative](#ad-creative)
-  - [User ad summary](#user-ad-summary)
-- [Automatic collect ad revenue](#automatic-collect-ad-revenue)
-- [Custom collect ad revenue](#custom-collect-ad-revenue)
-***
+CAS.AI SDK enables you to access detailed information for each impression through the impressions callback APIs. The information includes, for example, which demand source served the ad, the expected or exact revenue associated with it. In addition, it contains granular details to allow you to analyze and, ultimately, optimize user acquisition strategies. 
 
-CleverAdsSolutions enables you to access detailed information for each impression through the impressions callback APIs. The information includes, for example, which demand source served the ad, the expected or exact revenue associated with it. In addition, it contains granular details to allow you to analyze and, ultimately, optimize user acquisition strategies. 
+### OnAdImpressionListener
+A functional interface for listening to ad impression events.
+```java  
+import com.cleveradssolutions.sdk.OnAdImpressionListener;
 
-## Ad Impression
-`AdImpression` (`AdStatusHandler` for Java) is an interface for getting detailed information about the current ad impression, such as revenue and ad creative details.  
-
-Each ad format has a callback to receive an `AdImpression` about the current impression.  
-The code below demonstrates how to handle impression events for Interstitial ad and Banner ad:
-```java
-manager.showInterstitial(this, new AdPaidCallback() {  
+final OnAdImpressionListener impressionListener = new OnAdImpressionListener(){  
     @Override  
-    public void onAdRevenuePaid(@NonNull AdStatusHandler impression) {  
-        // Get ad details using impression parameter
+    public void onAdImpression(@NonNull AdContentInfo ad) {  
+        // Called when an ad impression occurs. 
     }  
-});
-
-manager.showRewarded(this, new AdPaidCallback() {  
-    @Override  
-    public void onAdRevenuePaid(@NonNull AdStatusHandler impression) {  
-        // Get ad details using impression parameter
-    }  
-});
-
-bannerView.setAdListener(new AdViewListener() {  
-    @Override  
-    public void onAdViewPresented(@NonNull CASBannerView view, 
-                                @NonNull AdStatusHandler impression) {  
-        // Get ad details using impression parameter
-    }  
-});
+};
 ```
-
-### Ad revenue
-Use the `cpm` property to get a revenue estimate for the current impression.  
-The value of the `cpm` property is Cost Per Mille estimated impressions. To earn per impression revenue, follow these steps: 
+Each ad format provides a `setOnImpressionListener` method on the ad object for registering a listener to receive `AdContentInfo` with impression details.  
 ```java
-Double cpm = impression.getCpm();
+CASAppOpen appOpenAd;
+appOpenAd.setOnImpressionListener(impressionListener);
+
+CASInterstitial interstitialAd;
+interstitialAd.setOnImpressionListener(impressionListener);
+
+CASRewarded rewardedAd;
+rewardedAd.setOnImpressionListener(impressionListener);
+
+NativeAdContent nativeAd;
+nativeAd.setOnImpressionListener(impressionListener);
 ```
-You can also check the precision estimate for the `cpm` value, as shown in the following example:
+
+### AdContentInfo
+The `com.cleveradssolutions.sdk.AdContentInfo` data structure, which contains information about the loaded/displayed ad. 
+
+Before the impression occurs, `AdContentInfo` can be received via `OnAdImpressionListener`, `ScreenAdContentCallback`, or `NativeAdContentCallback`.
+
+Additionally, each ad format has a `getContentInfo()` method that returns `AdContentInfo`, but the info may be `null` before the ad is loaded.
 ```java
-int precision = impression.getPriceAccuracy();
-if (precision == PriceAccuracy.FLOOR) {
-    // The value is minimum eCPM, obtained from the ad network waterfall configuration.
-} else if (precision == PriceAccuracy.BID) {
-    // The value is exact and committed per 1000 impressions
-} else{
-    // The value is not disclosed by the demand source. getCpm() will return 0. 
-}
+AdContentInfo info = eachAd.getContentInfo();
 ```
 
-### Ad creative
-You can also retrieve information about the current ad (such as its mediated network and creative ID), and you will be able to report creative issues for that ad to our Ad review team.
-```java
-AdType placementType = impression.getAdType();
-@Nullable String creativeId = impression.getCreativeIdentifier();
-String networkName = impression.getNetwork();
-String networkSDKVersion = impression.getVersionInfo();
-String casUnitId = impression.getIdentifier();
-```
 
-> [!WARNING]  
-> `impression.getCreativeIdentifier()` may return null.
-
-A list of all supported networks can be found in `AdNetwork` class. For example:
-```java
-if (networkName == AdNetwork.VUNGLE) {
-    // Impression from Vungle network.
-}
-```
-
+| Name               | Type       | Description                                                                                                                                                             |
+| ------------------ | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `format`           | `AdFormat` | Gets the format of the ad that is shown. See new `AdFormat` enum.                                                                                                       |
+| `sourceName`       | `String`   | Gets the display name of the mediated network that purchased the impression.                                                                                            |
+| `sourceId`         | `Int`      | Gets the ID of the mediated network that purchased the impression. See new `AdSourceId` constants.                                                                      |
+| `sourceUnitId`     | `String`   | Gets the Ad Unit ID from the mediated network that purchased the impression.                                                                                            |
+| `creativeId`       | `String?`  | Gets the Creative ID associated with the ad, if available. May be null. You can use this ID to report creative issues to the Ad review team.                            |
+| `revenue`          | `Double`   | Gets the revenue generated from the impression, in USD. The revenue value may be either estimated or exact, depending on the precision specified by `revenuePrecision`. |
+| `revenuePrecision` | `Int`      | Gets the precision type of the revenue field. See new `AdRevenuePrecision` constants.                                                                                   |
+| `impressionDepth`  | `Int`      | Gets the total number of impressions across all ad formats for the current user, across all sessions.                                                                   |
+| `revenueTotal`     | `Double`   | Gets the accumulated value of user ad revenue in USD from all ad format impressions.                                                                                    |
 ### User ad summary 
 CAS count the number of ad impressions and the total revenue of all formats at the time of a new impression. 
 ```java
 int totalImpressions = impression.getImpressionDepth();
-Double totalRevenue = impression.getLifetimeRevenue();
+Double totalRevenue = impression.getRevenueTotal();
 ```
 > [!NOTE]  
 > Progress is saved between sessions until the user clears your app's data.
@@ -100,30 +71,25 @@ To measure ad revenue, CAS SDK log [`ad_impression` events](https://firebase.g
 #### Tenjin
 If you haven't already, make sure to complete the following tasks:
 1. Set up your project and app as described in [Get Started with Analytics](https://docs.tenjin.com/docs/android-sdk#basic-integration).
-2. Make sure that you've [initialize tenjin session](https://docs.tenjin.com/docs/android-sdk#app-initialization).
+2. Make sure that you've [initialize tenjin session](https://docs.tenjin.com/docs/android-sdk#app-initialization). Or provide `TENJIN_SDK_KEY` with CAS SDK initialization to allow CAS initialize Tenjin SDK automatically. 
+   `builder.withMediationExtras("tenjin_key", TENJIN_SDK_KEY)`
 3. Ensure that you've included in your app the CAS SDK 3.7.2+.
 
 ## Custom collect ad revenue
 The following code shows an implementation example for log `AD_IMPRESSION` event to Google Analytics.
 ```java
-if (impression.getPriceAccuracy() == PriceAccuracy.UNDISCLOSED) { 
-    return;
+@Override  
+public void onAdImpression(@NonNull AdContentInfo ad) {  
+    Bundle params = new Bundle();  
+    params.putString(FirebaseAnalytics.Param.AD_PLATFORM, "CAS");  
+    params.putString(FirebaseAnalytics.Param.AD_FORMAT, ad.getFormat().toString());  
+    params.putString(FirebaseAnalytics.Param.AD_SOURCE, ad.getSourceName());  
+    params.putString(FirebaseAnalytics.Param.AD_UNIT_NAME, ad.getSourceUnitId());  
+    params.putDouble(FirebaseAnalytics.Param.VALUE, ad.getRevenue());  
+    // All CAS revenue is sent in USD  
+    params.putString(FirebaseAnalytics.Param.CURRENCY, "USD");  
+  
+    FirebaseAnalytics.getInstance(this)  
+            .logEvent(FirebaseAnalytics.Event.AD_IMPRESSION, params);  
 }
-
-Double revenue = impression.getCpm() / 1000.0;
-
-firebaseAnalytics = FirebaseAnalytics.getInstance(this);
-
-Bundle params = new Bundle();
-params.putString(FirebaseAnalytics.Param.AD_PLATFORM, "CAS");
-params.putString(FirebaseAnalytics.Param.AD_SOURCE, impression.getNetwork());
-params.putString(FirebaseAnalytics.Param.AD_FORMAT, 
-                 impression.getAdType().name());
-params.putString(FirebaseAnalytics.Param.AD_UNIT_NAME, 
-                 impression.getIdentifier());
-params.putDouble(FirebaseAnalytics.Param.VALUE, revenue);
-// All CAS revenue is sent in USD
-params.putString(FirebaseAnalytics.Param.CURRENCY, "USD"); 
-
-firebaseAnalytics.logEvent(FirebaseAnalytics.Event.AD_IMPRESSION, params);
 ```

@@ -1,7 +1,3 @@
-> :zap: Before you start  
-> Make sure you have correctly [Initialize CAS](Initialize-CAS). 
-***
-
 This guide explains how to enable test ads in your ads integration. It's important to enable test ads during development so that you can click on them without charging CAS advertisers.
 
 > [!IMPORTANT]  
@@ -16,6 +12,17 @@ Test full-screen ads displays details of CAS integration and tips for solving er
 
 <img height="500" alt="image" src="https://github.com/cleveradssolutions/CAS-Unity/assets/22005013/47b5b555-92d3-4977-b802-37ac39df1d84">
 <img height="500" alt="image" src="https://github.com/cleveradssolutions/CAS-Unity/assets/22005013/16362c7c-9fe9-4217-82db-b669b99c6818">
+
+## Enable Debug log mode
+The enabled Debug Mode will display a lot of useful information for debugging about the states of the SDK with log tag `CAS`.    
+Disabled by default. Disabling Debug Mode may improve application performance. 
+```java
+CAS.settings.setDebugMode(true);
+```
+
+> [!NOTE]  
+>  If you have discovered the problem in the work of the SDK, please provide us with a description of the problem along with the full log of your device.
+
 
 ## Enable test ad mode
 The quickest way to enable testing is to use test ad mode. The test ad mode are not associated with your CAS account, so there's no risk of your account generating invalid traffic when using these test ad mode.
@@ -48,7 +55,8 @@ CAS.settings.testDeviceIDs = setOf("12345678901234567890123456789012")
 5. Re-run your app. 
 6. Well done, ads on this device are safe to click. Requests, impressions, and clicks on ads in test mode will not show up in your account's reports.
 
+
 ***
->  🔗 **Done! What’s Next?**  
->
-> - Learn about [Privacy Regulations](Privacy-Regulations)
+> 🔗 **Next**  
+> - Read about [App-ads.txt](https://github.com/cleveradssolutions/App-ads.txt#cleveradssolutions-app-adstxt)🔗
+> - Select an ad format from sidebar

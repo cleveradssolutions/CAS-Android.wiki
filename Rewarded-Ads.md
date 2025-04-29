@@ -1,121 +1,155 @@
-> :zap: Before you start  
-> Make sure you have correctly [Initialize CAS](Initialize-CAS). 
+Rewarded ad units enable users to play games, take surveys, or watch videos to earn in-app rewards, such as coins, extra lives, or points. 
 
-- [Load an ad](#load-an-ad)
-- [Check the ad availability](#check-the-ad-availability)
-- [Ad Callback](#ad-callback)
-- [Show the ad](#show-the-ad)
-- [Allow Interstitial ads](#allow-interstitial-ads)
-- [Muted Ad sounds](#muted-ad-sounds)
-***
- 
 This guide explains how to integrate rewarded video ads into an Android app.  
 
-## Load an ad
-> [!NOTE]  
-> By default, the **auto-load ads mode is used** and a load method does not need to be called.
-> Call manual load ad before each show if you use `LoadingManagerMode.Manual` only.
+```mermaid
+flowchart TD
 
-Manual load Rewarded ads.   
-```java
-manager.loadRewardedAd();
+A[isAutoloadEnabled] -->|auto| L((load))
+L -->|success| R([onAdLoaded])
+L -->|fail| F([onAdFailedToLoad])
+F -->|delay| A
+R --> RL[isLoaded]
+S((show)) --> RL
+RL -->|success| SR([onAdShowed])
+RL -->|fail| SF([onAdFailedToShow])
+SR --> I([onAdImpression])
+SR --> C([onAdClicked])
+I --> UR([onUserEarnedReward])
+UR --> D([onAdDismissed])
+D --> A
+SF --> A
 ```
 
-You can get a callback for the successful loading of the ads:
+
+## Create Ad instance
+Ad instance can be initialized along with the activity before `onCreate`.
 ```java
-manager.getOnAdLoadEvent().add(new AdLoadCallback() {  
-    @Override  
-    public void onAdLoaded(@NonNull AdType type) {  
-        if (type == AdType.Rewarded) {  
-            // Rewarded loaded  
-        }  
-    }  
-  
-    @Override  
-    public void onAdFailedToLoad(@NonNull AdType type, @Nullable String error) {  
-        if (type == AdType.Rewarded) {  
-            // Rewaeded failed to load with error  
-        }  
-    }  
-});
+import com.cleveradssolutions.sdk.screen.CASRewarded;
+
+class MyActivity extends Activity {
+
+    final CASRewarded rewardedAd = new CASRewarded(MyApplication.CAS_ID);
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+        ...
+    }
 ```
 
-## Check the ad availability
-You can ask for the ad availability directly by calling the following function:
-```java
-boolean adLoaded = manager.isRewardedAdReady();
-```
+The SDK provides the capability to create and precache multiple ad instances, enabling uninterrupted sequential ad display. CAS SDK will load mediation ads in order for each created instance.
 
-## Ad Callback
-The `AdCallback` handles events related to displaying your Rewarded ad.
+## Create Ad Content callback
+The `com.cleveradssolutions.sdk.screen.ScreenAdContentCallback` handles events related to displaying your `CASRewarded`. Callbacks are called on the main thread. Before showing ad, make sure to `setContentCallback()`.
+
 ```java
-AdCallback callback = new AdCallback() {  
+final ScreenAdContentCallback adContentCallback = new ScreenAdContentCallback() {  
     @Override  
-    public void onShown(@NonNull AdStatusHandler ad) {  
-        // Called when ad is shown.
+    public void onAdLoaded(@NonNull AdContentInfo ad) {  
+        // (Optional) Called when the ad content has been successfully loaded.  
     }  
   
     @Override  
-    public void onShowFailed(@NonNull String message) {  
-        // Called when ad fails to show. 
+    public void onAdFailedToLoad(@NonNull AdFormat format, @NonNull AdError error) {  
+        // (Optional) Called when the ad content fails to load.  
     }  
   
     @Override  
-    public void onClicked() {  
-        // Called when a click is recorded for an ad.  
+    public void onAdFailedToShow(@NonNull AdFormat format, @NonNull AdError error) {  
+        // (Optional) Called when the ad content fails to show.  
     }  
   
     @Override  
-    public void onComplete() {  
-        // Called when ad is completed
-        Log.d("Sample", "The user earned the reward.");
+    public void onAdShowed(@NonNull AdContentInfo ad) {  
+        // (Optional) Called when the ad content is successfully shown.  
     }  
   
     @Override  
-    public void onClosed() {  
-        // Called when ad is dismissed
+    public void onAdClicked(@NonNull AdContentInfo ad) {  
+        // (Optional) Called when the ad content is clicked by the user.  
+    }  
+  
+    @Override  
+    public void onAdDismissed(@NonNull AdContentInfo ad) {  
+        // (Optional) Called when the ad content is dismissed.  
     }  
 };
 ```
 
-> [!WARNING]  
-> When an error occurs during ad impression, executed the `onShowFailed()` only.  
-`onClosed()` in this case will not be executed, since the impression is not considered successful.
-
 > [!NOTE]  
-> Read more about event `onShown` with [Impression level data](Impression-Level-Data).
+> - Read more about `AdContentInfo` structure in [Impression Level Data](Imression-Level-Data).
+> - Attempting to load a new ad from the `onAdFailedToLoad()` method is strongly discouraged. Limit ad load retries to avoid continuous failed ad requests in situations such as limited network connectivity.
+> - When an error occurs during ad impression, executed the `onAdFailedToShow` only.  In this case the `onAdDismissed` will not be executed, since the impression is not considered successful.
 
-## Show the ad
-Before displaying a rewarded ad to users, you must present the user with an explicit choice to view rewarded ad content in exchange for a reward. Rewarded ads must always be an opt-in experience.  
-
-The `showRewardedAd()` method requires `Activity` and `AdCallback` instances as arguments. 
-- `activity` The Activity instance should be the activity from which the rewarded ad is presented.
-- `callback` The callback for Rewarded ad events.  
-When you show a rewarded ad, you will use an `AdCallback` object to handle reward events `onComplete()`.
+## Load Ad
+The next step is to fill out the `load()` method and handle the ad load callbacks.
 ```java
-manager.showRewardedAd(activity, callback);
+@Override
+protected void onCreate(Bundle savedInstanceState) {
+    super.onCreate(savedInstanceState);
+    setContentView(R.layout.activity_main);
+
+    rewardedAd.setContentCallback(adContentCallback);
+    rewardedAd.load(this);
+}
 ```
 
-## Allow Interstitial ads
-Sometimes a situation occurs when filling Rewarded ads is not enough, in this case, you can allow the display of Interstitial ads to receiving a reward in any case. This option will compare ad cost and serve regular interstitial ads when rewarded video ads are expected to generate less revenue.  
-Interstitial Ads does not require to watch the video to the end, but the `AdCallback.onComplete()` event will be invoked in any case.  
-Enabled by default.  
+You can use ad load calls to build up a cache of preloaded ads before you intend to show them, so that ads can be shown with zero latency when needed. Since ads expire after an hour, you should clear this cache and reload with new ads every hour.
+
+### Autoload mode
+If enabled, the ad will automatically load new content when the current ad is dismissed or completed. Additionally, it will automatically retry loading the ad if an error occurs during the loading process.  
+
 ```java
-CAS.getSettings().setAllowInterstitialAdsWhenVideoCostAreLower(true);
+@Override
+protected void onCreate(Bundle savedInstanceState) {
+    super.onCreate(savedInstanceState);
+    setContentView(R.layout.activity_main);
+
+    rewardedAd.setContentCallback(adContentCallback);
+    rewardedAd.setAutoloadEnabled(true);
+}
+```
+By default autoload disabled.
+
+## Show Ad
+When you show a rewarded ad, you will use an `OnRewardEarnedListener` object to handle reward for the user.
+
+```java
+rewardedAd.show(MyActivity.this, new OnRewardEarnedListener() {  
+    @Override  
+    public void onUserEarnedReward(@NonNull AdContentInfo ad) {  
+        // Called when a user earns a reward from the ad.
+        // TODO: Reward the user
+    }  
+});
 ```
 
-## Muted Ad sounds
+## Extra fill Interstitial Ad
+Controls whether interstitial ads are shown as a fallback when a rewarded video ad has no available fill. Interstitial ads do not require the user to watch the entire ad to completion. However, the `OnRewardEarnedListener` will still be triggered as if the user completed the rewarded video.
+This option is enabled by default. You can disable extra fill by following line:
+```java
+rewardedAd.setExtraFillInterstitialAdEnabled(false);
+```
+
+## Mute Ad sounds
 Indicates if the application’s audio is muted. Affects initial mute state for all ads.  
 Use this method only if your application has its own volume controls.  
 ```java
 CAS.getSettings().setMutedAdSounds(true);
 ```
 
+## Release ad resource
+It is important to `destroy()` loaded but not displayed ads.
+```java
+@Override  
+protected void onDestroy() {  
+    rewardedAd.destroy();  
+    super.onDestroy();  
+}
+```
+
 ***
->  🔗 **Done! What’s Next?**  
->  
-> - Try another ad format:
->   - [Banner Ads](Banner-Ads)
->   - [Interstitial Ads](Interstitial-Ads)
->   - [App Open Ads](App-Open-Ads)
-> - Read more about [Impression level data](Impression-Level-Data).
+> 🔗 **Next**  
+> [Native Ad](Load-Native-Ads)

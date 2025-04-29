@@ -1,25 +1,26 @@
-> :zap: Before you start  
-> Make sure you have correctly [Initialize CAS](Initialize-CAS). 
+Banner ad units display rectangular ads that occupy a portion of an app's layout. They can refresh automatically after a set period of time. This means users view a new ad at regular intervals, even if they stay on the same screen in your app. They're also the simplest ad format to implement.
 
-- [Add to the layout](#add-to-the-layout)
-- [Create programmatically](#create-programmatically)
-- [Ad Size](#ad-size)
-  - [Adaptive Banners](#adaptive-banners)
-- [Ad events](#ad-events)
-- [Autoload Banner Ad](#autoload-banner-ad)
-- [Load Banner Ad](#load-banner-ad)
-- [Banner refresh rate](#banner-refresh-rate)
-- [Check Ad Availability](#check-ad-availability)
-- [Banner Ad visibility](#banner-ad-visibility)
-- [Free Ad memory](#free-ad-memory)
-- [Hardware acceleration for video ads](#hardware-acceleration-for-video-ads)
-***
+This guide shows you how to integrate banner ads from CAS into an Android app. Banner ads are displayed in CASBannerView objects, so the first step toward integrating banner ads is to include a CASBannerView in your view hierarchy. This is typically done either with the layout or programmatically.
 
-Banner ads occupy a spot within an app's layout, either at the top or bottom of the device screen. They stay on screen while users are interacting with the app, and can refresh automatically after a certain period of time. If you're new to mobile advertising, they're a great place to start.  
 
-This guide shows you how to integrate banner ads from CAS into an Android app. Banner ads are displayed in CASBannerView objects from module CleverAdsSolutions, so the first step toward integrating banner ads is to include a CASBannerView in your view hierarchy. This is typically done either with the layout or programmatically.
+```mermaid
+flowchart TD
 
-## Add to the layout 
+A[isAutoloadEnabled] -->|auto| L((load))
+RI[RefreshInterval] -->|delay| L
+L -->|success| R([onAdViewLoaded])
+L -->|fail| F([onAdViewFailed])
+F -->|delay| A
+R --> RL[isLoaded]
+S((addView)) --> RL
+RL --> C([onAdViewClicked])
+RL -->|success| I([onAdImpression])
+RL -->|fail| A
+I --> RI
+```
+
+
+## Create Ad View in Layout
 The first step toward displaying a banner is to place `CASBannerView` in the layout for the Activity or Fragment in which you'd like to display it. The easiest way to do this is to add one to the corresponding XML layout file. Here's an example that shows an activity's `CASBannerView`:  
 ```xml
 # main_activity.xml
@@ -37,29 +38,51 @@ Note the following required attributes:
 `ads:bannerSize` - Set the ad size you'd like to use.  
 See the banner size section below for details.  
 
-On create activity you should set Mediation manager to banner view:
+On create activity you should set CAS Id to the ad view:
 ```java
-@Override
-protected void onCreate(Bundle savedInstanceState) {
-  super.onCreate(savedInstanceState);
-  CASBannerView bannerView = findViewById<CASBannerView>(R.id.bannerView);
-  bannerView.setManager(manager);
-}
+import com.cleversolutions.ads.android.CASBannerView;
+
+class MyActivity extends Activity {
+
+    CASBannerView bannerView;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        bannerView = (CASBannerView)findViewById(R.id.bannerView);
+        bannerView.setCasId(MyApplication.CAS_ID);
+    }
 ```
 
-## Create programmatically
-```java
-@Override
-protected void onCreate(Bundle savedInstanceState) {
-  super.onCreate(savedInstanceState);
-  CASBannerView bannerView = new CASBannerView(this, manager);
+## Create Ad View programmatically
+Create an `CASBannerView` using the ad size to add to your app's layout:
 
-  // Add bannerView to your view hierarchy.
-  addContentView(bannerView, new LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT));
-}
+```java
+import com.cleversolutions.ads.android.CASBannerView;
+
+class MyActivity extends Activity {
+
+    CASBannerView bannerView;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+    
+        bannerView = new CASBannerView(this, MyApplication.CAS_ID);
+        bannerView.setSize(AdSize...);
+        
+        // Replace ad container with new ad view.
+        adContainerView.removeAllViews();
+        adContainerView.addView(bannerView, 
+            new LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT)
+        );
+    }
 ```
 
-## Ad Size
+## Set Ad Size
 | Size in dp (WxH) |      Description     |    Availability    |  AdSize |
 |:----------------:|:--------------------:|:------------------:|:----------------:|
 |      320x50      |    Standard Banner   | Phones and Tablets |      BANNER      |
@@ -69,12 +92,6 @@ protected void onCreate(Bundle savedInstanceState) {
 | 320x50 or 728x90 | Smart Banner | Phones and Tablets | getSmartBanner() |
 
 > ❕Typically, Smart Banners on phones have a `BANNER` size. Or on tablets a `LEADERBOARD` size.
-
-Change the banner ad size using the following method:
-```java
-AdSize adSize = AdSize.BANNER;
-bannerView.setSize(adSize);
-```
 
 ### Adaptive Banners
 Adaptive banners are the next generation of responsive ads, maximizing performance by optimizing ad size for each device.  
@@ -96,9 +113,9 @@ adSize = AdSize.getAdaptiveBannerInScreen(context);
 > [!WARNING]  
 >  After changing the screen orientation, you should get the new adaptive ad size using the same method. And pass the size to the view. This will destroy the current ad content and load a new one.
 
-## Ad events
-To further customize the behavior of your ad, you can hook onto a number of events in the ad's lifecycle: loading, presenting, clicking, and so on. You can listen for these events through the `AdViewListener` interface.
-To use an `AdViewListener` with Banner View, call the setAdListener() method:
+## Listen Ad events
+To further customize the behavior of your ad, you can hook onto a number of events in the ad's lifecycle: loading, clicking, and so on. You can listen for these events through the `AdViewListener` interface.
+To use an `AdViewListener` with Banner View, call the `setAdListener()` method before loading the banner:
 ```java
 bannerView.setAdListener(new AdViewListener() {
     @Override
@@ -109,73 +126,60 @@ bannerView.setAdListener(new AdViewListener() {
     @Override
     public void onAdViewFailed(@NonNull CASBannerView view, @NonNull AdError error) {
       // Invokes this callback when an error occurred with the ad.
-      // To see the error code, see `AdError.getCode()`.
-      // To see a description of the error, see `AdError.getMessage()`.
-    }
-
-    @Override
-    public void onAdViewPresented(@NonNull CASBannerView view, @NonNull AdStatusHandler info) {
-      // Invokes this callback when the ad did present for a user with info about the impression.
     }
 
     @Override
     public void onAdViewClicked(@NonNull CASBannerView view) {
       // Invokes this callback when a user clicks the ad.
     }
+
+    @Override
+    public void onAdViewPresented(@NonNull CASBannerView view, @NonNull AdStatusHandler info) {
+      // Deprecated. Same as onAdImression(AdContentInfo).
+    }
 });
 ```
-> [!NOTE]  
-> Read more about event `onAdViewPresented` with [Impression level data](Impression-Level-Data).
 
-## Autoload Banner Ad
-A `isAutoloadEnabled()` value that determines whether autoloading of ads in the receiver is enabled.  
-If enabled, you do not need to call the `loadNextAd()` method from next section to load ads.  
-Change the banner autoload ad using the following method:
+## Load Ad 
+Once the ad view is in place, the next step is to load an ad. That's done with the `loadAd()` method in the `CASBannerView`class.
 ```java
-bannerView.setAutoloadEnabled(true);
+bannerView.load();
 ```
-By default disabled if global state `AdsSettings.loadingMode` is `LoadingManagerMode.Manual`.
-And changes will override global state of `AdsSettings.loadingMode` for specific Banner View.
 
-## Load Banner Ad 
-You can use load regardless of the `isAutoloadEnabled()` value for interrupt ad impression and load next ad.
+### Autoload Ad mode
+If enabled, the ad will automatically load new content when the current ad is dismissed or completed. Additionally, it will automatically retry loading the ad if an error occurs during the loading process.  
 ```java
-bannerView.loadNextAd();
+bannerView.setAutoloadEnabled(false);
 ```
-> [!WARNING]  
-> Calling the `loadNextAd()` method if `isAutoloadEnabled()` is active will cause the current ad to be lost and a new ad to start loading.
+By default enabled.
 
-## Banner refresh rate
-An ad unit’s automatic refresh rate determines how often a new ad request is generated for that ad unit.  
-We recommended using refresh rate 30 seconds. However, you can choose any value you want longer than 10 seconds.
+### Ad refresh interval
+The ad view’s automatic refresh interval determines how often a new ad request is generated for that ad view. You have the option to set a custom refresh interval longer than 10 seconds or to disable the Automatic refresh option for the ad view.
 
-Change the banner automatic refresh rate using the following method:
+Change the banner automatic refresh interval using the following method:
 ```java
 bannerView.setRefreshInterval(interval);
-// OR disable auto refresh ads
+```
+
+We recommend using optimal automatic refresh interval 30 seconds, by default.
+
+To disable refresh ad use following method:
+```java
 bannerView.disableAdRefresh();
 ```
 
 > [!NOTE]  
-> - Ad requests should not be made when the device screen is turned off.  
-> - The `isAutoloadEnabled()` has no effect on refreshing the banner ad.
+> - The automatic refresh occurs only if the banner is visible on screen.  
+> - The `isAutoloadEnabled` has no effect on refreshing the banner ad.
 
-## Check Ad Availability
-You can ask for the ad availability directly by calling the following function:
-```java
-boolean bannerLoaded = bannerView.isAdReady();
-```
-
-## Banner Ad visibility
+## Ad view visibility
 The banner is a normal view so you can feel free to change the visibility with the following method:
 ```java
 bannerView.setVisibility(View.GONE);
-// And
-bannerView.setVisibility(View.VISIBLE);
 ```
 
-## Free Ad memory
-If you no longer need the `bannerView`, please call Destroy to free memory.
+## Release ad resource
+It is important to `destroy()` loaded ads.
 ```java
 @Override
 protected void onDestroy() {
@@ -201,10 +205,5 @@ If your app does not behave properly with hardware acceleration turned on global
 See the [HW acceleration](https://developer.android.com/guide/topics/graphics/hardware-accel) guide for more information about options for controlling hardware acceleration. Note that individual ad views cannot be enabled for hardware acceleration if the Activity is disabled, so the Activity itself must have hardware acceleration enabled.
 
 ***
->  🔗 **Done! What’s Next?**  
->  
-> - Try another ad format:
->   - [Interstitial Ads](Interstitial-Ads)
->   - [Rewarded Ads](Rewarded-Ads)
->   - [App Open Ads](App-Open-Ads)
-> - Read more about [Impression level data](Impression-Level-Data).
+> 🔗 **Next**  
+> - [Interstitial Ad](Interstitial-Ads)

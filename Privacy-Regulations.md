@@ -1,8 +1,4 @@
-> :zap: Before you start  
-> Make sure you have correctly [initialize CAS](Initialize-CAS). 
-***
-
-CleverAdsSolutions requires you to set flags indicating whether users are in an age-restricted category.
+CAS.AI requires you to set flags indicating whether users are in an age-restricted category.
 
 ## Prohibition on Personal Information from Children
 Publishers may designate all inventory within their applications as being child-directed or as COPPA-applicable though our UI. Publishers who have knowledge of specific individuals as being COPPA-applicable should make use of the API discussed below to inform CAS and all downstream consumers of this information.  
@@ -36,7 +32,7 @@ If your app's target age groups include both children and older audiences, any a
 A neutral age screen must be implemented so that any ads not suitable for children are only shown to older audiences.  
 A neutral age screen is a mechanism to verify a user's age in a way that doesn't encourage them to falsify their age and gain access to areas of your app that aren't designed for children, for example, an age gate.
 
+
 ***
-> 🔗 **Done! What’s Next?**  
-> 
-> - Read about [User Consent Flow](User-Consent-Flow)
+> 🔗 **Next**  
+>  [User Consent Flow](User-Consent-Flow)
