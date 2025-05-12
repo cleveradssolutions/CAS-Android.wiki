@@ -7,6 +7,21 @@
 
 In order for CAS and our ad providers to deliver ads that are more relevant to your users, as a mobile app publisher, you need to collect explicit user consent for use of personal data in the regions covered by GDPR, CCPA, LGPD, PIPEDA.
 
+
+```mermaid
+flowchart TD
+
+I((Initialize CAS)) --> IG{{In GDPR region?}}
+IG -->|yes| IU{{Google UMP included?}}
+IU -->|yes| UMP(Google UMP flow)
+IU -->|no| CF(CAS Consent flow)
+UMP --> CFH([onConsentFlowDismissed])
+CF --> CFH
+IG -->|no| CFH
+CFH --> CH([onCASInitialized])
+```
+
+
 Keep in mind that it’s best to contact qualified legal professionals, if you haven’t done so already, to get more information and be well-prepared for compliance.  
 
 Read more about:
