@@ -3,7 +3,7 @@ In cases where an ad fails to load/show, a callback is called which provides a 
 AdError is commonly used in ad-related callbacks such as `onAdFailedToLoad` or `onAdFailedToShow`.
 
 This ad error object has the following methods:
-- `int getCode()  
+- `int getCode()`  
     Returns the unique `AdErrorCode` that identifies the type of error. 
     Use to programmatically handle specific error cases.
 - `String getMessage()`  
