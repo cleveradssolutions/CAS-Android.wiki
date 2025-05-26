@@ -147,6 +147,16 @@ protected void onCreate(Bundle savedInstanceState) {
 ```
 By default autoshow disabled.
 
+### Checking Ad Availability
+Use `isLoaded()` to check whether an ad is currently loaded.
+```java
+if (appOpenAd.isLoaded()) {
+}
+```
+Even if `isLoaded()` returns `true`, it does not guarantee that the ad will be shown successfully — various issues may still prevent it from being displayed. We strongly recommend handling potential display failures via `onAdFailedToShow(error)` callback to ensure a smoother user experience.
+
+By relying on these callbacks, you ensure that your application can react appropriately to real-time conditions, rather than making assumptions based on ad load state at a single point in time.
+
 ## Release ad resource
 It is important to `destroy()` loaded but not displayed ads.
 ```java

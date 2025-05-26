@@ -133,6 +133,16 @@ protected void onCreate(Bundle savedInstanceState) {
 ```
 By default autoshow disabled.
 
+### Checking Ad Availability
+Use `isLoaded()` to check whether an ad is currently loaded.
+```java
+if (interstitialAd.isLoaded()) {
+}
+```
+Even if `isLoaded()` returns `true`, it does not guarantee that the ad will be shown successfully — various issues may still prevent it from being displayed. We strongly recommend handling potential display failures via `onAdFailedToShow(error)` callback to ensure a smoother user experience.
+
+By relying on these callbacks, you ensure that your application can react appropriately to real-time conditions, rather than making assumptions based on ad load state at a single point in time.
+
 ## Minimum interval between impressions
 You can limit the posting of an interstitial ad to a period of time in seconds after the ad is closed, during which display attempts will fail. Unlimited by default 0 seconds.  
 That the interval starts only after the Interstitial `onAdDismissed()`.

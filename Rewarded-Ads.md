@@ -126,6 +126,16 @@ rewardedAd.show(MyActivity.this, new OnRewardEarnedListener() {
 });
 ```
 
+### Checking Ad Availability
+Use `isLoaded()` to check whether an ad is currently loaded.
+```java
+if (rewardedAd.isLoaded()) {
+}
+```
+Even if `isLoaded()` returns `true`, it does not guarantee that the ad will be shown successfully — various issues may still prevent it from being displayed. We strongly recommend handling potential display failures via `onAdFailedToShow(error)` callback to ensure a smoother user experience.
+
+By relying on these callbacks, you ensure that your application can react appropriately to real-time conditions, rather than making assumptions based on ad load state at a single point in time.
+
 ## Extra fill Interstitial Ad
 Controls whether interstitial ads are shown as a fallback when a rewarded video ad has no available fill. Interstitial ads do not require the user to watch the entire ad to completion. However, the `OnRewardEarnedListener` will still be triggered as if the user completed the rewarded video.
 This option is enabled by default. You can disable extra fill by following line:

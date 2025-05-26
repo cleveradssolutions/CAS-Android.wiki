@@ -178,6 +178,13 @@ The banner is a normal view so you can feel free to change the visibility with t
 bannerView.setVisibility(View.GONE);
 ```
 
+### Checking Ad Availability
+Use `isLoaded()` to check whether an ad is currently loaded.
+```java
+if (bannerView.isLoaded()) {
+}
+```
+
 ## Release ad resource
 It is important to `destroy()` loaded ads.
 ```java
