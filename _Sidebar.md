@@ -9,6 +9,7 @@
 - Additional mediation steps
   - [Meta Audience Network](Additional-Meta-AudienceNetwork-steps)
   - [Yandex Mobile Ads](Additional-Yandex-Mobile-Ads-steps)
+- [Google Play data disclosure](Google-Play-data-disclosure)
 - [App-ads.txt](https://github.com/cleveradssolutions/App-ads.txt#cleveradssolutions-app-adstxt)🔗
 
 ### Ad formats
