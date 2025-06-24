@@ -48,11 +48,6 @@ dependencyResolutionManagement {
         content { it.includeGroup("com.chartboost") }  
     }
     maven {  
-        name = "SuperAwesomeAdsRepo"  
-        url = "https://aa-sdk.s3-eu-west-1.amazonaws.com/android_repo"  
-        content { it.includeGroup("tv.superawesome.sdk.publisher") }  
-    }
-    maven {  
         name = "YSONetworkRepo"  
         url = "https://ysonetwork.s3.eu-west-3.amazonaws.com/sdk/android"  
         content { it.includeGroup("com.ysocorp") }  
@@ -123,7 +118,7 @@ In your module **(app-level)** Gradle file (usually `<project>/<app-module>/b
 ```groovy
 plugins {
     id("com.android.application") // before CAS plugin
-    id("com.cleveradssolutions.gradle-plugin") version "4.1.0"
+    id("com.cleveradssolutions.gradle-plugin") version "4.1.2"
 }
 
 cas {

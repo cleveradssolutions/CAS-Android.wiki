@@ -97,7 +97,7 @@ The view hierarchy for a native ad that uses a `LinearLayout` to display its a
     xmlns:android="http://schemas.android.com/apk/res/android">
     <LinearLayout android:orientation="vertical">
         <LinearLayout android:orientation="horizontal">
-            <ImageView android:id="@+id/ad_app_icon" />
+            <ImageView android:id="@+id/ad_icon" />
             <TextView android:id="@+id/ad_headline" />
             <com.cleveradssolutions.sdk.nativead.CASChoicesView
                 android:id="@+id/ad_choices_view" />
@@ -116,13 +116,11 @@ Note that all assets for a given native ad should be rendered inside the `CASNa
 Here is an example that inflate a `CASNativeView` and populates it with a `NativeAdContent`:
 ```java
 void inflateNativeAdView(ViewGroup container) {
-    LayoutInflater inflater = (LayoutInflater)container.getContext()
-        .getSystemService(Context.LAYOUT_INFLATER_SERVICE);
-
-    boolean attachToContainer = true;
-    adView = (CASNativeView)inflater.inflate(
-        R.layout.native_ad_layout, container, attachToContainer
-    )
+    boolean attachToContainer = false; // to return AdView
+    CASNativeView adView = (CASNativeView) LayoutInflater.from(container.getContext())
+    .inflate(R.layout.native_ad_layout, container, attachToContainer); 
+    
+    container.addView(adView);
 }
 ```
 Assumes that your ad layout is in a file call `native_ad_layout.xml` in the `res/layout` folder.

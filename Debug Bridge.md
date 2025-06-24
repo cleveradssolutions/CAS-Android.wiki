@@ -21,7 +21,7 @@ adb shell setprop debug.clever.ads.solutions.enabled 1
 
 To disable debug mode, use the following command:
 ```bash
-adb shell setprop debug.clever.ads.solutions.enabled 0
+adb shell setprop debug.clever.ads.solutions.enabled .
 ```
 
 > [!NOTE]  
@@ -47,6 +47,13 @@ To clear the whitelist and blacklist, use the following commands:
 ```bash
 adb shell setprop debug.clever.ads.solutions.whitelist .
 adb shell setprop debug.clever.ads.solutions.filter .
+```
+
+
+## Switch to Test Ads mode
+
+```
+adb shell setprop debug.clever.ads.solutions.testmode 1
 ```
 
 ## Open Test Suite
