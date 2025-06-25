@@ -16,8 +16,7 @@ cas {
         chartboost = true  
         dtExchange = true  
         inMobi = true  
-        kidoz = true  
-        superAwesome = true    
+        kidoz = true    
         mintegral = true  
         appLovin = true  
         audienceNetwork = true  

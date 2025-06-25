@@ -29,7 +29,6 @@ implementation("com.cleveradssolutions:chartboost:+")   // Chartboost
 implementation("com.cleveradssolutions:fyber:+")        // DT Exchange 
 
 implementation("com.cleveradssolutions:kidoz:+")        // Kidoz
-implementation("com.cleveradssolutions:superawesome:+") // SuperAwesome
 ```
 
 > [!NOTE]  
