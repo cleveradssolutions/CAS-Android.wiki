@@ -6,7 +6,7 @@ Find the repositories on the [Home page](Home).
 ### 2. Add the dependencies for the CAS SDK to your module-level build file:
 ```groovy
 dependencies {
-    implementation("com.cleveradssolutions:cas-sdk:4.1.2")
+    implementation("com.cleveradssolutions:cas-sdk:4.2.0")
     ...
 }
 ```
