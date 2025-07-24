@@ -127,6 +127,9 @@ protected void onResume() {
 }
 ```
 
+> [!IMPORTANT]  
+> The `show(Activity?)` method must be called from the main (UI) thread.
+
 Once you’ve successfully call `show()`, you will have shown your user an App Open Ad.  
 In the case you want to serve another App Open Ad, you must repeat `load()` to request an additional ad.
 
@@ -182,6 +185,11 @@ App open ads help you monetize your app's loading screen, when the app first lau
 - Show your first app open ad after your users have used your app a few times.
 - Show app open ads during times when your users would otherwise be waiting for your app to load.
 - If you have a loading screen under the app open ad, and your loading screen completes loading before the ad is dismissed, you may want to dismiss your loading screen in the `onAdDismissed()` and `onAdFailedToShow()` methods.
+
+## Samples
+- [Kotlin AppOpen Ad Activity](https://github.com/cleveradssolutions/CAS-Android/blob/master/kotlinSample/src/main/java/com/cleveradssolutions/sampleapp/appopen/AppOpenAdActivity.kt)
+- [Java AppOpen Ad Activity](https://github.com/cleveradssolutions/CAS-Android/blob/master/javaSample/src/main/java/com/cleveradssolutions/sampleapp/appopen/AppOpenAdActivity.java)
+
 
 ***
 > 🔗 **Next**  

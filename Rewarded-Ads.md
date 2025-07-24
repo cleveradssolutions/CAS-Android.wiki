@@ -126,6 +126,9 @@ rewardedAd.show(MyActivity.this, new OnRewardEarnedListener() {
 });
 ```
 
+> [!IMPORTANT]  
+> The `show(Activity?, OnRewardEarnedListener)` method must be called from the main (UI) thread.
+
 ### Checking Ad Availability
 Use `isLoaded()` to check whether an ad is currently loaded.
 ```java
@@ -159,6 +162,10 @@ protected void onDestroy() {
     super.onDestroy();  
 }
 ```
+
+## Samples
+- [Kotlin Rewarded Ad Activity](https://github.com/cleveradssolutions/CAS-Android/blob/master/kotlinSample/src/main/java/com/cleveradssolutions/sampleapp/rewarded/RewardedAdActivity.kt)
+- [Java Rewarded Ad Activity](https://github.com/cleveradssolutions/CAS-Android/blob/master/javaSample/src/main/java/com/cleveradssolutions/sampleapp/rewarded/RewardedAdActivity.java)
 
 ***
 > 🔗 **Next**  

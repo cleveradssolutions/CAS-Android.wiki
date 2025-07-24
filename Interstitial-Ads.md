@@ -113,11 +113,14 @@ protected void onCreate(Bundle savedInstanceState) {
 By default autoload disabled.
 
 ## Show Ad
-Interstitial ads should be displayed during natural pauses in the flow of an app. Between levels of a game is a good example, or after the user completes a task. To show an interstitial, use the `show()` method.
+Interstitial ads should be displayed during natural pauses in the flow of an app. Between levels of a game is a good example, or after the user completes a task. To show an interstitial, use the `show(Activity?)` method.
 
 ```java
 interstitialAd.show(MyActivity.this);
 ```
+
+> [!IMPORTANT]  
+> The `show(Activity?)` method must be called from the main (UI) thread.
 
 ### Autoshow mode
 Use the `isAutoshowEnabled` property to automatically show a loaded ad when the user returns to the app.
@@ -175,6 +178,10 @@ protected void onDestroy() {
     super.onDestroy();  
 }
 ```
+
+## Samples
+- [Kotlin Interstitial Ad Activity](https://github.com/cleveradssolutions/CAS-Android/blob/master/kotlinSample/src/main/java/com/cleveradssolutions/sampleapp/interstitial/InterstitialAdActivity.kt)
+- [Java Interstitial Ad Activity](https://github.com/cleveradssolutions/CAS-Android/blob/master/javaSample/src/main/java/com/cleveradssolutions/sampleapp/interstitial/InterstitialAdActivity.java)
 
 ## Some best practices
 #### Consider whether interstitial ads are the right type of ad for your app. 

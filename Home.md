@@ -23,9 +23,9 @@ Make sure that your app's build file uses the following values:
 - Compile SDK version of `34` or higher
 
 ### Maven repositories
-In your Gradle settings file (`<project>/settings.gradle`), include the
+In your Gradle settings file (`<project>/settings.gradle.kts`), include the
 following `repositories` block so that Gradle can download the artifacts of ad networks:
-```groovy
+```kotlin
 dependencyResolutionManagement {
   repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
   repositories {
@@ -33,30 +33,30 @@ dependencyResolutionManagement {
     mavenCentral()  
     maven {  
         name = "MintegralAdsRepo"  
-        url = "https://dl-maven-android.mintegral.com/repository/mbridge_android_sdk_oversea"  
-        content { it.includeGroup("com.mbridge.msdk.oversea") }  
+        url = uri("https://dl-maven-android.mintegral.com/repository/mbridge_android_sdk_oversea")  
+        content { includeGroup("com.mbridge.msdk.oversea") }  
     }  
     maven {  
         name = "PangleAdsRepo"  
-        url = "https://artifact.bytedance.com/repository/pangle"  
-        content { it.includeGroup("com.pangle.global") }  
+        url = uri("https://artifact.bytedance.com/repository/pangle")  
+        content { includeGroup("com.pangle.global") }  
     }
     maven {  
         name = "ChartboostAdsRepo"  
-        url = "https://cboost.jfrog.io/artifactory/chartboost-ads/"  
-        content { it.includeGroup("com.chartboost") }  
+        url = uri("https://cboost.jfrog.io/artifactory/chartboost-ads/")  
+        content { includeGroup("com.chartboost") }  
     }
     maven {  
         name = "YSONetworkRepo"  
-        url = "https://ysonetwork.s3.eu-west-3.amazonaws.com/sdk/android"  
-        content { it.includeGroup("com.ysocorp") }  
+        url = uri("https://ysonetwork.s3.eu-west-3.amazonaws.com/sdk/android")  
+        content { includeGroup("com.ysocorp") }  
     }
     maven {  
         name = "OguryAdsRepo"  
-        url = "https://maven.ogury.co"  
+        url = uri("https://maven.ogury.co")  
         content {  
-            it.includeGroup("co.ogury")  
-            it.includeGroup("co.ogury.module")  
+            includeGroup("co.ogury")  
+            includeGroup("co.ogury.module")  
         }  
     }  
   }
@@ -67,19 +67,19 @@ dependencyResolutionManagement {
 <summary>Closed beta ads repos</summary>
 
 Read more about Closed beta ads partners on [Advanced integration](Mediated-Networks) page.  
-```groovy
+```kotlin
     maven {  
         name = "MadexAdsRepo"  
-        url = "https://sdkpkg.sspnet.tech"  
+        url = uri("https://sdkpkg.sspnet.tech")  
         content {  
-            it.includeGroup("sspnet.tech")  
-            it.includeGroup("sspnet.tech.adapters")  
+            includeGroup("sspnet.tech")  
+            includeGroup("sspnet.tech.adapters")  
         }  
     }
     maven {  
         name = "SmaatoAdsRepo"  
-        url = "https://s3.amazonaws.com/smaato-sdk-releases/"  
-        content { it.includeGroup("com.smaato.android.sdk") }  
+        url = uri("https://s3.amazonaws.com/smaato-sdk-releases/")  
+        content { includeGroup("com.smaato.android.sdk") }  
     }  
 ```
 
@@ -89,12 +89,12 @@ If your project is using Gradle version below 7.0, the `repositories` block shou
 
 ### Code minification
 Enabling `minifyEnabled` is a crucial step in optimizing your mobile application, especially when integrating ad mediation SDKs that augment your codebase's size. By leveraging code minification, you not only reduce the overall footprint of your app but also enhance its performance, security, and compatibility.
-```groovy
+```kotlin
 android {
     buildTypes {  
         release {  
-            minifyEnabled true
-            ...
+            isMinifyEnabled = true
+            proguardFiles(...)
         }  
     }
     ...
