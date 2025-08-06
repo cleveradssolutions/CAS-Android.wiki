@@ -48,6 +48,7 @@ cas {
 cas {  
     adapters {
         prado = true
+        maticoo = true
         madex = true  
         smaato = true  
     }  

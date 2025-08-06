@@ -58,6 +58,7 @@ adb shell setprop debug.clever.ads.solutions.testmode 1
 
 > [!NOTE]  
 > Introduced with CAS 4.1.2.
+
 ## Open Test Suite
 To open a selected test suite upon application launch, use the command below. Supported values include 'cas', 'max', and 'is'.
 

@@ -20,7 +20,7 @@ The CAS.AI mediation is a feature lets you serve ads to your apps from multiple 
 ### App prerequisites
 Make sure that your app's build file uses the following values:
 - Minimum SDK version of `23` or higher
-- Compile SDK version of `34` or higher
+- Compile SDK version of `35` or higher
 
 ### Maven repositories
 In your Gradle settings file (`<project>/settings.gradle.kts`), include the
@@ -117,7 +117,7 @@ In your module **(app-level)** Gradle file (usually `<project>/<app-module>/b
 ```groovy
 plugins {
     id("com.android.application") // before CAS plugin
-    id("com.cleveradssolutions.gradle-plugin") version "4.2.0"
+    id("com.cleveradssolutions.gradle-plugin") version "4.3.0"
 }
 
 cas {

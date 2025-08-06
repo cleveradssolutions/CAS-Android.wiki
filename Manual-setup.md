@@ -6,7 +6,7 @@ Find the repositories on the [Home page](Home).
 ### 2. Add the dependencies for the CAS SDK to your module-level build file:
 ```groovy
 dependencies {
-    implementation("com.cleveradssolutions:cas-sdk:4.2.0")
+    implementation("com.cleveradssolutions:cas-sdk:4.3.0")
     ...
 }
 ```
@@ -69,6 +69,7 @@ implementation("com.cleveradssolutions:cas-promo:+")
 ### 7. (Optional) Add **Closed beta** mediated networks.
    
 ```groovy
+implementation("com.cleveradssolutions:maticoo:+")      // Maticoo
 implementation("com.cleveradssolutions:prado:+")        // Prado
 implementation("com.cleveradssolutions:madex:+")        // Madex
 implementation("com.cleveradssolutions:smaato:+")       // Smaato
@@ -108,11 +109,11 @@ To learn more about the `com.google.android.gms.permission.AD_ID` permission d
 
 ### 9. Enable code minify
 Enabling `minifyEnabled` is a crucial step in optimizing your mobile application, especially when integrating ad mediation SDKs that augment your codebase's size. By leveraging code minification, you not only reduce the overall footprint of your app but also enhance its performance, security, and compatibility.
-```groovy
+```kotlin
 android {
     buildTypes {  
         release {  
-            minifyEnabled true
+            isMinifyEnabled = true
             ...
         }  
     }
