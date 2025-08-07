@@ -55,6 +55,9 @@ new ConsentFlow()
     .showIfRequired();
 ```
 
+> [!IMPORTANT]  
+> The `show()` and `showIfRequired()` methods must be called from the main (UI) thread.
+
 | ConsentFlow.Status | Description                                                        |
 | ------------------ | ------------------------------------------------------------------ |
 | OBTAINED           | User consent obtained. Personalized vs non-personalized undefined. |

@@ -119,8 +119,7 @@ Interstitial ads should be displayed during natural pauses in the flow of an app
 interstitialAd.show(MyActivity.this);
 ```
 
-> [!IMPORTANT]  
-> The `show(Activity?)` method must be called from the main (UI) thread.
+Starting with CAS SDK version 4.3.0, all ads functions can be safely called from any thread.
 
 ### Autoshow mode
 Use the `isAutoshowEnabled` property to automatically show a loaded ad when the user returns to the app.

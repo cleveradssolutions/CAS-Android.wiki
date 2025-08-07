@@ -126,8 +126,7 @@ rewardedAd.show(MyActivity.this, new OnRewardEarnedListener() {
 });
 ```
 
-> [!IMPORTANT]  
-> The `show(Activity?, OnRewardEarnedListener)` method must be called from the main (UI) thread.
+Starting with CAS SDK version 4.3.0, all ads functions can be safely called from any thread.
 
 ### Checking Ad Availability
 Use `isLoaded()` to check whether an ad is currently loaded.

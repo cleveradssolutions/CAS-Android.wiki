@@ -127,8 +127,7 @@ protected void onResume() {
 }
 ```
 
-> [!IMPORTANT]  
-> The `show(Activity?)` method must be called from the main (UI) thread.
+Starting with CAS SDK version 4.3.0, all ads functions can be safely called from any thread.
 
 Once you’ve successfully call `show()`, you will have shown your user an App Open Ad.  
 In the case you want to serve another App Open Ad, you must repeat `load()` to request an additional ad.
