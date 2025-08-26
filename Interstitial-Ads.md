@@ -78,7 +78,7 @@ final ScreenAdContentCallback adContentCallback = new ScreenAdContentCallback() 
 ```
 
 > [!NOTE]  
-> - Read more about `AdContentInfo` structure in [Impression Level Data](Imression-Level-Data).
+> - Read more about `AdContentInfo` structure in [Impression Level Data](Impression-Level-Data).
 > - Attempting to load a new ad from the `onAdFailedToLoad()` method is strongly discouraged. Limit ad load retries to avoid continuous failed ad requests in situations such as limited network connectivity.
 > - When an error occurs during ad impression, executed the `onAdFailedToShow` only.  In this case the `onAdDismissed` will not be executed, since the impression is not considered successful.
 
